@@ -1,0 +1,35 @@
+{
+  "id": "085",
+  "group": "reminder-day",
+  "lang": "en",
+  "note": "A named due date wins over the reminder's day; the task stays due Friday and the reminder rings Wednesday. Unscored until the answer is recorded.",
+  "transcript": "I have to send the report by Friday, and remind me on Wednesday at nine.",
+  "recorded": "2026-11-02 10:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "report"
+        ],
+        "due": "2026-11-06",
+        "time": null,
+        "origin": "relative",
+        "reminders": 1,
+        "remind": [
+          {
+            "at": {
+              "date": "2026-11-04",
+              "time": "09:00"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "031",
+  "group": "reminder",
+  "lang": "en",
+  "note": "A reminder with a day and no time is at the morning default, so it is no question any more.",
+  "transcript": "Remind me on Friday to call my mother.",
+  "recorded": "2026-10-20 10:15",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "mother"
+        ],
+        "due": "2026-10-23",
+        "time": null,
+        "origin": "relative",
+        "reminders": 1
+      }
+    ]
+  }
+}

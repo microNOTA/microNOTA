@@ -1,0 +1,39 @@
+{
+  "id": "067",
+  "group": "duplicate",
+  "lang": "en",
+  "note": "An open task 'Buy milk' without a date exists, so the new one is not made; the result says Already on the list.",
+  "transcript": "Buy milk.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": null,
+        "time": null
+      }
+    ]
+  },
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "milk"
+        ],
+        "due": null,
+        "time": null,
+        "origin": "none"
+      }
+    ],
+    "already_listed": [
+      "Buy milk"
+    ]
+  }
+}

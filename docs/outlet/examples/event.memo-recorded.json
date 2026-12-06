@@ -1,0 +1,33 @@
+{
+  "id": "3f9a1c22-120",
+  "kind": "memo.recorded",
+  "format": 1,
+  "at": "2026-11-01T14:02:11Z",
+  "zone": "Europe/Berlin",
+  "local": "2026-11-01T15:02:11+01:00",
+  "device": "nota-1a2b",
+  "source": "voice",
+  "data": {
+    "id": 7,
+    "file": "R0000007",
+    "started": "2026-11-01T14:02:11Z",
+    "length_s": 12,
+    "states": {
+      "transcribe": "not_queued",
+      "organise": "not_organised"
+    },
+    "title": null,
+    "summary": [],
+    "tags": [],
+    "people": [],
+    "projects": [],
+    "tasks": [],
+    "events": [],
+    "changes": [],
+    "notes": [],
+    "model": null,
+    "organised_at": null,
+    "usage": null,
+    "audio": null
+  }
+}

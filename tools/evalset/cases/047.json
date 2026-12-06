@@ -1,0 +1,26 @@
+{
+  "id": "047",
+  "group": "time-no-day",
+  "lang": "de",
+  "note": "A time with no day is today when it is still ahead. Built from the field memo's description, with everything personal replaced; the German is kept.",
+  "transcript": "Ich muss um 17 Uhr die Wäsche aus der Maschine holen.",
+  "recorded": "2026-10-20 14:30",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "wäsche"
+        ],
+        "due": "2026-10-20",
+        "time": "17:00",
+        "origin": "relative"
+      }
+    ]
+  }
+}

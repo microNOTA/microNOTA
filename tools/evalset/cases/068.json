@@ -1,0 +1,37 @@
+{
+  "id": "068",
+  "group": "duplicate",
+  "lang": "en",
+  "note": "The open task has a due date and the new one has none: another task.",
+  "transcript": "Buy milk.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": "2026-10-24",
+        "time": null
+      }
+    ]
+  },
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "milk"
+        ],
+        "due": null,
+        "time": null,
+        "origin": "none"
+      }
+    ],
+    "already_listed": []
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "microNOTA outlet: gap",
+  "x-format": 1,
+  "type": "object",
+  "description": "Events were dropped from a full outbox.",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "gap",
+      "description": "Events were dropped from a full outbox."
+    },
+    "format": {
+      "type": "integer",
+      "const": 1,
+      "description": "The format version."
+    },
+    "dropped": {
+      "type": "integer",
+      "description": "How many events were dropped."
+    },
+    "from": {
+      "$ref": "#/$defs/instant",
+      "description": "The time of the oldest event dropped."
+    },
+    "to": {
+      "$ref": "#/$defs/instant",
+      "description": "The time of the newest event dropped."
+    }
+  },
+  "required": ["kind", "format", "dropped", "from", "to"],
+  "additionalProperties": false,
+  "$defs": {
+    "instant": {
+      "type": "string",
+      "format": "date-time",
+      "description": "A moment in UTC, `2026-11-01T14:02:11Z`."
+    }
+  }
+}

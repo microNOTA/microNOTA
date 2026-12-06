@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "microNOTA outlet: memo",
+  "x-format": 1,
+  "type": "object",
+  "description": "A memo: what is known of it when the event is made. `memo.recorded` has the recording's facts only, `memo.transcribed` adds the transcript, `memo.organised` the result, `memo.deleted` is the bare id.",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "The recording's number."
+    },
+    "file": {
+      "type": "string",
+      "description": "The recording's file name without the extension, `R0000123`; the audio request names it."
+    },
+    "started": {
+      "description": "When the recording started (UTC); null where the clock was not set.",
+      "anyOf": [
+        {"$ref": "#/$defs/instant"},
+        {"type": "null"}
+      ]
+    },
+    "length_s": {
+      "type": ["integer", "null"],
+      "description": "The recording's length in seconds."
+    },
+    "states": {
+      "$ref": "#/$defs/memo_states",
+      "description": "Where the transcript and the organising are."
+    },
+    "title": {
+      "type": ["string", "null"],
+      "description": "The title the organising gave; null before it."
+    },
+    "summary": {
+      "type": "array",
+      "description": "The summary's bullet points.",
+      "items": {"type": "string"}
+    },
+    "tags": {
+      "type": "array",
+      "description": "The tags' names.",
+      "items": {"type": "string"}
+    },
+    "people": {
+      "type": "array",
+      "description": "The people mentioned.",
+      "items": {"type": "string"}
+    },
+    "projects": {
+      "type": "array",
+      "description": "The projects' names.",
+      "items": {"type": "string"}
+    },
+    "tasks": {
+      "type": "array",
+      "description": "The numbers of the tasks the memo made.",
+      "items": {"type": "integer"}
+    },
+    "events": {
+      "type": "array",
+      "description": "The numbers of the events the memo made.",
+      "items": {"type": "integer"}
+    },
+    "changes": {
+      "type": "array",
+      "description": "The changes the memo made to existing items.",
+      "items": {"$ref": "#/$defs/change_note"}
+    },
+    "notes": {
+      "type": "array",
+      "description": "What the organising cut or did not do.",
+      "items": {"type": "string"}
+    },
+    "model": {
+      "type": ["string", "null"],
+      "description": "The language model that organised it."
+    },
+    "organised_at": {
+      "description": "When it was organised (UTC).",
+      "anyOf": [
+        {"$ref": "#/$defs/instant"},
+        {"type": "null"}
+      ]
+    },
+    "usage": {
+      "description": "What the memo cost.",
+      "anyOf": [
+        {"$ref": "#/$defs/usage"},
+        {"type": "null"}
+      ]
+    },
+    "audio": {
+      "type": ["string", "null"],
+      "enum": ["too_long", null],
+      "description": "`too_long` where the recording is over the audio limit and its audio is not sent; null otherwise."
+    },
+    "text": {
+      "type": "string",
+      "description": "The transcript, whole or cut; absent without one or with transcripts switched off."
+    },
+    "text_len": {
+      "type": "integer",
+      "description": "The transcript's length in bytes, whenever there is one."
+    },
+    "text_cut": {
+      "type": "boolean",
+      "description": "Present and true when `text` is shorter than the transcript."
+    }
+  },
+  "required": ["id", "file", "started", "length_s", "states", "title", "summary", "tags", "people", "projects", "tasks", "events", "changes", "notes", "model", "organised_at", "usage", "audio"],
+  "additionalProperties": false,
+  "$defs": {
+    "instant": {
+      "type": "string",
+      "format": "date-time",
+      "description": "A moment in UTC, `2026-11-01T14:02:11Z`."
+    },
+    "memo_states": {
+      "type": "object",
+      "description": "Where a memo's transcript and organising are.",
+      "properties": {
+        "transcribe": {
+          "type": "string",
+          "enum": ["not_queued", "queued", "working", "done", "no_speech", "failed"],
+          "description": "Where the transcript is."
+        },
+        "organise": {
+          "type": "string",
+          "enum": ["not_organised", "queued", "working", "organised", "failed"],
+          "description": "Where the organising is."
+        }
+      },
+      "required": ["transcribe", "organise"],
+      "additionalProperties": false
+    },
+    "change_note": {
+      "type": "object",
+      "description": "A change a memo or an answer made to existing items.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "`ch-12`: what the events of this change name in their `change`."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["done", "reopen", "reschedule", "delete"],
+          "description": "What it did; both kinds of reschedule are `reschedule`."
+        },
+        "items": {
+          "type": "array",
+          "description": "The item and any further items the change took together.",
+          "items": {"$ref": "#/$defs/item_ref"}
+        },
+        "title": {
+          "type": "string",
+          "description": "The item's title when it was changed."
+        },
+        "phrase": {
+          "type": "string",
+          "description": "The speaker's words for the item."
+        },
+        "undone": {
+          "type": "boolean",
+          "description": "True once the change was undone."
+        }
+      },
+      "required": ["id", "kind", "items", "title", "phrase", "undone"],
+      "additionalProperties": false
+    },
+    "item_ref": {
+      "type": "object",
+      "description": "A task or an event by its number on the device.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["task", "event"],
+          "description": "A task or an event."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Its number on the device."
+        }
+      },
+      "required": ["kind", "id"],
+      "additionalProperties": false
+    },
+    "usage": {
+      "type": "object",
+      "description": "What a memo cost.",
+      "properties": {
+        "tx_s": {
+          "type": ["integer", "null"],
+          "description": "Seconds of audio transcribed."
+        },
+        "in": {
+          "type": ["integer", "null"],
+          "description": "Tokens sent to the language model."
+        },
+        "out": {
+          "type": ["integer", "null"],
+          "description": "Tokens the language model answered."
+        },
+        "est": {
+          "type": "array",
+          "description": "Which of `tx`, `in`, `out` are estimates.",
+          "items": {"type": "string"}
+        }
+      },
+      "required": ["tx_s", "in", "out"],
+      "additionalProperties": false
+    }
+  }
+}

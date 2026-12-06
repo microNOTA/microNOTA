@@ -1,0 +1,18 @@
+{
+  "releases": [
+    {"tag": "v0.1.0-rc.0", "case": "older-preview", "published_at": "2026-09-25T08:00:00Z",
+     "note": "older than the 0.1.0-rc.1 the development builds run: on the preview channel the page installs it after the downgrade confirmation."},
+    {"tag": "v0.1.0", "case": "older", "published_at": "2026-10-01T08:00:00Z",
+     "note": "the older stable release; the page installs it after the downgrade confirmation."},
+    {"tag": "v0.2.0", "case": "stable", "published_at": "2026-10-15T08:00:00Z",
+     "note": "the stable release a device on 0.1.0 is offered."},
+    {"tag": "v0.2.1", "case": "wrong-board", "published_at": "2026-10-20T08:00:00Z", "board": "other-board-v9",
+     "note": "its manifest names another board: never offered."},
+    {"tag": "v0.2.2", "case": "old-generation", "published_at": "2026-10-25T08:00:00Z", "data_generation": 0,
+     "note": "its data generation is below the device's: never offered."},
+    {"tag": "v0.2.3", "case": "crashes", "published_at": "2026-10-30T08:00:00Z", "crash": true,
+     "note": "its A is meant to stop before its healthy start (a real one is given with --app-image)."},
+    {"tag": "v0.3.0-rc.1", "case": "pre-release", "published_at": "2026-11-05T08:00:00Z",
+     "note": "the preview channel's pre-release."}
+  ]
+}

@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-short-sleep
+language: rust
+severity: error
+message: A sleep under 10 ms is zero FreeRTOS ticks and spins.
+note: |-
+  Measured, see firmware/AGENTS.md "Heap": `thread::sleep(1 ms)` starves IDLE0 and trips the watchdog; sleep at least 10 ms.
+files:
+  - firmware/src/**/*.rs
+  - crates/*/src/**/*.rs
+ignores:
+  - crates/sim/**
+  - crates/ui-snapshots/**
+rule:
+  kind: call_expression
+  all:
+    - has:
+        field: function
+        regex: '(^|::)sleep$'
+    - has:
+        field: arguments
+        has:
+          kind: call_expression
+          any:
+            - all:
+                - has: { field: function, regex: 'Duration::from_millis$' }
+                - has:
+                    field: arguments
+                    has: { kind: integer_literal, regex: '^[0-9](_?u(32|64))?$' }
+            - has: { field: function, regex: 'Duration::from_(micros|nanos)$' }
+  not:
+    matches: in-test

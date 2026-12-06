@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "nota-core"
+version = "0.1.0-rc.1"
+description = "Domain types and every rule of microNOTA; no I/O."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The wire and file types and the hashing of the web page's password and the API tokens: RustCrypto, pure Rust, the same
+# code on the host and the board.
+serde = { version = "=1.0.229", default-features = false, features = ["derive", "std"] }
+serde_json = "=1.0.154"
+sha2 = { version = "=0.11.3", default-features = false }
+hmac = { version = "=0.13.0", default-features = false }
+pbkdf2 = { version = "=0.13.0", default-features = false, features = ["hmac"] }
+
+[features]
+# The three switches after `placeholders` are on here so the host tests cover the parts; the firmware crate leaves them off
+# (its `default` has none of them), so the product build is without them.
+default = ["placeholders", "microsoft-connector", "google-connector", "locked-install"]
+# The fixed sample data set of the placeholder screens: on until the features behind them land.
+placeholders = []
+# The Microsoft calendar and To Do connector: its Connect button, its client-id form and its sign-in routes. Off: a
+# connection of this kind cannot be started and a stored one does not sync.
+microsoft-connector = []
+# The same for the Google Calendar and Tasks connector.
+google-connector = []
+# The locked install kind (chip lock-down): what the Card section of the page says of it. The release files carry it only
+# when `tools/release/manifest.py make` is given `--with-locked-install`.
+locked-install = []
+# Field log v4: the timeline, the new lines, the marker row; `fl=4`. Off in a
+# product build, which keeps `fl=3` and 64 event lines.
+fieldlog = []
+# The field-test build's content switch: memo titles and the services' error texts in the field log (`fieldlog/content.rs`).
+fieldlog-content = ["fieldlog"]
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+proptest = "=1.12.0"
+# Card encryption's host tests only: the XTS code runs over the `Aes128Port` trait, whose test implementation is this crate; no firmware image contains it.
+aes = { version = "=0.9.4", default-features = false }

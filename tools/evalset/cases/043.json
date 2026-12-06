@@ -1,0 +1,19 @@
+{
+  "id": "043",
+  "group": "empty",
+  "lang": "de",
+  "note": "Nothing to organise; the memo still gets a title and a summary.",
+  "transcript": "Äh, ich teste nur kurz das Mikrofon, eins, zwei, drei.",
+  "recorded": "2026-10-22 18:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "must_not": {
+      "any_date": true
+    }
+  }
+}

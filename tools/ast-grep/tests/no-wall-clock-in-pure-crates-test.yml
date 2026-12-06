@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-wall-clock-in-pure-crates
+valid:
+  - 'fn f(clock: &dyn Clock) { let t = clock.now(); }'
+  - '#[cfg(test)] mod tests { fn f() { let t = Instant::now(); } }'
+invalid:
+  - 'fn f() { let t = Instant::now(); }'
+  - 'fn f() { let t = std::time::SystemTime::now(); }'

@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-short-sleep
+valid:
+  - 'fn f() { thread::sleep(Duration::from_millis(10)); }'
+  - 'fn f() { std::thread::sleep(Duration::from_millis(K_WAIT)); }'
+  - '#[cfg(test)] mod tests { fn f() { thread::sleep(Duration::from_millis(1)); } }'
+invalid:
+  - 'fn f() { thread::sleep(Duration::from_millis(1)); }'
+  - 'fn f() { std::thread::sleep(std::time::Duration::from_millis(5)); }'
+  - 'fn f() { sleep(Duration::from_micros(500)); }'

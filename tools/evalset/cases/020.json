@@ -1,0 +1,19 @@
+{
+  "id": "020",
+  "group": "idea",
+  "lang": "en",
+  "note": "An idea or wish is not a task unless the speaker commits to it.",
+  "transcript": "It would be nice to learn the guitar someday.",
+  "recorded": "2026-10-22 20:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "must_not": {
+      "any_date": true
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-wall-clock-in-pure-crates
+language: rust
+severity: error
+message: The portable rule crates do not read the wall clock.
+note: |-
+  Time comes in through the ports (`nota_core::ports::Clock`) so `nota-sim` can run every rule in virtual time.
+files:
+  - crates/core/src/**/*.rs
+  - crates/sim/src/**/*.rs
+  - crates/audio/src/**/*.rs
+  - crates/ui/src/**/*.rs
+rule:
+  kind: call_expression
+  has:
+    field: function
+    regex: '(^|::)(Instant|SystemTime)::now$'
+  not:
+    matches: in-test

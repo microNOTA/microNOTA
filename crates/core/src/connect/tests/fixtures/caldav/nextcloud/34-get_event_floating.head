@@ -1,0 +1,5 @@
+HTTP/1.1 200 OK
+Content-Type: text/calendar; charset=utf-8; component=vevent
+etag: "cedd9acfae00ed47195d84aa872adbca"
+oc-etag: "cedd9acfae00ed47195d84aa872adbca"
+# other headers dropped: alt-svc, cf-cache-status, cf-ray, connection, content-disposition, content-length, content-security-policy, date, last-modified, nel, referrer-policy, report-to, server, set-cookie, strict-transport-security, x-content-type-options, x-frame-options, x-permitted-cross-domain-policies, x-powered-by, x-request-id, x-robots-tag, x-user-id

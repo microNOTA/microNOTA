@@ -1,0 +1,155 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: release
+# The files the website's flasher installs (docs/release.md). It runs only for a tag `vX.Y.Z` or
+# `vX.Y.Z-rc.N` and by hand, never on a push to main, so a push costs no minutes of it. It builds the PRODUCT firmware once
+# (no placeholders: the ci.yml firmware job builds the default image with them) and the updater B, runs that job's gates,
+# signs A and B, makes the ten files of the open install kind with tools/release/manifest.py and uploads them as an artifact. A pushed tag signs
+# with the project key (the secret NOTA_RELEASE_KEY of the environment `release`, read by the one signing step below and by nothing else) and
+# also makes a DRAFT GitHub Release of this repository with the same files (the user writes the notes and publishes it;
+# `-rc.N` is marked a pre-release); by hand (`gh workflow run release.yml --ref <branch>`) it signs with a throwaway key
+# (`signer` test: images no device trusts) and stops at the artifact: a dry run. The locked install kind is not released
+# (its bootloader is the user's, tools/release/locked/). The toolchain steps are those of
+# ci.yml's firmware job. The job runs only in the public repository, microNOTA/microNOTA: in any other repository (a fork,
+# the private development repository) the tag and the run by hand start nothing.
+on:
+  push: { tags: ["v*"] }
+  workflow_dispatch:
+env: { CARGO_TERM_COLOR: always }
+permissions: { contents: read }
+jobs:
+  # The job id is `firmware` on purpose: rust-cache puts GITHUB_JOB into its key, so this job restores the cache that ci.yml's
+  # firmware job saves on main (same `key:` input, same ESP-IDF build) instead of building ESP-IDF from nothing.
+  firmware:
+    name: release
+    if: github.repository == 'microNOTA/microNOTA'
+    # the project key is an environment secret: only a pushed v* tag names the environment, so a run by hand never
+    # waits for its reviewer and never sees the key; the empty name means no environment
+    environment: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && 'release' || '' }}
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      # before the long build: a tag that is not the version of firmware/Cargo.toml fails here
+      - name: The tag is the version
+        if: github.event_name == 'push'
+        env: { TAG: "${{ github.ref_name }}" }
+        run: python3 -I tools/release/manifest.py check-tag --tag "$TAG"
+      - name: Install the Xtensa toolchain (espup 0.16.0)
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          curl -fsSL -o /tmp/espup https://github.com/esp-rs/espup/releases/download/v0.16.0/espup-x86_64-unknown-linux-gnu
+          chmod +x /tmp/espup
+          /tmp/espup install --toolchain-version 1.98.1.0 --targets esp32s3 --export-file "$HOME/export-esp.sh"
+      - run: cargo install ldproxy --version =0.3.5 --locked
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL"
+      # restores what main's firmware job saved (same key, same job id) and saves nothing
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-directories: .embuild
+          key: ${{ hashFiles('sdkconfig.defaults', 'partitions.csv', '.cargo/config.toml', 'components_esp32s3.lock') }}
+          save-if: false
+      - name: Build the product firmware (release, no placeholders)
+        run: |
+          . "$HOME/export-esp.sh"
+          cargo +esp fw --no-default-features --locked
+      # B has no placeholders feature to turn off; never add `updater` to A's build (its descriptor would be B's)
+      - name: Build the updater B
+        run: |
+          . "$HOME/export-esp.sh"
+          cargo +esp fw-updater --locked
+      - name: TLS verification stays on
+        run: tools/check.sh --sdkconfig-tls
+      # the release grep of the check set: no sample title, no field log, no test CA; the same rule is in manifest.py
+      - name: The images are product images
+        run: |
+          tools/check.sh --grep-image absent
+          env NOTA_IMAGE_BIN=updater tools/check.sh --grep-image absent
+      # esptool elf2image --secure-pad-v2 of both ELFs into target/check/size/release.bin and release.updater.bin, and the size
+      # gates (A over its slot's size limit or B over its own exits 1); no record is written
+      - name: Padded images and their size gates
+        run: |
+          python3 -I tools/size/report.py --profile release --no-record
+          # the python env of the IDF line in .cargo/config.toml: a restored older cache may hold the env of another line
+          LINE=$(sed -n 's/^ESP_IDF_VERSION = "tag:v\([0-9]*\.[0-9]*\)\..*/\1/p' .cargo/config.toml)
+          echo "PY=$(ls "$PWD"/.embuild/espressif/python_env/idf"$LINE"_*/bin/python | head -n 1)" >> "$GITHUB_ENV"
+          mkdir -p dist/in
+      # the one step that reads the project key: a pushed tag only (never a pull request, ci.yml or a run by hand), the key in a
+      # file readable by this user only, outside the checkout and dist/, removed on every exit, never echoed, uploaded or cached
+      - name: Sign A and B with the project key
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env: { NOTA_RELEASE_KEY: "${{ secrets.NOTA_RELEASE_KEY }}" }
+        run: |
+          test -n "$NOTA_RELEASE_KEY" || { echo "the Actions secret NOTA_RELEASE_KEY is empty or missing"; exit 1; }
+          umask 077
+          key="$RUNNER_TEMP/release-signing-key.pem"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$NOTA_RELEASE_KEY" > "$key"
+          unset NOTA_RELEASE_KEY
+          "$PY" -m espsecure sign-data --version 2 --keyfile "$key" --output dist/in/FIRMWARE.BIN target/check/size/release.bin
+          "$PY" -m espsecure sign-data --version 2 --keyfile "$key" --output dist/in/UPDATER.BIN target/check/size/release.updater.bin
+      # a run by hand: images no device trusts, `signer` test in the manifest
+      - name: Sign A and B with a throwaway key
+        if: ${{ !(github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/throwaway-signing-key.pem"
+          trap 'rm -f "$key"' EXIT
+          "$PY" -m espsecure generate-signing-key --version 2 --scheme rsa3072 "$key"
+          "$PY" -m espsecure sign-data --version 2 --keyfile "$key" --output dist/in/FIRMWARE.BIN target/check/size/release.bin
+          "$PY" -m espsecure sign-data --version 2 --keyfile "$key" --output dist/in/UPDATER.BIN target/check/size/release.updater.bin
+      # the notices file: every dependency of the image (cargo metadata offline: the registry is in the cache the build just used)
+      # and the other third-party material; it fails the job on an unknown or disallowed licence. It is a release file like the
+      # ELFs: in SHA256SUMS and manifest.json, never flashed.
+      - name: Third-party notices
+        run: env RUSTUP_TOOLCHAIN=esp python3 -I tools/release/licences.py --out dist/in/THIRD-PARTY.md
+      - name: Make the release files
+        id: make
+        env:
+          IS_TAG: "${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}"
+          TAG: "${{ github.ref_name }}"
+        run: |
+          tag=(); signer=test
+          if [ "$IS_TAG" = true ]; then tag=(--tag "$TAG"); signer=project; fi
+          # the table offset is the build's; the release build's newest generated sdkconfig
+          SDKCONFIG=$(ls -t target/xtensa-esp32s3-espidf/release/build/esp-idf-sys-*/out/sdkconfig | head -n 1)
+          # 0.1.0 offers the open install kind only: make is not told to add the locked kind
+          python3 -I tools/release/manifest.py make --out dist/release "${tag[@]}" --signer "$signer" --commit "$GITHUB_SHA" \
+            --bootloader target/xtensa-esp32s3-espidf/release/bootloader.bin --app dist/in/FIRMWARE.BIN --updater dist/in/UPDATER.BIN \
+            --elf target/xtensa-esp32s3-espidf/release/firmware --updater-elf target/xtensa-esp32s3-espidf/release/updater \
+            --third-party dist/in/THIRD-PARTY.md \
+            --github-output "$GITHUB_OUTPUT" --sdkconfig "$SDKCONFIG"
+          python3 -I tools/release/manifest.py verify dist/release --sdkconfig "$SDKCONFIG"
+      - name: Summary
+        env: { VERSION: "${{ steps.make.outputs.version }}", CHANNEL: "${{ steps.make.outputs.channel }}" }
+        run: |
+          {
+            echo "### Release files \`${VERSION}\` (${CHANNEL}), commit \`${GITHUB_SHA::9}\`"
+            echo "Flash them from the downloaded folder (never \`nvs\`; the offsets are those of \`partitions.csv\`):"
+            echo '```'
+            python3 -I tools/release/manifest.py flash-line dist/release
+            echo '```'
+            echo "\`firmware.elf\` is for crash decoding, not for flashing. \`manifest.json\` and \`SHA256SUMS\` are what the website reads."
+            echo '```'
+            cat dist/release/SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ github.sha }}
+          path: dist/release/
+          retention-days: 14
+          if-no-files-found: error
+      # only a pushed tag: by hand this job ends with the artifact above. A draft: the user writes the notes and publishes.
+      - name: Draft the GitHub Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: "${{ github.token }}"
+          TAG: "${{ github.ref_name }}"
+          PRERELEASE: "${{ steps.make.outputs.prerelease }}"
+        run: |
+          flags=(--draft --verify-tag --title "$TAG" --notes "")
+          if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi
+          gh release create "$TAG" "${flags[@]}" dist/release/*

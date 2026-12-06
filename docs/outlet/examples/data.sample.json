@@ -1,0 +1,439 @@
+{
+  "agenda": {
+    "events": [
+      {
+        "all_day": false,
+        "changed": "2026-10-14T17:46:40Z",
+        "created": "2026-10-14T17:46:40Z",
+        "date_origin": "explicit",
+        "date_phrase": "",
+        "end": {
+          "until": {
+            "date": "2026-10-27",
+            "time": "10:15"
+          }
+        },
+        "id": 1,
+        "links": [
+          {
+            "connection": "calendar",
+            "href": "/dav/nota/dentist-9.ics",
+            "id": "dentist-9",
+            "occurrence": null
+          }
+        ],
+        "notes": "bring the card",
+        "people": [
+          "Dr. Kim"
+        ],
+        "place": "Main Street 4",
+        "ref": "uid-9",
+        "reminders": [
+          {
+            "before": 60,
+            "state": "pending"
+          }
+        ],
+        "source": {
+          "kind": "page"
+        },
+        "start": {
+          "date": "2026-10-27",
+          "time": "09:30",
+          "zone": "Europe/Berlin"
+        },
+        "title": "Dentist"
+      },
+      {
+        "all_day": false,
+        "changed": "2026-10-14T17:46:40Z",
+        "created": "2026-10-14T17:46:40Z",
+        "date_origin": "unknown",
+        "date_phrase": "",
+        "end": null,
+        "id": 2,
+        "links": [],
+        "notes": "",
+        "people": [],
+        "place": "",
+        "ref": null,
+        "reminders": [],
+        "source": {
+          "kind": "page"
+        },
+        "start": null,
+        "title": "Pick a date for the party"
+      },
+      {
+        "all_day": true,
+        "changed": "2026-10-14T17:46:40Z",
+        "created": "2026-10-14T17:46:40Z",
+        "date_origin": "unknown",
+        "date_phrase": "",
+        "end": {
+          "minutes": 90
+        },
+        "id": 3,
+        "links": [],
+        "notes": "",
+        "people": [],
+        "place": "",
+        "ref": null,
+        "reminders": [],
+        "source": {
+          "kind": "memo",
+          "memo": 7
+        },
+        "start": {
+          "date": "2026-10-28",
+          "time": null,
+          "zone": "Europe/Berlin"
+        },
+        "title": "Plumber visit"
+      }
+    ],
+    "projects": [
+      {
+        "aliases": [
+          "Office"
+        ],
+        "archived": false,
+        "description": "",
+        "name": "Work"
+      },
+      {
+        "archived": false,
+        "description": "",
+        "name": "Home & Garden",
+        "parent": "Work"
+      }
+    ],
+    "questions": [
+      {
+        "asked": "2026-10-14T17:51:40Z",
+        "candidates": [
+          {
+            "id": 1,
+            "kind": "task"
+          },
+          {
+            "id": 1,
+            "kind": "event"
+          }
+        ],
+        "change": null,
+        "id": 1,
+        "memo": 7,
+        "moment": "2026-10-26T07:33:20Z",
+        "outcome": null,
+        "pending": {
+          "change": "done",
+          "item": null,
+          "kind": "change",
+          "phrase": "the dentist"
+        },
+        "text": "Which dentist?"
+      }
+    ],
+    "tags": [
+      {
+        "name": "urgent"
+      },
+      {
+        "name": "Home"
+      },
+      {
+        "name": "calls"
+      }
+    ],
+    "tasks": [
+      {
+        "changed": "2026-10-14T17:49:10Z",
+        "created": "2026-10-14T17:48:20Z",
+        "date_origin": "relative",
+        "date_phrase": "next Friday at three",
+        "description": "with the PDF attached",
+        "done": false,
+        "done_at": null,
+        "due": {
+          "date": "2026-10-23",
+          "time": "15:00",
+          "zone": "Europe/Berlin"
+        },
+        "id": 1,
+        "links": [],
+        "priority": 4,
+        "project": "Work",
+        "ref": "vk:42",
+        "reminders": [
+          {
+            "before": 30,
+            "state": "snoozed",
+            "until": "2026-10-14T18:01:40Z"
+          },
+          {
+            "at": {
+              "date": "2026-10-23",
+              "time": "08:00",
+              "zone": "Europe/Berlin"
+            },
+            "state": "pending"
+          }
+        ],
+        "series": {
+          "id": 3,
+          "rule": {
+            "kind": "weeks",
+            "n": 1,
+            "weekdays": [
+              "mon",
+              "fri"
+            ]
+          }
+        },
+        "source": {
+          "kind": "page"
+        },
+        "tags": [
+          "urgent",
+          "Home"
+        ],
+        "title": "Send the invoice"
+      },
+      {
+        "changed": "2026-10-14T17:51:40Z",
+        "created": "2026-10-14T17:46:40Z",
+        "date_origin": "unknown",
+        "date_phrase": "",
+        "description": "",
+        "done": true,
+        "done_at": "2026-10-14T17:51:40Z",
+        "due": null,
+        "id": 2,
+        "links": [],
+        "priority": 0,
+        "project": "Inbox",
+        "ref": null,
+        "reminders": [],
+        "series": null,
+        "source": {
+          "kind": "page"
+        },
+        "tags": [],
+        "title": "Water the plants"
+      },
+      {
+        "changed": "2026-10-14T17:46:40Z",
+        "created": "2026-10-14T17:46:40Z",
+        "date_origin": "unknown",
+        "date_phrase": "",
+        "description": "",
+        "done": false,
+        "done_at": null,
+        "due": null,
+        "id": 3,
+        "links": [],
+        "priority": 0,
+        "project": "Home & Garden",
+        "project_parent": "Work",
+        "ref": null,
+        "reminders": [],
+        "series": null,
+        "source": {
+          "kind": "memo",
+          "memo": 7
+        },
+        "tags": [],
+        "title": "Call the plumber"
+      }
+    ]
+  },
+  "connections": {
+    "calendar": {
+      "kind": "caldav",
+      "label": "anna@example.org",
+      "remind": true,
+      "same_account": false,
+      "tenant": "",
+      "url": "https://dav.example.org/dav/",
+      "user": "anna"
+    },
+    "tasks": {
+      "kind": "microsoft",
+      "label": "anna@example.com",
+      "remind": false,
+      "same_account": false,
+      "tenant": "organizations",
+      "url": "",
+      "user": ""
+    }
+  },
+  "device": "nota-1a2b",
+  "exported": "2026-11-01T14:02:11Z",
+  "format": 1,
+  "kind": "nota-data",
+  "memos": [
+    {
+      "audio": null,
+      "changes": [],
+      "events": [],
+      "file": "R0000007",
+      "id": 7,
+      "length_s": 12,
+      "model": null,
+      "notes": [],
+      "organised_at": null,
+      "people": [],
+      "projects": [],
+      "started": "2026-11-01T14:02:11Z",
+      "states": {
+        "organise": "not_organised",
+        "transcribe": "not_queued"
+      },
+      "summary": [],
+      "tags": [],
+      "tasks": [],
+      "title": null,
+      "usage": null
+    },
+    {
+      "audio": null,
+      "changes": [
+        {
+          "id": "ch-1",
+          "items": [
+            {
+              "id": 2,
+              "kind": "task"
+            }
+          ],
+          "kind": "done",
+          "phrase": "the plants",
+          "title": "Water the plants",
+          "undone": false
+        }
+      ],
+      "events": [
+        3
+      ],
+      "file": "R0000007",
+      "id": 7,
+      "length_s": 95,
+      "model": "test-model",
+      "notes": [
+        "Cut one task: too many"
+      ],
+      "organised_at": "2026-10-14T17:51:40Z",
+      "people": [
+        "Ana"
+      ],
+      "projects": [
+        "Home & Garden"
+      ],
+      "started": "2026-10-14T17:46:40Z",
+      "states": {
+        "organise": "organised",
+        "transcribe": "done"
+      },
+      "summary": [
+        "Call the plumber",
+        "Invoice is out"
+      ],
+      "tags": [
+        "calls"
+      ],
+      "tasks": [
+        3
+      ],
+      "text": "Call the plumber at five.",
+      "text_len": 25,
+      "title": "Plumber and invoice",
+      "usage": {
+        "est": [
+          "out"
+        ],
+        "in": 1200,
+        "out": 340,
+        "tx_s": 95
+      }
+    }
+  ],
+  "settings": {
+    "defaults": {
+      "event_minutes": 60,
+      "morning": "09:00"
+    },
+    "draw": "normal",
+    "hold_ms": 500,
+    "invert": false,
+    "organise": true,
+    "outlet": {
+      "audio": false,
+      "kinds": [
+        "memo.recorded",
+        "memo.transcribed",
+        "memo.organised",
+        "memo.deleted",
+        "task.changed",
+        "event.changed",
+        "question.settled"
+      ],
+      "pull": true,
+      "transcripts": true
+    },
+    "prices": {
+      "in": 100000,
+      "out": 500000,
+      "tx": 4500
+    },
+    "rail": "auto",
+    "refresh": 80,
+    "reminders": {
+      "on": true,
+      "since": null
+    },
+    "saver": true,
+    "shortcuts": [
+      "tasks",
+      "calendar"
+    ],
+    "sleep_s": 20,
+    "transcribe": true,
+    "vocab": [
+      "Anneliese",
+      "Müller"
+    ],
+    "volume": 80,
+    "zone": "Europe/Berlin"
+  },
+  "usage": {
+    "months": [
+      {
+        "in": 0,
+        "in_est": 0,
+        "m": "2026-10",
+        "out": 0,
+        "out_est": 0,
+        "tx_s": 600,
+        "tx_s_est": 0
+      },
+      {
+        "in": 1200,
+        "in_est": 0,
+        "m": "2026-11",
+        "out": 340,
+        "out_est": 0,
+        "tx_s": 0,
+        "tx_s_est": 60
+      }
+    ],
+    "older": {
+      "in": 0,
+      "in_est": 0,
+      "out": 0,
+      "out_est": 0,
+      "tx_s": 0,
+      "tx_s_est": 0
+    }
+  }
+}

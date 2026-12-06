@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//example//params//EN
+BEGIN:VEVENT
+UID:params1@example.com
+DTSTAMP:19970610T172345Z
+DTSTART;TZID=America/New_York:19970714T133000
+DTEND;TZID=America/New_York:19970714T143000
+ATTENDEE;DELEGATED-TO="mailto:jdoe@example.com","mailto:jqpublic@example.com":mailto:jsmith@example.com
+ORGANIZER;CN="John Smith: Sales; West":mailto:jsmith@example.com
+DESCRIPTION;ALTREP="cid:part1.0001@example.org":The Fall'98 Wild Wizards Conference - - Las Vegas\, NV\, USA
+LOCATION;ALTREP="http://xyzcorp.com/conf-rooms/f123.vcf":Conference Room - F123\, Bldg. 002
+SUMMARY:Project XYZ Final Review\nConference Room - 3B\nCome Prepared.\\ Bring a backslash.
+x-lower;x-param=a,b;X-QUOTED="":kept
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,51 @@
+{
+  "id": "025",
+  "group": "change",
+  "lang": "en",
+  "note": "Two open tasks fit, so nothing is changed and a question is raised.",
+  "transcript": "The dentist task is done.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Call the dentist",
+        "project": null,
+        "due": "2026-10-23",
+        "time": null
+      },
+      {
+        "title": "Pay the dentist",
+        "project": null,
+        "due": "2026-10-25",
+        "time": null
+      },
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": null,
+        "time": null
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "done",
+        "phrase": "the dentist task",
+        "new_date": null,
+        "new_time": null,
+        "match": null,
+        "question": true
+      }
+    ],
+    "questions": [
+      "change"
+    ]
+  }
+}

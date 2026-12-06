@@ -1,0 +1,7 @@
+T,boot=1,wake=power_on,utc=1791950000,awake_ms=60210,vbat_start=4060,vbat_end=4052,rec_s=12,play_s=0,web_home_s=0,web_ap_s=0,req=0
+T,boot=2,wake=button_a,utc=1791960000,awake_ms=15000,vbat_start=4044,vbat_end=4038,rec_s=8,play_s=3,web_home_s=0,web_ap_s=0,req=0
+T,boot=3,wake=button_a,utc=1791985000,awake_ms=22000,vbat_start=4030,vbat_end=4024,rec_s=0,play_s=14,web_home_s=0,web_ap_s=0,req=0,net=0,tx=0,wake_short=3
+T,boot=2,wake=button_a,utc=1792000000,awake_ms=21345,vbat_start=4012,vbat_end=4008,rec_s=0,play_s=0,web_home_s=0,web_ap_s=0,req=0,net=0,tx=0,wake_short=0,frame_ms=1964,cap_ms=na
+T,boot=7,wake=timer,utc=1792007200,awake_ms=140,vbat_start=4004,vbat_end=4004,rec_s=0,play_s=0,web_home_s=0,web_ap_s=0,req=0,net=0,tx=0,wake_short=0,frame_ms=na,cap_ms=na
+T,boot=8,wake=timer,utc=1792014400,awake_ms=150,vbat_start=4000,vbat_end=4000,rec_s=0,play_s=0,web_home_s=0,web_ap_s=0,req=0,net=0,tx=0,wake_short=0,frame_ms=na,cap_ms=na,rst=deep_sleep,fl=2
+T,boot=9,wake=button_a,utc=1792021000,awake_ms=30500,vbat_start=3994,vbat_end=3989,rec_s=5,play_s=0,web_home_s=0,web_ap_s=0,req=0,net=0,tx=0,wake_short=1,frame_ms=1980,cap_ms=412

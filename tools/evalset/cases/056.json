@@ -1,0 +1,27 @@
+{
+  "id": "056",
+  "group": "day-part",
+  "lang": "de",
+  "note": "'Früh' is the morning default, here as a task's due time.",
+  "borderline": "A task's 'morning' as 09:00 follows plan 6.1 rule 2; a key of a whole day with no time would be as defensible.",
+  "transcript": "Morgen früh muss ich die Pakete zur Post bringen.",
+  "recorded": "2026-10-22 18:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "pakete"
+        ],
+        "due": "2026-10-23",
+        "time": "09:00",
+        "origin": "relative"
+      }
+    ]
+  }
+}

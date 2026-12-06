@@ -1,0 +1,47 @@
+{
+  "id": "3f9a1c22-126",
+  "kind": "question.settled",
+  "format": 1,
+  "at": "2026-11-01T14:02:11Z",
+  "zone": "Europe/Berlin",
+  "local": "2026-11-01T15:02:11+01:00",
+  "device": "nota-1a2b",
+  "source": "voice",
+  "data": {
+    "id": 1,
+    "memo": 7,
+    "text": "Which dentist?",
+    "pending": {
+      "kind": "change",
+      "change": "done",
+      "phrase": "the dentist",
+      "item": null
+    },
+    "candidates": [
+      {
+        "kind": "task",
+        "id": 1
+      },
+      {
+        "kind": "event",
+        "id": 1
+      }
+    ],
+    "asked": "2026-10-14T17:51:40Z",
+    "moment": "2026-10-26T07:33:20Z",
+    "outcome": "answered",
+    "change": {
+      "id": "ch-1",
+      "kind": "done",
+      "items": [
+        {
+          "kind": "task",
+          "id": 2
+        }
+      ],
+      "title": "Water the plants",
+      "phrase": "the plants",
+      "undone": false
+    }
+  }
+}

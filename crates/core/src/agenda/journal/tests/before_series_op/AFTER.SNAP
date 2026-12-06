@@ -1,0 +1,17 @@
+{"kind":"nota-agenda","schema":1,"seq":10,"next":{"task":4,"event":4,"project":4,"tag":4,"question":2,"change":2,"series":4}}
+{"t":"project","id":1,"title":"Inbox","order":0,"changed":0}
+{"t":"project","id":2,"title":"Work","order":1,"changed":100}
+{"t":"project","id":3,"title":"Home & Garden","order":2,"changed":100}
+{"t":"tag","id":1,"title":"urgent","changed":100}
+{"t":"tag","id":2,"title":"Home","changed":100}
+{"t":"tag","id":3,"title":"calls","changed":100}
+{"t":"task","id":1,"title":"Send the invoice","description":"with the PDF attached","project_id":2,"labels":[1,2],"priority":4,"due_date":"2026-10-23","due_time":"15:00","zone":"Europe/Berlin","date_phrase":"next Friday at three","date_origin":"relative","reminders":[{"before":30,"state":{"snoozed":500}},{"at":{"date":"2026-10-23","time":"08:00","zone":"Europe/Berlin"},"state":"pending"}],"done":true,"done_at":400,"series":{"id":3,"rule":{"weeks":{"n":1,"weekdays":[0,4]}}},"source":"page","created":100,"changed":180,"remote_id":"remote-1"}
+{"t":"task","id":2,"title":"Water the plants","project_id":1,"done":true,"done_at":300,"source":"page","created":100,"changed":300}
+{"t":"task","id":3,"title":"Call the plumber","project_id":3,"source":{"memo":7},"created":100,"changed":100}
+{"t":"event","id":1,"title":"Dentist","start_date":"2026-10-27","start_time":"09:30","zone":"Europe/Berlin","end":{"until":{"date":"2026-10-27","time":"10:15"}},"place":"Main Street 4","people":["Dr. Kim","Ana"],"notes":"bring the card","reminders":[{"before":60,"state":"pending"}],"date_origin":"explicit","source":"page","created":100,"changed":100}
+{"t":"event","id":2,"title":"Pick a date for the party","source":"page","created":100,"changed":100}
+{"t":"event","id":3,"title":"Plumber visit","start_date":"2026-10-27","zone":"Europe/Berlin","source":{"memo":7},"created":100,"changed":100}
+{"t":"memo","memo":7,"title":"Memo 7","summary":["First point","Second point"],"labels":[3],"people":["Ana"],"projects":[3],"tasks":[3],"events":[3],"changes":[1],"notes":["Cut one task: too many"],"model":"test-model","schema":2,"at":200}
+{"t":"question","id":1,"memo":7,"text":"Which one?","pending":{"change":{"kind":"done","phrase":"the call"}},"candidates":[{"task":1},{"task":2}],"asked":250,"moment":900}
+{"t":"change","id":1,"memo":7,"kind":"done","item":{"task":2},"title":"the task","phrase":"that one","before":{"done":{"done":false}},"after":{"done":{"done":true,"done_at":300}},"at":300,"stamp":300}
+{"end":16,"crc":"f5197a2f"}

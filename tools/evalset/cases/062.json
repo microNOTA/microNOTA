@@ -1,0 +1,41 @@
+{
+  "id": "062",
+  "group": "delete",
+  "lang": "en",
+  "note": "Nothing fits: no candidate, nothing is deleted, the memo's result says so.",
+  "transcript": "Delete the piano lesson.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": null,
+        "time": null
+      }
+    ],
+    "events": [
+      {
+        "title": "Dentist",
+        "start": "2026-10-27",
+        "time": "08:30"
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "delete",
+        "phrase": "the piano lesson",
+        "new_date": null,
+        "new_time": null
+      }
+    ]
+  }
+}

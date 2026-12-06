@@ -1,0 +1,38 @@
+{
+  "id": "070",
+  "group": "duplicate",
+  "lang": "en",
+  "note": "A done task with the same name does not block a new one.",
+  "transcript": "Buy milk.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": null,
+        "time": null,
+        "done": true
+      }
+    ]
+  },
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "milk"
+        ],
+        "due": null,
+        "time": null,
+        "origin": "none"
+      }
+    ],
+    "already_listed": []
+  }
+}

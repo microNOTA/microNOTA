@@ -1,0 +1,178 @@
+{
+  "name": "microNOTA messages",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "cd6b7255-f96e-520f-8a4e-d4a33642f0ad",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "voice",
+              "leftValue": "={{ $json.source }}",
+              "rightValue": "voice",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "495d9328-c68f-59fb-90f7-9929822fb1ab",
+      "name": "Voice only",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Which events get a Telegram message, and what it says (Telegram HTML parse mode).\n// Set a kind to false to stop messages for it.\nconst TELL = { memo: true, task: true, event: true };\nconst LIMIT = 4000; // Telegram allows 4096 characters after parsing; the markup does not count\n\nconst esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst clip = (raw, left) => {\n  if (raw.length <= left) return raw;\n  return raw.slice(0, Math.max(left - 1, 0)).replace(/[\\ud800-\\udbff]$/, '') + '…';\n};\nconst compose = (lines) => {\n  let left = LIMIT;\n  const out = [];\n  for (const [raw, tag] of lines) {\n    if (left <= 0) break;\n    const line = clip(raw, left);\n    left -= line.length + 1;\n    out.push(tag ? `<${tag}>${esc(line)}</${tag}>` : esc(line));\n  }\n  return out.join('\\n');\n};\nconst str = (v) => (typeof v === 'string' ? v.trim() : '');\nconst when = (t) => (t && t.date ? t.date + (t.time ? ' ' + t.time : '') : '');\n\nconst items = [];\nfor (const { json: e } of $input.all()) {\n  const d = e.data ?? {};\n  let key;\n  let lines;\n  if (e.kind === 'memo.organised' && TELL.memo) {\n    // organised_at tells a memo organised again from a repeat of the same result\n    key = `memo:${d.id}:${d.organised_at}`;\n    lines = [[`Memo: ${str(d.title) || 'memo ' + d.id}`, 'b']];\n    for (const s of Array.isArray(d.summary) ? d.summary : []) lines.push([`• ${str(s)}`]);\n  } else if (e.kind === 'task.changed' && e.op === 'created' && TELL.task) {\n    // a repeating task is made as up to 100 instances at once: one message for the series\n    key = d.series ? `series:${d.series.id}` : `task:${d.id}:${d.created}`;\n    lines = [[`Task: ${str(d.title)}`, 'b']];\n    if (when(d.due)) lines.push([`Due ${when(d.due)}`]);\n    if (d.series) lines.push(['Repeats']);\n    if (str(d.description)) lines.push([str(d.description)]);\n  } else if (e.kind === 'event.changed' && e.op === 'created' && TELL.event) {\n    key = `event:${d.id}:${d.created}`;\n    lines = [[`Event: ${str(d.title)}`, 'b']];\n    if (when(d.start)) lines.push([`${when(d.start)}`]);\n    if (str(d.place)) lines.push([`At ${str(d.place)}`]);\n    if (str(d.notes)) lines.push([str(d.notes)]);\n  } else {\n    continue;\n  }\n  items.push({ json: { key, text: compose(lines) } });\n}\nreturn items;"
+      },
+      "id": "7c9f1047-9746-5fc5-8759-ba97f8e96ecc",
+      "name": "Pick what to tell",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "logic": "removeItemsWithAlreadySeenKeyValues",
+        "dedupeValue": "={{ $json.key }}",
+        "options": {
+          "scope": "node",
+          "historySize": 20000
+        }
+      },
+      "id": "3c3f908a-c9b4-57de-bd11-1abd863b6bc3",
+      "name": "Once per item",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        780,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "REPLACE-WITH-YOUR-CHAT-ID",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "none",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "db3e9a53-3342-57d3-b80a-876d680d8bb7",
+      "name": "Send message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        300
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE-WITH-YOUR-CREDENTIAL-ID",
+          "name": "microNOTA Telegram bot"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## microNOTA messages\n\nSee `tools/n8n/messages.md` in the microNOTA repository.\n\n**Change before you use it:**\n1. **Send message**: the Telegram credential (your bot) and the **Chat ID**.\n2. Import it, then pick it in the receiver's **Run messages** node and enable that node.\n\nSend-only: nothing here listens to Telegram.",
+        "height": 300,
+        "width": 520,
+        "color": 4
+      },
+      "id": "3aae6509-2538-5eb5-ba6c-c880d52f111b",
+      "name": "Set up first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -200
+      ]
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Voice only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Voice only": {
+      "main": [
+        [
+          {
+            "node": "Pick what to tell",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick what to tell": {
+      "main": [
+        [
+          {
+            "node": "Once per item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Once per item": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

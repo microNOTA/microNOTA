@@ -1,0 +1,16 @@
+# The screens the docs and the README show: `<golden name> <image name>`, one a line.
+# The golden is crates/ui-snapshots/golden/<golden name>.png; the image is docs/images/<image name>.png at 2x.
+# After a change here or to a golden: python3 tools/docs/shots.py, then commit the images (the check set compares them).
+
+home home
+home_web home-web-mode
+rec_loud recording
+memos_twelve memo-list
+views_memo memo-detail
+ag_tasks tasks
+rv_day calendar-day
+rv_week calendar-week
+rv_month calendar-month
+ag_question question
+standby standby
+settings settings

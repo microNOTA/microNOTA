@@ -1,0 +1,7 @@
+# Name,    Type, SubType, Offset,   Size
+nvs,       data, nvs,     0x11000,  0x10000
+otadata,   data, ota,     0x21000,  0x2000
+reserve,   data, undefined, 0x23000, 0xD000
+app0,      app,  ota_0,   0x30000,  0x6C0000
+updater,   app,  ota_1,   0x6F0000, 0x100000
+coredump,  data, coredump,0x7F0000, 0x10000

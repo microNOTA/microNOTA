@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "nota-sim"
+version = "0.1.0"
+description = "Host-only simulation: virtual clock, button scripts and fake ports for scenario tests."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+nota-core = { path = "../core", default-features = false }
+nota-storage = { path = "../storage" }
+nota-audio = { path = "../audio" }
+serde_json = "=1.0.154"
+
+[features]
+default = ["placeholders", "microsoft-connector", "google-connector", "locked-install"]
+# The placeholder screens in the simulated device.
+placeholders = ["nota-core/placeholders"]
+# The connector and install switches of nota-core, passed on (on by default here for the host tests; the firmware has them off).
+microsoft-connector = ["nota-core/microsoft-connector"]
+google-connector = ["nota-core/google-connector"]
+locked-install = ["nota-core/locked-install"]
+# The simulated device feeds field log v4; `tests/field_day_v4.rs` needs it.
+fieldlog = ["nota-core/fieldlog"]
+# The content switch: `tests/field_day_v5.rs` sweeps the lines both ways.
+fieldlog-content = ["fieldlog", "nota-core/fieldlog-content"]
+
+[[test]]
+name = "field_day_v4"
+required-features = ["fieldlog"]
+
+# The provider tests need the provider's connector in the build; a build without it (the lane without the defaults) skips them.
+[[test]]
+name = "app_conn_google"
+required-features = ["google-connector"]
+
+[[test]]
+name = "app_conn_google_map"
+required-features = ["google-connector"]
+
+[[test]]
+name = "app_conn_google_tasks"
+required-features = ["google-connector"]
+
+[[test]]
+name = "app_conn_google_todo"
+required-features = ["google-connector"]
+
+[[test]]
+name = "conn_google_secrecy"
+required-features = ["google-connector"]
+
+[[test]]
+name = "app_conn_graph"
+required-features = ["microsoft-connector"]
+
+[[test]]
+name = "app_conn_graph_map"
+required-features = ["microsoft-connector"]
+
+[[test]]
+name = "app_conn_graph_tasks"
+required-features = ["microsoft-connector"]
+
+[[test]]
+name = "conn_graph_secrecy"
+required-features = ["microsoft-connector"]
+
+[[test]]
+name = "app_conn_redeem"
+required-features = ["microsoft-connector", "google-connector"]
+
+[[test]]
+name = "app_conn_sign"
+required-features = ["microsoft-connector", "google-connector"]
+
+[[test]]
+name = "conn_secrecy"
+required-features = ["microsoft-connector", "google-connector"]
+
+[lints]
+workspace = true

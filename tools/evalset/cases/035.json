@@ -1,0 +1,29 @@
+{
+  "id": "035",
+  "group": "repeat",
+  "lang": "de",
+  "transcript": "Alle zwei Wochen am Dienstag muss ich die Pflanzen düngen, bis Ende Januar.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "pflanzen"
+        ],
+        "due": "2026-10-27",
+        "time": null,
+        "origin": "relative",
+        "repeat": {
+          "instances": 7,
+          "last": "2027-01-19"
+        }
+      }
+    ]
+  }
+}

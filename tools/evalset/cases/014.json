@@ -1,0 +1,30 @@
+{
+  "id": "014",
+  "group": "midnight",
+  "lang": "en",
+  "transcript": "Remind me tomorrow at nine to call the bank.",
+  "recorded": "2026-10-23 00:10",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "bank"
+        ],
+        "due": "2026-10-23",
+        "time": null,
+        "origin": "tomorrow",
+        "reminders": 1
+      }
+    ],
+    "questions": [
+      "day"
+    ]
+  },
+  "note": "Recorded Friday 00:10; the reminder's day is moved back to Friday and the `day` question asked."
+}

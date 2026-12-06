@@ -1,0 +1,22 @@
+{
+  "id": "003",
+  "group": "change",
+  "lang": "en",
+  "note": "One open task matches; 'Call the dentist' is nearest in date, so it is candidate 1 of the follow-up.",
+  "transcript": "The dentist call is done.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": ["Haus", "Work"],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {"title": "Buy milk", "project": null, "due": null, "time": null},
+      {"title": "Call the dentist", "project": null, "due": "2026-10-23", "time": null}
+    ]
+  },
+  "expect": {
+    "changes": [
+      {"kind": "done", "phrase": "the dentist call", "new_date": null, "new_time": null, "match": 1}
+    ]
+  }
+}

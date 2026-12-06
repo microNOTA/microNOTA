@@ -1,0 +1,46 @@
+{
+  "id": "042",
+  "group": "mixed",
+  "lang": "de",
+  "transcript": "Morgen um neun habe ich einen Termin beim Zahnarzt, danach muss ich die Medikamente abholen und Milch kaufen.",
+  "recorded": "2026-10-22 18:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "zahnarzt"
+        ],
+        "start": "2026-10-23",
+        "time": "09:00",
+        "origin": "relative",
+        "end": {"length": 60}
+      }
+    ],
+    "tasks": [
+      {
+        "words": [
+          "medikamente"
+        ],
+        "due": null,
+        "maybe_due": "2026-10-23",
+        "time": null,
+        "origin": "none"
+      },
+      {
+        "words": [
+          "milch"
+        ],
+        "due": null,
+        "maybe_due": "2026-10-23",
+        "time": null,
+        "origin": "none"
+      }
+    ]
+  }
+}

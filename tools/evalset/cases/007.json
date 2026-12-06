@@ -1,0 +1,25 @@
+{
+  "id": "007",
+  "group": "weekday",
+  "lang": "de",
+  "transcript": "Am Montag muss ich die Unterlagen für die Versicherung abgeben.",
+  "recorded": "2026-10-21 16:30",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "unterlagen"
+        ],
+        "due": "2026-10-26",
+        "time": null,
+        "origin": "relative"
+      }
+    ]
+  }
+}

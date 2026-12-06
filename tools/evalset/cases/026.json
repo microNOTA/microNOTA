@@ -1,0 +1,49 @@
+{
+  "id": "026",
+  "group": "change",
+  "lang": "en",
+  "note": "Reopen looks among the done tasks only; the nearest date is first.",
+  "transcript": "I did not finish the report after all.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Write the report",
+        "project": null,
+        "due": "2026-10-20",
+        "time": null,
+        "done": true
+      },
+      {
+        "title": "Book the flights",
+        "project": null,
+        "due": "2026-10-05",
+        "time": null,
+        "done": true
+      },
+      {
+        "title": "Call mom",
+        "project": null,
+        "due": null,
+        "time": null
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "reopen",
+        "phrase": "the report",
+        "new_date": null,
+        "new_time": null,
+        "match": 1
+      }
+    ]
+  }
+}

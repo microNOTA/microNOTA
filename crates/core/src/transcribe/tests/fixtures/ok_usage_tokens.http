@@ -1,0 +1,16 @@
+HTTP/1.1 200
+Content-Type: application/json
+
+{
+  "text": "Remember to buy bread on the way home.",
+  "usage": {
+    "type": "tokens",
+    "input_tokens": 12,
+    "input_token_details": {
+      "text_tokens": 0,
+      "audio_tokens": 12
+    },
+    "output_tokens": 31,
+    "total_tokens": 43
+  }
+}

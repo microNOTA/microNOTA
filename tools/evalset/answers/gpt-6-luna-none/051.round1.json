@@ -1,0 +1,696 @@
+{
+  "id": "<redacted>",
+  "object": "response",
+  "created_at": 1794649702,
+  "status": "completed",
+  "access_programs": null,
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1794649704,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": null,
+  "max_output_tokens": 3000,
+  "max_tool_calls": null,
+  "model": "gpt-6-luna",
+  "moderation": null,
+  "output": [
+    {
+      "id": "<redacted>",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"language\":\"en\",\"title\":\"Take the pills\",\"summary\":[\"Remember to take the pills at eight.\"],\"tags\":[],\"people\":[],\"projects\":[],\"events\":[],\"tasks\":[{\"title\":\"Take the pills\",\"description\":null,\"project\":null,\"tags\":[],\"priority\":0,\"due_date\":null,\"due_time\":null,\"day_part\":null,\"weekend\":false,\"date_phrase\":null,\"date_origin\":\"none\",\"reminders\":[{\"at_date\":null,\"at_time\":\"08:00\",\"day_part\":null,\"weekend\":false,\"before_minutes\":null,\"phrase\":\"at eight\",\"question\":null}],\"repeat\":null}],\"changes\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "none",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": false,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "description": null,
+      "name": "memo_round1",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "description": "The BCP 47 tag of the language the speaker used, for example en or de. Every text you write is in this language."
+          },
+          "title": {
+            "type": "string",
+            "description": "A short title of the memo, a few words and at most 40 characters, no final punctuation."
+          },
+          "summary": {
+            "type": "array",
+            "description": "Short bullet points that sum up the memo, at most the summary number of the Limits line of the user message; empty when it says nothing.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "description": "Short topic words for the memo, reusing names from Tags when they fit; empty when none.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "people": {
+            "type": "array",
+            "description": "Names of the people mentioned, as spoken; empty when none.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "projects": {
+            "type": "array",
+            "description": "Names of the projects the memo is about: reuse a name from Projects when one fits, and make a new name only when the speaker names a project; empty when none.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "events": {
+            "type": "array",
+            "description": "Appointments: something that happens at a time or on a day, with or without other people (a meeting, a visit, a trip). Something the speaker has to do is a task, not an event, even when it has a date. At most the events number of the Limits line of the user message; empty when none.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "What the appointment is, as a short phrase in the memo's language."
+                },
+                "start_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Local start date YYYY-MM-DD, or null. Resolve relative words against Recorded (the recording time), never against today. Null when no day was said (a time alone leaves it null) and unless the date is certain."
+                },
+                "start_time": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Local start time HH:MM (24 hours), or null when no time was said."
+                },
+                "day_part": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "morning",
+                    "midday",
+                    "afternoon",
+                    "evening",
+                    null
+                  ],
+                  "description": "morning, midday, afternoon or evening when the speaker named a part of the day instead of a clock time ('this morning', 'at noon', 'tonight', 'am Nachmittag'); then the time field is null. Null when no part of the day was said. When the speaker also says a clock time ('früh um acht', 'tonight at nine'), the time field holds that time and this is null: a clock time never goes here."
+                },
+                "weekend": {
+                  "type": "boolean",
+                  "description": "True when the speaker said 'the weekend' ('this weekend', 'am Wochenende') instead of a day; then the date field is null. False otherwise."
+                },
+                "end_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Local end date YYYY-MM-DD when the speaker named one, or null. Resolve relative words against Recorded (the recording time), never against today."
+                },
+                "end_time": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Local end time HH:MM (24 hours) when the speaker named one, or null."
+                },
+                "length_minutes": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "The length in minutes when the speaker gave one ('for an hour' is 60), or null."
+                },
+                "place": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Where it takes place, or null."
+                },
+                "people": {
+                  "type": "array",
+                  "description": "Names of the people who take part; empty when none.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "notes": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Details the speaker gave beyond the title, or null."
+                },
+                "date_phrase": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The words the speaker used for the date or time, or null when none were said."
+                },
+                "date_origin": {
+                  "type": "string",
+                  "enum": [
+                    "explicit",
+                    "relative",
+                    "tomorrow",
+                    "day_after_tomorrow",
+                    "none"
+                  ],
+                  "description": "explicit: the speaker named the day, the month and the year. tomorrow: the speaker said the word for the next day ('tomorrow', 'morgen', 'demain'), at any time of day; 'this morning' is not tomorrow. day_after_tomorrow: the speaker said the word for the day after that ('the day after tomorrow', 'übermorgen'). relative: worked out against Recorded, from any other relative word (Thursday, next week) or from a date without a year ('the third of December'). none: no date, or you are not certain. When unsure use none."
+                },
+                "reminders": {
+                  "type": "array",
+                  "description": "Only when the speaker asks to be reminded ('remind me'); empty otherwise. Never add a reminder on your own.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "at_date": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Local date YYYY-MM-DD of the reminder, or null. Resolve relative words against Recorded (the recording time), never against today. Null when no day was said (a time alone leaves it null) and unless certain."
+                      },
+                      "at_time": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Local time HH:MM (24 hours) of the reminder, or null when no time was said."
+                      },
+                      "day_part": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "morning",
+                          "midday",
+                          "afternoon",
+                          "evening",
+                          null
+                        ],
+                        "description": "morning, midday, afternoon or evening when the speaker named a part of the day instead of a clock time ('this morning', 'at noon', 'tonight', 'am Nachmittag'); then the time field is null. Null when no part of the day was said. When the speaker also says a clock time ('früh um acht', 'tonight at nine'), the time field holds that time and this is null: a clock time never goes here."
+                      },
+                      "weekend": {
+                        "type": "boolean",
+                        "description": "True when the speaker said 'the weekend' ('this weekend', 'am Wochenende') instead of a day; then the date field is null. False otherwise."
+                      },
+                      "before_minutes": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "description": "Minutes before the due time or the start ('an hour before' is 60), or null."
+                      },
+                      "phrase": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The words the speaker used for when to remind, or null."
+                      },
+                      "question": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "A short question in the memo's language asking at what time to remind. Give it only when the speaker said neither a day, a clock time, a part of the day nor the weekend for this reminder and it is not minutes before an item that has a time. A day alone ('remind me tomorrow') or a time alone is complete: the app fills in the rest, so null."
+                      }
+                    },
+                    "required": [
+                      "at_date",
+                      "at_time",
+                      "day_part",
+                      "weekend",
+                      "before_minutes",
+                      "phrase",
+                      "question"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "title",
+                "start_date",
+                "start_time",
+                "day_part",
+                "weekend",
+                "end_date",
+                "end_time",
+                "length_minutes",
+                "place",
+                "people",
+                "notes",
+                "date_phrase",
+                "date_origin",
+                "reminders"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "description": "To-dos the speaker means to do. An idea, a wish or a possibility is not a task. 'I have done X' is not a new task (see changes). A deadline such as 'by 5 pm' is a task with a due time. At most the tasks number of the Limits line of the user message; empty when none.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "What to do, as a short phrase in the memo's language."
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Details the speaker gave beyond the title, or null."
+                },
+                "project": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The name of the project the task belongs to, reusing a name from Projects when it fits, or null."
+                },
+                "tags": {
+                  "type": "array",
+                  "description": "Tags for this task, reusing names from Tags when they fit; empty when none.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "priority": {
+                  "type": "integer",
+                  "description": "0 when no urgency was said, otherwise 1 low, 2 medium, 3 high, 4 urgent, 5 do now."
+                },
+                "due_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Local due date YYYY-MM-DD, or null. Resolve relative words against Recorded (the recording time), never against today. 'Next week' without a weekday is the Monday of next week. For a repeating task it is the first occurrence: the first day on or after the recording day that fits the repeat ('every Monday' is the next Monday, 'the first of every month' the next 1st). Null when no day was said (a time alone leaves it null) and unless the date is certain."
+                },
+                "due_time": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Local due time HH:MM (24 hours), or null when the speaker said no time."
+                },
+                "day_part": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "morning",
+                    "midday",
+                    "afternoon",
+                    "evening",
+                    null
+                  ],
+                  "description": "morning, midday, afternoon or evening when the speaker named a part of the day instead of a clock time ('this morning', 'at noon', 'tonight', 'am Nachmittag'); then the time field is null. Null when no part of the day was said. When the speaker also says a clock time ('früh um acht', 'tonight at nine'), the time field holds that time and this is null: a clock time never goes here."
+                },
+                "weekend": {
+                  "type": "boolean",
+                  "description": "True when the speaker said 'the weekend' ('this weekend', 'am Wochenende') instead of a day; then the date field is null. False otherwise."
+                },
+                "date_phrase": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The words the speaker used for the date or time, or null when none were said."
+                },
+                "date_origin": {
+                  "type": "string",
+                  "enum": [
+                    "explicit",
+                    "relative",
+                    "tomorrow",
+                    "day_after_tomorrow",
+                    "none"
+                  ],
+                  "description": "explicit: the speaker named the day, the month and the year. tomorrow: the speaker said the word for the next day ('tomorrow', 'morgen', 'demain'), at any time of day; 'this morning' is not tomorrow. day_after_tomorrow: the speaker said the word for the day after that ('the day after tomorrow', 'übermorgen'). relative: worked out against Recorded, from any other relative word (Thursday, next week) or from a date without a year ('the third of December'). none: no date, or you are not certain. When unsure use none."
+                },
+                "reminders": {
+                  "type": "array",
+                  "description": "Only when the speaker asks to be reminded ('remind me'); empty otherwise. Never add a reminder on your own.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "at_date": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Local date YYYY-MM-DD of the reminder, or null. Resolve relative words against Recorded (the recording time), never against today. Null when no day was said (a time alone leaves it null) and unless certain."
+                      },
+                      "at_time": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Local time HH:MM (24 hours) of the reminder, or null when no time was said."
+                      },
+                      "day_part": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "morning",
+                          "midday",
+                          "afternoon",
+                          "evening",
+                          null
+                        ],
+                        "description": "morning, midday, afternoon or evening when the speaker named a part of the day instead of a clock time ('this morning', 'at noon', 'tonight', 'am Nachmittag'); then the time field is null. Null when no part of the day was said. When the speaker also says a clock time ('früh um acht', 'tonight at nine'), the time field holds that time and this is null: a clock time never goes here."
+                      },
+                      "weekend": {
+                        "type": "boolean",
+                        "description": "True when the speaker said 'the weekend' ('this weekend', 'am Wochenende') instead of a day; then the date field is null. False otherwise."
+                      },
+                      "before_minutes": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "description": "Minutes before the due time or the start ('an hour before' is 60), or null."
+                      },
+                      "phrase": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The words the speaker used for when to remind, or null."
+                      },
+                      "question": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "A short question in the memo's language asking at what time to remind. Give it only when the speaker said neither a day, a clock time, a part of the day nor the weekend for this reminder and it is not minutes before an item that has a time. A day alone ('remind me tomorrow') or a time alone is complete: the app fills in the rest, so null."
+                      }
+                    },
+                    "required": [
+                      "at_date",
+                      "at_time",
+                      "day_part",
+                      "weekend",
+                      "before_minutes",
+                      "phrase",
+                      "question"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "repeat": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "every": {
+                          "type": "string",
+                          "enum": [
+                            "day",
+                            "week",
+                            "month"
+                          ],
+                          "description": "The unit of the repeat: day, week or month."
+                        },
+                        "interval": {
+                          "type": "integer",
+                          "description": "Every how many units: 1 for 'every Monday', 2 for 'every two weeks'."
+                        },
+                        "weekdays": {
+                          "type": "array",
+                          "description": "For a weekly repeat the weekdays it falls on; empty otherwise.",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "mon",
+                              "tue",
+                              "wed",
+                              "thu",
+                              "fri",
+                              "sat",
+                              "sun"
+                            ]
+                          }
+                        },
+                        "month_day": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "For a monthly repeat the day of the month, 1 to 31, or null."
+                        },
+                        "until_date": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Local date YYYY-MM-DD of the last day the task repeats, only when the speaker named an end ('until Christmas'); resolve against Recorded, never against today. Null when no end was said: never invent one."
+                        },
+                        "phrase": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "The words the speaker used for the repeat and its end, or null."
+                        },
+                        "until_question": {
+                          "type": "string",
+                          "description": "A short question in the memo's language asking until when the task repeats. Always give it."
+                        },
+                        "rule_question": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "A short question in the memo's language asking how or from when the task repeats. Give it only when the repeat cannot be turned into dates: it repeats every two or more months, or the words give no way to find a first occurrence. A weekday, a day of the month or 'every day' always give one, and a missing end is not a reason: then null."
+                        }
+                      },
+                      "required": [
+                        "every",
+                        "interval",
+                        "weekdays",
+                        "month_day",
+                        "until_date",
+                        "phrase",
+                        "until_question",
+                        "rule_question"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Only when the speaker says the task repeats ('every Monday'); otherwise null."
+                }
+              },
+              "required": [
+                "title",
+                "description",
+                "project",
+                "tags",
+                "priority",
+                "due_date",
+                "due_time",
+                "day_part",
+                "weekend",
+                "date_phrase",
+                "date_origin",
+                "reminders",
+                "repeat"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "changes": {
+            "type": "array",
+            "description": "Requests to change an item that already exists: finish it, reopen it, move it to another date or time, delete it. Always give one when the speaker says they have done something, in any language, even when nothing is known about the item. Never a new item. At most the changes number of the Limits line of the user message; empty when none.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "done",
+                    "reopen",
+                    "reschedule_task",
+                    "reschedule_event",
+                    "delete"
+                  ],
+                  "description": "done: the speaker says they finished something ('I have done X'), whether or not you know the item. reopen: a finished task is not finished after all. reschedule_task: something to do (a call, an errand, any to-do) moves to another date or time. reschedule_event: an appointment, meeting or visit moves. delete: the speaker wants an existing item removed ('delete the climbing appointment', 'take X off the list'); not the same as done."
+                },
+                "phrase": {
+                  "type": "string",
+                  "description": "The words the speaker used for the existing item, such as 'the dentist task'."
+                },
+                "all": {
+                  "type": "boolean",
+                  "description": "True when the speaker means every item that fits the phrase ('both', 'all of them', 'beide', 'alle'); false otherwise."
+                },
+                "new_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "For a reschedule the new local date YYYY-MM-DD, or null. Resolve relative words against Recorded (the recording time), never against today. Null when no day was said (a time alone leaves it null) and unless certain."
+                },
+                "new_time": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "For a reschedule the new local time HH:MM (24 hours), or null."
+                },
+                "day_part": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "morning",
+                    "midday",
+                    "afternoon",
+                    "evening",
+                    null
+                  ],
+                  "description": "morning, midday, afternoon or evening when the speaker named a part of the day instead of a clock time ('this morning', 'at noon', 'tonight', 'am Nachmittag'); then the time field is null. Null when no part of the day was said. When the speaker also says a clock time ('früh um acht', 'tonight at nine'), the time field holds that time and this is null: a clock time never goes here."
+                },
+                "weekend": {
+                  "type": "boolean",
+                  "description": "True when the speaker said 'the weekend' ('this weekend', 'am Wochenende') instead of a day; then the date field is null. False otherwise."
+                },
+                "date_origin": {
+                  "type": "string",
+                  "enum": [
+                    "explicit",
+                    "relative",
+                    "tomorrow",
+                    "day_after_tomorrow",
+                    "none"
+                  ],
+                  "description": "explicit: the speaker named the day, the month and the year. tomorrow: the speaker said the word for the next day ('tomorrow', 'morgen', 'demain'), at any time of day; 'this morning' is not tomorrow. day_after_tomorrow: the speaker said the word for the day after that ('the day after tomorrow', 'übermorgen'). relative: worked out against Recorded, from any other relative word (Thursday, next week) or from a date without a year ('the third of December'). none: no date, or you are not certain. When unsure use none."
+                }
+              },
+              "required": [
+                "kind",
+                "phrase",
+                "all",
+                "new_date",
+                "new_time",
+                "day_part",
+                "weekend",
+                "date_origin"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "language",
+          "title",
+          "summary",
+          "tags",
+          "people",
+          "projects",
+          "events",
+          "tasks",
+          "changes"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 4563,
+    "input_tokens_details": {
+      "cache_write_tokens": 265,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 265
+      },
+      "cached_tokens": 4295
+    },
+    "output_tokens": 146,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4709
+  },
+  "user": null,
+  "metadata": {}
+}

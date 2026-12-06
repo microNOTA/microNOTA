@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- the default namespace changes inside; a prefix is declared deep down and out of scope after -->
+<multistatus xmlns="DAV:">
+  <response>
+    <href>/a/</href>
+    <propstat>
+      <prop>
+        <foo xmlns="urn:other" ><displayname>not DAV: here</displayname></foo>
+        <displayname>Seen</displayname>
+        <x:getetag xmlns:x="DAV:">"e1"</x:getetag>
+        <?pi ignored ?>
+      </prop>
+      <status>HTTP/1.1 200 OK</status>
+    </propstat>
+  </response>
+</multistatus>

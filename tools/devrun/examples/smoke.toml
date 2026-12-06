@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# A smoke run: build the committed tree with the field log, flash it, let the board boot and idle, copy the log off the card
+# and check that nothing crashed. The console is captured from the flash on; `[[line]]` counts its lines that match a
+# regular expression, `[[check]]` asserts a value the analyser computes from the card's logs.
+#
+#   tools/devrun/devrun run tools/devrun/examples/smoke.toml --dry-run   (prints the plan, touches nothing)
+#   tools/devrun/devrun run tools/devrun/examples/smoke.toml             (builds, flashes /dev/ttyACM0, guides the card step)
+#
+# The card must hold no old field log (NOTA/TELEM.TXT, NOTA/LOG/FLD_*.LOG) before the run.
+
+[run]
+name = "smoke"
+user_minutes = 5
+logs = ["NOTA/TELEM.TXT", "NOTA/LOG/FLD_*.LOG"]
+
+[build]
+features = ["fieldlog"]
+
+[[step]]
+kind = "flash"
+
+[[step]]
+kind = "user"
+say = "Wait for the home screen on the panel, then press Enter. Do not touch the buttons afterwards."
+
+[[step]]
+kind = "wait"
+seconds = 30
+why = "the board idles and falls asleep"
+
+[[step]]
+kind = "card"
+say = "Take the card out of the board and put it in the computer's reader."
+
+[[line]]
+name = "the-board-booted"
+pattern = 'boot: ESP-IDF'
+min = 1
+
+[[line]]
+name = "no-panic"
+pattern = 'panicked at|Guru Meditation'
+min = 0
+max = 0
+
+[[check]]
+value = "crash.count"
+op = "=="
+limit = 0
+
+[[check]]
+value = "stk_app.min"
+op = ">="
+limit = 2048

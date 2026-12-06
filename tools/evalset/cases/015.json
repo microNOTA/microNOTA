@@ -1,0 +1,28 @@
+{
+  "id": "015",
+  "group": "dst",
+  "lang": "en",
+  "note": "The clocks change in the night to Sunday; the device converts 09:00 local by the target day's rule.",
+  "transcript": "Remind me tomorrow at nine to call my mother.",
+  "recorded": "2026-10-24 21:00",
+  "zone": "Europe/Berlin",
+  "organised": "2026-10-26 08:00",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "mother"
+        ],
+        "due": "2026-10-25",
+        "time": null,
+        "origin": "relative",
+        "reminders": 1
+      }
+    ]
+  }
+}

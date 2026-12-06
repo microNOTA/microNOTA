@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<multistatus xmlns="DAV:" xmlns:ns1="http://example.invalid/ns"><response><href>/user/calendar/</href><propstat><prop><displayname>Seed calendar</displayname><getetag>"00000000000000000000000000000000000000000001e51a3096fd60c72a1548"</getetag></prop><status>HTTP/1.1 200 OK</status></propstat><propstat><prop><ns1:nothing /></prop><status>HTTP/1.1 404 Not Found</status></propstat></response></multistatus>

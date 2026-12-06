@@ -1,0 +1,13 @@
+{
+  "@odata.deltaLink":"https://graph.microsoft.com/v1.0/me/todo/lists/delta?$skiptoken=ldfdgdgfoT5csv4k99nvQqyku0jaGqMhc6XyFff5qQTQ7RJOr",
+  "value": [
+    {
+      "@odata.etag":"W/\"4rfRVIPi9EqXgDbc8U7HGwADLLQ93w==\"",
+         "displayName":"List1",
+         "isOwner":true,
+         "isShared":false,
+         "wellknownListName":"none",
+         "id":"AQMkADMwNTcyZjQzLTdkMGItNDdjMy04ZTYwLTJhYmUzNGI5ZD"
+    }
+  ]
+}

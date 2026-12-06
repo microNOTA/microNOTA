@@ -1,0 +1,4 @@
+HTTP/1.1 200
+Content-Type: application/json
+
+{"text":"Erinnerung für Donnerstag, vor halb elf beim Zahnarzt anrufen und den Termin auf 14. November verschieben. Danach 250 Gramm Kaffee bestellen, das Paket bei der Post in der Gartenstraße abholen und Lena die Rechnung über 412 Euro schicken.","languages":[{"code":"de"}],"usage":{"type":"duration","seconds":21}}

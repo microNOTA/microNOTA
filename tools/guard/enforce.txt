@@ -1,0 +1,4 @@
+# The paths in failing mode: a guard hit here fails the check set. One path a line: `dir/` a folder and everything in it,
+# a file by its path, `*` and `**` globs, `!path` takes one back out; the last matching line wins. Every public path is clean
+# and enforced, so a new file is held to the rules from its first commit.
+**

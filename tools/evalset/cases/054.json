@@ -1,0 +1,28 @@
+{
+  "id": "054",
+  "group": "day-part",
+  "lang": "en",
+  "note": "'The weekend' is the coming Saturday; no time, so an all-day event.",
+  "borderline": "The weekend is a day without a time: all-day and no end. A model that also invents a morning time would fail it.",
+  "transcript": "Meet Nora at the weekend.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "nora"
+        ],
+        "start": "2026-10-24",
+        "time": null,
+        "origin": "relative",
+        "end": "point"
+      }
+    ]
+  }
+}

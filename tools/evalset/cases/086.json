@@ -1,0 +1,58 @@
+{
+  "id": "086",
+  "group": "small-hours",
+  "lang": "de",
+  "note": "02:30: four items, one an explicit 'erinnere mich'; none is left out, the ones with 'morgen' move to the day that has just begun. Written for this set. Unscored until the answer is recorded.",
+  "transcript": "Erinnere mich morgen früh ans Gießen der Tomaten. Morgen muss ich außerdem die Garage aufräumen. Dann soll ich Herrn Brandt die Rechnung schicken und den Fahrradreifen flicken.",
+  "recorded": "2026-11-04 02:30",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "tomaten"
+        ],
+        "due": "2026-11-04",
+        "time": null,
+        "origin": "tomorrow",
+        "reminders": 1,
+        "remind": [
+          {
+            "at": {
+              "date": "2026-11-04",
+              "time": "09:00"
+            }
+          }
+        ]
+      },
+      {
+        "words": [
+          "garage"
+        ],
+        "due": "2026-11-04",
+        "time": null,
+        "origin": "tomorrow"
+      },
+      {
+        "words": [
+          "brandt"
+        ],
+        "origin": "none"
+      },
+      {
+        "words": [
+          "fahrradreifen"
+        ],
+        "origin": "none"
+      }
+    ],
+    "questions": [
+      "day"
+    ]
+  }
+}

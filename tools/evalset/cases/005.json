@@ -1,0 +1,26 @@
+{
+  "id": "005",
+  "group": "relative-date",
+  "lang": "de",
+  "transcript": "Morgen um drei muss ich die Rechnung an den Steuerberater schicken.",
+  "recorded": "2026-10-22 14:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "rechnung"
+        ],
+        "due": "2026-10-23",
+        "time": "15:00",
+        "origin": "relative",
+        "project": "Inbox"
+      }
+    ]
+  }
+}

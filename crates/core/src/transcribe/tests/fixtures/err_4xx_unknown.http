@@ -1,0 +1,11 @@
+HTTP/1.1 451
+Content-Type: application/json
+
+{
+  "error": {
+    "message": "Unavailable for legal reasons.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": null
+  }
+}

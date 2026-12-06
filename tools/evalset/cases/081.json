@@ -1,0 +1,29 @@
+{
+  "id": "081",
+  "group": "small-hours",
+  "lang": "en",
+  "note": "02:30, 'the day after tomorrow' (the model resolves Fri 6 Nov and says `day_after_tomorrow`) is Thu 5 Nov. Unscored until the answer is recorded.",
+  "transcript": "The day after tomorrow I have to hand in the form at the town hall.",
+  "recorded": "2026-11-04 02:30",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "form"
+        ],
+        "due": "2026-11-05",
+        "time": null,
+        "origin": "day_after_tomorrow"
+      }
+    ],
+    "questions": [
+      "day"
+    ]
+  }
+}

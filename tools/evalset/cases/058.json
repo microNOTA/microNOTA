@@ -1,0 +1,26 @@
+{
+  "id": "058",
+  "group": "weekend",
+  "lang": "en",
+  "note": "Said on a Saturday after the morning default: the next week's Saturday.",
+  "transcript": "This weekend I want to clear out the garage.",
+  "recorded": "2026-10-24 10:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "garage"
+        ],
+        "due": "2026-10-31",
+        "time": null,
+        "origin": "relative"
+      }
+    ]
+  }
+}

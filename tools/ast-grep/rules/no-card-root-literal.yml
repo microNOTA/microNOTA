@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-card-root-literal
+language: rust
+severity: error
+message: A card path written with the root folder's name.
+note: |-
+  The card's root folder is written once, in `nota_core::params`: use
+  `nota_core::card_path!("TX/R0000123.TXS")`, `nota_core::card_root!()` or `K_CARD_ROOT`, so a rename is one edit.
+files:
+  - crates/**/*.rs
+  - firmware/**/*.rs
+ignores:
+  - crates/core/src/params.rs
+rule:
+  kind: string_literal
+  regex: '^"(/sdcard/)?NOTA(/|"$)'

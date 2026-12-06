@@ -1,0 +1,8 @@
+{
+  "kind": "tasks#taskLists",
+  "etag": "\"LTQ1NjQ4NDE4OQ\"",
+  "items": [
+    {"kind": "tasks#taskList", "id": "MDEyMzQ1", "etag": "\"LTEwMDk4OTE4NzU\"", "title": "My Tasks", "updated": "2026-11-10T08:00:00.000Z", "selfLink": "https://www.googleapis.com/tasks/v1/users/@me/lists/MDEyMzQ1"},
+    {"kind": "tasks#taskList", "id": "UHJvamVjdFg", "etag": "\"LTEwMDk4OTE4NzY\"", "title": "Garden", "updated": "2026-11-12T10:30:00.000Z", "selfLink": "https://www.googleapis.com/tasks/v1/users/@me/lists/UHJvamVjdFg"}
+  ]
+}

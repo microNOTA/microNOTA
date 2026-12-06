@@ -1,0 +1,16 @@
+{
+  "id": "002",
+  "group": "event",
+  "lang": "de",
+  "note": "An appointment at a time is an event, not a task; its length is spoken, so it is kept.",
+  "transcript": "Am Freitag um zehn Uhr habe ich einen Termin beim Zahnarzt, das dauert ungefaehr eine Stunde.",
+  "recorded": "2026-10-20 18:30",
+  "zone": "Europe/Berlin",
+  "projects": ["Haus", "Work"],
+  "tags": [],
+  "expect": {
+    "events": [
+      {"words": ["zahnarzt"], "start": "2026-10-23", "time": "10:00", "origin": "relative", "end": {"length": 60}}
+    ]
+  }
+}

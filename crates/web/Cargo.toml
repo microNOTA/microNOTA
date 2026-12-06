@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "nota-web"
+version = "0.1.0"
+description = "The device's web page: HTTP server, routes and pages over std::net."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+nota-core = { path = "../core", default-features = false }
+
+[features]
+default = ["placeholders", "microsoft-connector", "google-connector", "locked-install"]
+# The connector and install switches of nota-core, passed on (on by default here for the host tests; the firmware has them off).
+microsoft-connector = ["nota-core/microsoft-connector"]
+google-connector = ["nota-core/google-connector"]
+locked-install = ["nota-core/locked-install"]
+# The fake device for host tests and the dev server.
+fake = ["probe"]
+# Debug builds only: `POST /data/import?probe=sink` reads and drops an upload and reports
+# the reads, so the board's receive rate can be told from its parser's. The field log build has it.
+probe = []
+# The placeholder sections and their sample data.
+placeholders = ["nota-core/placeholders"]
+
+[dev-dependencies]
+proptest = "=1.12.0"
+
+[lints]
+workspace = true
+
+[[example]]
+name = "dev_server"
+required-features = ["fake"]

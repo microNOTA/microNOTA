@@ -1,0 +1,29 @@
+HTTP/1.1 200
+Content-Type: application/json
+
+{
+  "id": "resp_0",
+  "object": "response",
+  "status": "completed",
+  "model": "gpt-6-luna",
+  "output": [
+    {
+      "id": "msg_0",
+      "type": "message",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "text": "{\"changes\": [{\"change\": 0, \"match\": 1, \"clear\": true, \"possible\": [1], \"question\": null}]}"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 2400,
+    "output_tokens": 180,
+    "total_tokens": 2580
+  }
+}

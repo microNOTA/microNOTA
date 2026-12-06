@@ -1,0 +1,19 @@
+{
+  "id": "034",
+  "group": "repeat",
+  "lang": "en",
+  "note": "The end is beyond the horizon and the instances over the cap.",
+  "transcript": "Take the vitamins every day until the end of 2029.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "questions": [
+      "series_cap"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "microNOTA outlet: question",
+  "x-format": 1,
+  "type": "object",
+  "description": "A question the device asks; in a `question.settled` event `outcome` and `change` tell how it ended.",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "The question's number on the device."
+    },
+    "memo": {
+      "type": "integer",
+      "description": "The memo that raised it."
+    },
+    "text": {
+      "type": "string",
+      "description": "The question as asked."
+    },
+    "pending": {
+      "$ref": "#/$defs/pending",
+      "description": "What the answer will do."
+    },
+    "candidates": {
+      "type": "array",
+      "description": "The items the answer can mean.",
+      "items": {"$ref": "#/$defs/item_ref"}
+    },
+    "asked": {
+      "$ref": "#/$defs/instant",
+      "description": "When it was asked (UTC)."
+    },
+    "moment": {
+      "description": "The moment the question is about (UTC), after which it drops.",
+      "anyOf": [
+        {"$ref": "#/$defs/instant"},
+        {"type": "null"}
+      ]
+    },
+    "outcome": {
+      "type": ["string", "null"],
+      "enum": ["answered", "dropped", null],
+      "description": "How it ended; null while waiting."
+    },
+    "change": {
+      "description": "The change its answer made.",
+      "anyOf": [
+        {"$ref": "#/$defs/change_note"},
+        {"type": "null"}
+      ]
+    }
+  },
+  "required": ["id", "memo", "text", "pending", "candidates", "asked", "moment", "outcome", "change"],
+  "additionalProperties": false,
+  "$defs": {
+    "pending": {
+      "type": "object",
+      "description": "What a question will do once it is answered.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["change", "series", "reminder", "day"],
+          "description": "What the answer will do."
+        },
+        "change": {
+          "type": ["string", "null"],
+          "enum": ["done", "reopen", "reschedule", "delete", null],
+          "description": "Of a pending change: its kind."
+        },
+        "phrase": {
+          "type": "string",
+          "description": "The speaker's words for the item, or the series task's title."
+        },
+        "item": {
+          "description": "Of a pending reminder: the item it is for.",
+          "anyOf": [
+            {"$ref": "#/$defs/item_ref"},
+            {"type": "null"}
+          ]
+        }
+      },
+      "required": ["kind", "change", "phrase", "item"],
+      "additionalProperties": false
+    },
+    "item_ref": {
+      "type": "object",
+      "description": "A task or an event by its number on the device.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["task", "event"],
+          "description": "A task or an event."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Its number on the device."
+        }
+      },
+      "required": ["kind", "id"],
+      "additionalProperties": false
+    },
+    "instant": {
+      "type": "string",
+      "format": "date-time",
+      "description": "A moment in UTC, `2026-11-01T14:02:11Z`."
+    },
+    "change_note": {
+      "type": "object",
+      "description": "A change a memo or an answer made to existing items.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "`ch-12`: what the events of this change name in their `change`."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["done", "reopen", "reschedule", "delete"],
+          "description": "What it did; both kinds of reschedule are `reschedule`."
+        },
+        "items": {
+          "type": "array",
+          "description": "The item and any further items the change took together.",
+          "items": {"$ref": "#/$defs/item_ref"}
+        },
+        "title": {
+          "type": "string",
+          "description": "The item's title when it was changed."
+        },
+        "phrase": {
+          "type": "string",
+          "description": "The speaker's words for the item."
+        },
+        "undone": {
+          "type": "boolean",
+          "description": "True once the change was undone."
+        }
+      },
+      "required": ["id", "kind", "items", "title", "phrase", "undone"],
+      "additionalProperties": false
+    }
+  }
+}

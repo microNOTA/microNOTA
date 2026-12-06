@@ -1,0 +1,25 @@
+{
+  "id": "044",
+  "group": "deadline",
+  "lang": "en",
+  "transcript": "Hand in the application by the fifteenth of November.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "application"
+        ],
+        "due": "2026-11-15",
+        "time": null,
+        "origin": "relative"
+      }
+    ]
+  }
+}

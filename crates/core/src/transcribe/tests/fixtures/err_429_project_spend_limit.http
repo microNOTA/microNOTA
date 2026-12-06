@@ -1,0 +1,11 @@
+HTTP/1.1 429
+Content-Type: application/json
+
+{
+  "error": {
+    "message": "Your project reached its enforced spend limit.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "project_spend_limit_exceeded"
+  }
+}

@@ -1,0 +1,4 @@
+HTTP/1.1 201 Created
+Content-Type: text/html; charset=UTF-8
+oc-etag: "96e0f1219d15f9905d2af707867a58e0"
+# other headers dropped: alt-svc, cf-cache-status, cf-ray, connection, content-security-policy, date, nel, referrer-policy, report-to, server, set-cookie, strict-transport-security, transfer-encoding, x-content-type-options, x-frame-options, x-permitted-cross-domain-policies, x-powered-by, x-request-id, x-robots-tag, x-user-id

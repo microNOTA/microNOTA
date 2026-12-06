@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-literal-in-screens
+language: rust
+severity: error
+message: A string literal in screen code.
+note: |-
+  Every user-visible text lives in `nota_ui::strings` (crates/ui/AGENTS.md).
+files:
+  - crates/ui/src/screens/**/*.rs
+rule:
+  any:
+    - kind: string_literal
+    - kind: raw_string_literal
+  not:
+    any:
+      - matches: in-test
+      - inside: { kind: attribute_item, stopBy: end }

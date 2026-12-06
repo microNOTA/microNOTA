@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "nota-ui-snapshots"
+version = "0.1.0"
+description = "Host-only PNG snapshot tests (every screen rendered through nota-ui's renderer and compared with approved golden images) and the desktop runner that shows the simulated panel in a browser tab."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+nota-core = { path = "../core" }
+nota-sim = { path = "../sim" }
+nota-ui = { path = "../ui" }
+# `fake`: the device's page over `FakeBackend` beside the panel; host only.
+nota-web = { path = "../web", features = ["fake"] }
+
+[features]
+# The field-test build's mark: the `field_*` fixtures exist and are compared in this run only.
+fieldlog = ["nota-ui/fieldlog"]
+
+[dev-dependencies]
+png = "=0.18.1"
+
+[lints]
+workspace = true

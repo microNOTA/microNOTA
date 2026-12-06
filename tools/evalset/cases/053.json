@@ -1,0 +1,27 @@
+{
+  "id": "053",
+  "group": "day-part",
+  "lang": "de",
+  "note": "'Mittag' is the midday default, the event lasts the default length.",
+  "transcript": "Mittagessen mit Jan am Samstag, so gegen Mittag.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "jan"
+        ],
+        "start": "2026-10-24",
+        "time": "12:00",
+        "origin": "relative",
+        "end": {"length": 60}
+      }
+    ]
+  }
+}

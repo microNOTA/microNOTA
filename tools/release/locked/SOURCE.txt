@@ -1,0 +1,9 @@
+commit: 1ebeda4b658cff44fd236bc035a6bd61fb1fe94b
+idf: 6.0.3
+profile: release-lk (cargo +esp fw-locked --locked)
+sdkconfig.locked sha256: 2ddeb70786239c736d742ea92be6745b8a72d54788af287ed4cf36513601466f
+sdkconfig.defaults sha256: c97e757ceb5bad138353f06f43a3fdefb7355d449503d744b7fd94f32a5ea7a5
+unsigned: 24576 B, sha256 b55333bf022c2b472e825a4cc6bd88ee3c7ff2b9a6b14bee5a0b7d19b782b29a
+signed: 28672 B, sha256 9db0c8c4dd1fef052302a523b8c7e33888d42a77a845c62b6f24dabf03b24bad
+project key digest: b7eb82e46c3302202a64bfb267d40bd817e262e5f86c1cf0333632f7990f9cb3
+backup key digest: c0fe3119c73168b84e1037f4ed23f80db9a03bae0c07ebebac52fa54858c0920

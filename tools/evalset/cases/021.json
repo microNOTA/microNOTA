@@ -1,0 +1,18 @@
+{
+  "id": "021",
+  "group": "idea",
+  "lang": "de",
+  "transcript": "Vielleicht sollte ich mal wieder einen Marathon laufen.",
+  "recorded": "2026-10-22 20:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "must_not": {
+      "any_date": true
+    }
+  }
+}

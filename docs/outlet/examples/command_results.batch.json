@@ -1,0 +1,29 @@
+{
+  "kind": "command.result",
+  "format": 1,
+  "batch": "b-18",
+  "results": [
+    {
+      "cmd": "b-18/0",
+      "outcome": "applied"
+    },
+    {
+      "cmd": "b-18/1",
+      "outcome": "unchanged"
+    },
+    {
+      "cmd": "b-18/2",
+      "outcome": "stale"
+    },
+    {
+      "cmd": "b-18/3",
+      "outcome": "refused",
+      "class": "unknown"
+    },
+    {
+      "cmd": "b-18/4",
+      "outcome": "refused",
+      "class": "malformed"
+    }
+  ]
+}

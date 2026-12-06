@@ -1,0 +1,20 @@
+# The locked kind's bootloader: loaded after sdkconfig.defaults, of which only
+# bootloader.bin is used. Build it with `cargo +esp fw-locked --locked` (profile release-lk, so the open build stays cached).
+CONFIG_SECURE_BOOT=y
+CONFIG_SECURE_BOOT_V2_ENABLED=y
+CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME=y
+# signing happens outside the build (espsecure sign_data, two keys on the bootloader, one on A and B)
+# CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES is not set
+# a digest slot nobody uses stays open, so the owner's key can be written later; the option sits behind the "insecure" switch
+CONFIG_SECURE_BOOT_INSECURE=y
+CONFIG_SECURE_BOOT_ALLOW_UNUSED_DIGEST_SLOTS=y
+# the NVS's HMAC key (KEY5, read-protected) is burned by A after the lock on a board that was locked first
+CONFIG_SECURE_BOOT_V2_ALLOW_EFUSE_RD_DIS=y
+# the switch above would let the defaults' skip-validate option through; a locked device checks the signature at every start
+# CONFIG_BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP is not set
+CONFIG_SECURE_FLASH_ENC_ENABLED=y
+CONFIG_SECURE_FLASH_ENCRYPTION_KEY_SOURCE_EFUSES=y
+CONFIG_SECURE_FLASH_ENCRYPTION_AES128=y
+CONFIG_SECURE_FLASH_ENCRYPTION_MODE_RELEASE=y
+# download mode: the ROM's secure mode (the default for release mode), JTAG stays off (the default)
+CONFIG_SECURE_ENABLE_SECURE_ROM_DL_MODE=y

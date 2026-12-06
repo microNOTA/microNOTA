@@ -1,0 +1,12 @@
+HTTP/1.1 429
+Content-Type: application/json
+Retry-After: 20
+
+{
+  "error": {
+    "message": "Rate limit reached for gpt-transcribe in organization org-xxxx on requests per min (RPM): Limit 5000, Used 5000, Requested 1.",
+    "type": "rate_limit_error",
+    "param": null,
+    "code": "rate_limit_exceeded"
+  }
+}

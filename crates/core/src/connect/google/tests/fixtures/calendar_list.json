@@ -1,0 +1,30 @@
+{
+  "kind": "calendar#calendarList",
+  "etag": "\"p32ge8n1ek6jtq0g\"",
+  "nextSyncToken": "CKiI2pnl-fICEhBnbm9tZUBnbWFpbC5jb20=",
+  "items": [
+    {
+      "kind": "calendar#calendarListEntry",
+      "etag": "\"1638193628950000\"",
+      "id": "team@group.calendar.google.com",
+      "summary": "Team",
+      "accessRole": "writer"
+    },
+    {
+      "kind": "calendar#calendarListEntry",
+      "etag": "\"1638193628960000\"",
+      "id": "me@example.com",
+      "summary": "me@example.com",
+      "summaryOverride": "Personal",
+      "accessRole": "owner",
+      "primary": true
+    },
+    {
+      "kind": "calendar#calendarListEntry",
+      "etag": "\"1638193628970000\"",
+      "id": "en.german#holiday@group.v.calendar.google.com",
+      "summary": "Holidays in Germany",
+      "accessRole": "reader"
+    }
+  ]
+}

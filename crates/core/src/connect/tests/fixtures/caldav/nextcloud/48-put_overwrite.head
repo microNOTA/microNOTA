@@ -1,0 +1,4 @@
+HTTP/1.1 204 No Content
+etag: "6ad09fae52f0df76ba9ddfd727b744e4"
+oc-etag: "6ad09fae52f0df76ba9ddfd727b744e4"
+# other headers dropped: alt-svc, cf-cache-status, cf-ray, connection, content-security-policy, date, nel, referrer-policy, report-to, server, set-cookie, strict-transport-security, x-content-type-options, x-frame-options, x-permitted-cross-domain-policies, x-powered-by, x-request-id, x-robots-tag, x-user-id

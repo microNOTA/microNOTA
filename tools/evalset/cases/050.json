@@ -1,0 +1,27 @@
+{
+  "id": "050",
+  "group": "time-no-day",
+  "lang": "en",
+  "note": "An event with a time and no day is today when it is still ahead; no length was said, so the end is the default length.",
+  "transcript": "I have a call with Tom at half past four.",
+  "recorded": "2026-10-22 10:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "tom"
+        ],
+        "start": "2026-10-22",
+        "time": "16:30",
+        "origin": "relative",
+        "end": {"length": 60}
+      }
+    ]
+  }
+}

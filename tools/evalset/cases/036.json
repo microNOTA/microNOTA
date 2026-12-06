@@ -1,0 +1,29 @@
+{
+  "id": "036",
+  "group": "repeat",
+  "lang": "en",
+  "transcript": "Pay the rent on the first of every month until the end of March next year.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "rent"
+        ],
+        "due": "2026-11-01",
+        "time": null,
+        "origin": "relative",
+        "repeat": {
+          "instances": 5,
+          "last": "2027-03-01"
+        }
+      }
+    ]
+  }
+}

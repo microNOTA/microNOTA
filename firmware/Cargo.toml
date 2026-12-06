@@ -1,0 +1,89 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "firmware"
+version = "0.1.0-rc.1"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+default-run = "firmware"
+
+[[bin]]
+name = "firmware"
+harness = false
+
+# B, the updater: `cargo +esp fw-updater`, always without `placeholders`.
+[[bin]]
+name = "updater"
+path = "src/bin/updater.rs"
+harness = false
+required-features = ["updater"]
+
+[features]
+default = ["placeholders"]
+# The placeholder screens, web sections and their sample data: on
+# until the features behind them land; a release without them carries no sample text.
+placeholders = ["nota-core/placeholders", "nota-ui/placeholders", "nota-web/placeholders"]
+# Debug builds only: forces the unsupported-hardware path.
+fake-unsupported = ["nota-platform/fake-unsupported"]
+# Debug aid: logs every event, effect and frame of the runtime at info level (release builds drop
+# the debug level, so this is the way to follow a run on the serial console). The platform's service
+# lines (`Answer`, `Org`) follow it.
+trace = ["nota-platform/trace"]
+# Debug builds only: one line per session in the serial log. A release
+# build has neither the code nor the boot counter.
+telemetry = ["nota-platform/telemetry"]
+# Also appends the lines to `NOTA/TELEM.TXT` on the card.
+telemetry-card = ["telemetry"]
+# Also wakes the device by a timer (6 hours, `NOTA_TELEMETRY_WAKE_S` seconds when set at build
+# time; `fieldlog` makes it the field log's asleep poll interval), only to log the battery voltage: the standby test.
+telemetry-timer-wake = ["telemetry", "nota-platform/telemetry-timer-wake"]
+# The field log: a debug build for a day of real use on the battery. It includes `telemetry` and `telemetry-card`, builds
+# with the product profile (no `trace`, no `fake-service`) and keeps numbers and enumerated names only. It also wakes by a
+# timer; the field-test image is `cargo +esp fw-field` (profile `release-fld`).
+fieldlog = ["telemetry", "telemetry-card", "telemetry-timer-wake", "nota-platform/fieldlog", "nota-web/probe", "nota-core/fieldlog", "nota-ui/fieldlog"]
+# The field-test build's content switch (own boards only): memo titles and the services' error texts.
+fieldlog-content = ["fieldlog", "nota-core/fieldlog-content", "nota-platform/fieldlog-content", "nota-ui/fieldlog-content"]
+# The Microsoft and the Google calendar and task connectors (Connect buttons, client-id forms, sign-in routes) and the page's
+# account of the chip lock-down (the locked install kind): the product build has none of them, the host crates have them on
+# for their tests.
+microsoft-connector = ["nota-core/microsoft-connector", "nota-web/microsoft-connector"]
+google-connector = ["nota-core/google-connector", "nota-web/google-connector"]
+locked-install = ["nota-core/locked-install", "nota-web/locked-install"]
+# Developer pre-fill: build.rs reads nota.local.toml and the boot
+# copies its network and zone into an empty settings store. Without it the image holds no
+# network name, password or zone.
+dev-prefill = []
+# The developer build: logs the chip's lock-down state at start and trusts the development
+# key (tools/release/keys/dev.pub.pem) next to the project's and the backup's; product and release builds are without it.
+# `tools/devrun` adds it to every board build. It also gates the `USB DRIVE` row.
+dev-console = ["nota-platform/dev-console"]
+# Debug and device-test builds only: the HTTPS client also trusts the LAN fake's test CA
+# (tools/fakeservice/make_ca.sh writes it). A release image is built without it.
+fake-service = ["nota-platform/fake-service"]
+# B's build: the `updater` binary and B's image descriptor in place of A's. Never on A's build: with it the
+# `firmware` binary would carry B's descriptor (the all-features ESP lint builds it so, nothing ships it).
+updater = ["nota-platform/updater"]
+
+[dependencies]
+nota-core = { path = "../crates/core", default-features = false }
+nota-storage = { path = "../crates/storage" }
+nota-audio = { path = "../crates/audio" }
+nota-ui = { path = "../crates/ui", default-features = false }
+nota-web = { path = "../crates/web", default-features = false }
+nota-platform = { path = "../crates/platform" }
+log = "=0.4.35"
+# Direct dependency so cargo hands esp-idf-sys's link arguments (ldproxy) to this build script.
+esp-idf-svc = "=0.53.0"
+
+[build-dependencies]
+embuild = "=0.33.7"
+nota-core = { path = "../crates/core", default-features = false }
+
+[package.metadata.esp-idf-sys]
+esp_idf_sdkconfig_defaults = ["sdkconfig.defaults"]
+
+[lints]
+workspace = true

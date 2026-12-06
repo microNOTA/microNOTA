@@ -1,0 +1,26 @@
+{
+  "id": "040",
+  "group": "no-clock",
+  "lang": "en",
+  "note": "An explicit full date is kept without a recording time.",
+  "transcript": "On the twenty-fourth of December twenty twenty-six I have to pick up the tickets at the box office.",
+  "recorded": null,
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "tickets"
+        ],
+        "due": "2026-12-24",
+        "time": null,
+        "origin": "explicit"
+      }
+    ]
+  }
+}

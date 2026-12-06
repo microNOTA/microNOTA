@@ -1,0 +1,542 @@
+{
+  "name": "microNOTA notes",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "7e765029-e998-5d33-8f24-374a59899607",
+      "name": "When called by the receiver",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// The values to change (tools/n8n/notes.md says what each one is). Nothing else needs editing.\nreturn [{ json: {\n  // Where the notes go: 'webdav' (OpenCloud, Nextcloud, any WebDAV server) or 'obsidian' (a vault folder on the n8n machine).\n  target: 'webdav',\n  // WebDAV: the address of the space or folder, ending in a slash; a '$' in it is written %24.\n  webdav_base: 'https://cloud.example.com/remote.php/dav/spaces/REPLACE-WITH-THE-SPACE-ID/',\n  // Obsidian: the vault's folder as n8n sees it (n8n may only write below ~/.n8n-files unless you widen that).\n  vault_folder: '/home/node/.n8n-files/vault',\n  // The folder inside the space or the vault that holds Notes/ and Projects/ (create both once, by hand).\n  folder: 'microNOTA',\n  // A deleted memo's note: 'mark' keeps it and marks it deleted; 'delete' removes it (WebDAV only).\n  on_delete: 'mark',\n} }];\n"
+      },
+      "id": "64033e8e-fce1-50e9-a907-598237d79803",
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_notes"
+        },
+        "matchType": "allConditions",
+        "returnAll": true,
+        "orderBy": false
+      },
+      "id": "454d4de6-6274-59e1-9dc0-a8e244a74db0",
+      "name": "Notes known",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        520,
+        300
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// One Markdown file per organised memo, one collected file per project (tools/n8n/notes.md).\n// This node only decides; the nodes after it write. It reads the events of this call, the settings\n// and the rows the table holds (one per memo seen before), and applies the events in order.\nconst cfg = $('Settings').first().json;\nconst known = $('Notes known').all().map((i) => i.json).filter((r) => r && r.memo);\nconst events = $('When called by the receiver').all().map((i) => i.json);\n\nconst target = cfg.target === 'obsidian' ? 'obsidian' : 'webdav';\nconst mode = cfg.on_delete === 'delete' && target === 'webdav' ? 'delete' : 'mark';\nconst folder = String(cfg.folder || 'microNOTA').replace(/^\\/+|\\/+$/g, '');\nconst trimEnd = (s) => String(s || '').replace(/\\/+$/, '');\nconst place = (path) => ({\n  path,\n  url: trimEnd(cfg.webdav_base) + '/' + path.split('/').map(encodeURIComponent).join('/'),\n  full_path: trimEnd(cfg.vault_folder) + '/' + path,\n});\n\nconst q = (s) => JSON.stringify(String(s));\nconst strings = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x.trim() !== '').map((x) => x.trim()) : []);\nconst stored = (s) => {\n  try { const v = JSON.parse(s); return Array.isArray(v) ? v : []; } catch (e) { return []; }\n};\nconst noteName = (id) => String(id).padStart(4, '0') + '.md';\nconst tagOf = (t) => {\n  const s = t.replace(/\\s+/g, '-').replace(/[^\\p{L}\\p{N}_\\/-]/gu, '');\n  return /^\\d+$/.test(s) ? 'tag-' + s : s;\n};\n// ASCII file names for the project files: accents folded, the rest dashes; a name with no ASCII\n// letter at all (or digit) gets a hash of its text, so it still has one file of its own.\nconst slug = (s) => {\n  const a = s.normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase()\n    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');\n  if (a) return a;\n  let h = 5381;\n  for (const c of s) h = ((h * 33) ^ c.codePointAt(0)) >>> 0;\n  return 'p-' + h.toString(16);\n};\n// 'YYYY-MM-DD HH:MM:SS' in the device's zone; UTC when the zone or the ICU data are not usable.\nconst local = (iso, zone) => {\n  const d = new Date(iso);\n  if (typeof iso !== 'string' || Number.isNaN(d.getTime())) return '';\n  const utc = d.toISOString().slice(0, 19).replace('T', ' ');\n  try {\n    const t = new Intl.DateTimeFormat('sv-SE', {\n      timeZone: zone || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit',\n      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',\n    }).format(d);\n    return /^\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d:\\d\\d$/.test(t) ? t : utc;\n  } catch (e) { return utc; }\n};\nconst listOf = (key, items) => (items.length ? key + ':\\n' + items.map((x) => '  - ' + q(x)).join('\\n') + '\\n' : key + ': []\\n');\n\nfunction note(e) {\n  const d = e.data;\n  const title = (typeof d.title === 'string' && d.title.trim()) || 'Memo ' + d.id;\n  const started = local(d.started, e.zone);\n  const date = (started || local(e.at, e.zone) || String(e.at)).slice(0, 10);\n  const tags = [...new Set(strings(d.tags).map(tagOf).filter(Boolean))];\n  const summary = strings(d.summary);\n  let head = '---\\ntitle: ' + q(title) + '\\n' + listOf('aliases', [title]) + 'date: ' + date + '\\n';\n  if (started) head += 'recorded: ' + q(started) + '\\n';\n  head += listOf('tags', tags) + listOf('projects', strings(d.projects)) + listOf('people', strings(d.people));\n  head += 'memo: ' + d.id + '\\n';\n  if (typeof d.file === 'string') head += 'file: ' + q(d.file) + '\\n';\n  if (typeof e.device === 'string') head += 'device: ' + q(e.device) + '\\n';\n  if (Number.isFinite(d.length_s)) head += 'length_s: ' + d.length_s + '\\n';\n  if (typeof d.model === 'string') head += 'model: ' + q(d.model) + '\\n';\n  if (typeof d.organised_at === 'string') head += 'organised: ' + q(d.organised_at) + '\\n';\n  head += '---\\n\\n';\n  let transcript;\n  if (typeof d.text !== 'string') {\n    transcript = '_The transcript is not in this note: the device did not send it' +\n      (Number.isFinite(d.text_len) ? ' (' + d.text_len + ' bytes on the device)' : '') + '._';\n  } else {\n    transcript = d.text + (d.text_cut === true ? '\\n\\n_Cut: the device sent the first part of ' + d.text_len + ' bytes._' : '');\n  }\n  const body = '# ' + title + '\\n\\n## Summary\\n\\n' +\n    (summary.length ? summary.map((s) => '- ' + s).join('\\n') : '_No summary._') +\n    '\\n\\n## Transcript\\n\\n' + transcript + '\\n';\n  return { title, date, summary, text: head + body, sort: typeof d.started === 'string' ? d.started : String(e.at) };\n}\n\nfunction marked(text, when) {\n  return text\n    .replace(/^---\\n/, () => '---\\ndeleted: ' + q(when) + '\\n')\n    .replace(/\\n---\\n/, () => '\\n---\\n\\n> Deleted on the device on ' + when + '. This note is what was kept.\\n');\n}\n\nfunction projectFile(name, members) {\n  const sorted = [...members].sort((a, b) => (a.sort < b.sort ? 1 : a.sort > b.sort ? -1 : Number(b.memo) - Number(a.memo)));\n  const sections = sorted.map((r) =>\n    '## ' + r.date + ' \\u00b7 ' + r.title + '\\n\\n' +\n    (stored(r.summary).length ? stored(r.summary).map((s) => '- ' + s).join('\\n') : '_No summary._') +\n    '\\n\\n[Open the note](../Notes/' + noteName(r.memo) + ')\\n');\n  return '---\\nproject: ' + q(name) + '\\nmemos: ' + sorted.length + '\\n---\\n\\n# ' + name + '\\n\\n' +\n    (sections.length ? sections.join('\\n') : '_No notes at the moment._\\n');\n}\n\nconst rows = new Map(known.map((r) => [String(r.memo), { ...r }]));\nconst changed = new Set();\nconst files = new Map();\nconst touched = new Map();\nconst touch = (names) => names.forEach((n) => { if (!touched.has(slug(n))) touched.set(slug(n), n); });\n\nfor (const e of events) {\n  if (!e || !e.data || !Number.isInteger(e.data.id)) continue;\n  const key = String(e.data.id);\n  const old = rows.get(key);\n  if (e.kind === 'memo.organised') {\n    const n = note(e);\n    const projects = strings(e.data.projects);\n    if (old) touch(stored(old.projects));\n    touch(projects);\n    rows.set(key, {\n      memo: key, state: 'kept', title: n.title, projects: JSON.stringify(projects),\n      summary: JSON.stringify(n.summary), date: n.date, sort: n.sort, note: n.text, seen: String(e.at),\n    });\n    changed.add(key);\n    files.set(key, { op: 'put', ...place(folder + '/Notes/' + noteName(key)), text: n.text });\n  } else if (e.kind === 'memo.deleted' && old && old.state !== 'deleted') {\n    const when = (typeof e.local === 'string' && e.local.slice(0, 10)) || String(e.at).slice(0, 10);\n    touch(stored(old.projects));\n    const kept = mode === 'delete' ? '' : marked(old.note, when);\n    rows.set(key, { ...old, state: 'deleted', note: kept, seen: String(e.at) });\n    changed.add(key);\n    files.set(key, mode === 'delete'\n      ? { op: 'delete', ...place(folder + '/Notes/' + noteName(key)), text: '' }\n      : { op: 'put', ...place(folder + '/Notes/' + noteName(key)), text: kept });\n  }\n}\n\nconst COLUMNS = ['memo', 'state', 'title', 'projects', 'summary', 'date', 'sort', 'note', 'seen'];\nconst columnsOf = (r) => Object.fromEntries(COLUMNS.map((c) => [c, String(r[c] ?? '')]));\nconst out = [];\nfor (const key of [...changed].sort()) out.push({ json: { what: 'row', ...columnsOf(rows.get(key)) } });\nfor (const key of [...changed].sort()) out.push({ json: { what: 'file', target, memo: key, ...files.get(key) } });\nfor (const [s, name] of [...touched].sort()) {\n  const members = [...rows.values()].filter((r) => r.state === 'kept' && stored(r.projects).some((p) => slug(p) === s));\n  out.push({ json: { what: 'file', target, memo: '', op: 'put', ...place(folder + '/Projects/' + s + '.md'), text: projectFile(name, members) } });\n}\nreturn out;\n"
+      },
+      "id": "1d4b7579-2285-54b1-bff6-1a0d9ce8a25a",
+      "name": "Plan the notes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "row",
+              "leftValue": "={{ $json.what }}",
+              "rightValue": "row",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1462c8ce-3035-5dcd-96e6-13e3ac92f2e6",
+      "name": "Table rows",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_notes"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "memo",
+              "condition": "eq",
+              "keyValue": "={{ $json.memo }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "memo": "={{ $json.memo }}",
+            "state": "={{ $json.state }}",
+            "title": "={{ $json.title }}",
+            "projects": "={{ $json.projects }}",
+            "summary": "={{ $json.summary }}",
+            "date": "={{ $json.date }}",
+            "sort": "={{ $json.sort }}",
+            "note": "={{ $json.note }}",
+            "seen": "={{ $json.seen }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "memo",
+              "displayName": "memo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "projects",
+              "displayName": "projects",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sort",
+              "displayName": "sort",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "seen",
+              "displayName": "seen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "8fee76d2-c9fc-5ef0-b711-a17ae731b37c",
+      "name": "Save row",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// The rows are saved; now the files. One item per file, as the planning node made them.\nreturn $('Plan the notes').all().filter((i) => i.json.what === 'file');\n"
+      },
+      "id": "7bccb7cb-beca-551a-a66c-d0a95f256f9d",
+      "name": "Files to write",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "obs",
+              "leftValue": "={{ $json.target }}",
+              "rightValue": "obsidian",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e12b463e-79aa-5dc1-b6c5-7a68ddb4d7e9",
+      "name": "Obsidian vault?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "text",
+        "binaryPropertyName": "data",
+        "options": {}
+      },
+      "id": "9c13641c-f347-5d91-bf51-70604c74a23b",
+      "name": "Text to file",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2080,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ $('Files to write').item.json.full_path }}",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "id": "cdd365b7-145b-5687-a4eb-df70f94fe005",
+      "name": "Write to vault",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        2340,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "del",
+              "leftValue": "={{ $json.op }}",
+              "rightValue": "delete",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5441a998-a3c6-5842-9bd6-c2912886fc32",
+      "name": "Delete on the server?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text/markdown; charset=utf-8",
+        "body": "={{ $json.text }}",
+        "options": {}
+      },
+      "id": "666e7b12-f885-5961-afdd-4e30d80db424",
+      "name": "Put file",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2340,
+        560
+      ],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "REPLACE-WITH-YOUR-CREDENTIAL-ID",
+          "name": "WebDAV for microNOTA notes"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {}
+      },
+      "id": "309c67b5-28b2-573c-8f58-1559fb4ab56f",
+      "name": "Delete file",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2340,
+        400
+      ],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "REPLACE-WITH-YOUR-CREDENTIAL-ID",
+          "name": "WebDAV for microNOTA notes"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## microNOTA notes\n\nSee `tools/n8n/notes.md` in the microNOTA repository.\n\n**Change before you activate:**\n1. The **Settings** node: where the notes go (WebDAV or an Obsidian vault) and the folder.\n2. For WebDAV: the credential of the **Put file** and **Delete file** nodes (Basic Auth: user name and an app password).\n3. Create the Data Table `nota_notes` (columns in the guide) and the folders `Notes` and `Projects` in the target.\n4. In the receiver, pick this workflow in **Run notes** and enable it.",
+        "height": 330,
+        "width": 560,
+        "color": 4
+      },
+      "id": "a33f9f7f-cff8-560f-8aa6-9b9afee56fc1",
+      "name": "Set up first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ]
+    }
+  ],
+  "connections": {
+    "When called by the receiver": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Notes known",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notes known": {
+      "main": [
+        [
+          {
+            "node": "Plan the notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan the notes": {
+      "main": [
+        [
+          {
+            "node": "Table rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Table rows": {
+      "main": [
+        [
+          {
+            "node": "Save row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save row": {
+      "main": [
+        [
+          {
+            "node": "Files to write",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Files to write": {
+      "main": [
+        [
+          {
+            "node": "Obsidian vault?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obsidian vault?": {
+      "main": [
+        [
+          {
+            "node": "Text to file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete on the server?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text to file": {
+      "main": [
+        [
+          {
+            "node": "Write to vault",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete on the server?": {
+      "main": [
+        [
+          {
+            "node": "Delete file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Put file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

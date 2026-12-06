@@ -1,0 +1,50 @@
+{
+  "id": "064",
+  "group": "several",
+  "lang": "en",
+  "note": "Two open tasks 'Buy milk' and nothing says both, so it is a question (the answer 'both' is an answer round, not in the set).",
+  "transcript": "The milk is done.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Call the dentist",
+        "project": null,
+        "due": "2026-10-23",
+        "time": null
+      },
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": null,
+        "time": null
+      },
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": null,
+        "time": null
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "done",
+        "phrase": "the milk",
+        "new_date": null,
+        "new_time": null,
+        "question": true
+      }
+    ],
+    "questions": [
+      "change"
+    ]
+  }
+}

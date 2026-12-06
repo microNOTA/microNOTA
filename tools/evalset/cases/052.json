@@ -1,0 +1,28 @@
+{
+  "id": "052",
+  "group": "day-part",
+  "lang": "en",
+  "note": "A reminder with a day and no time is at the morning default.",
+  "transcript": "Remind me tomorrow to call Lena.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "lena"
+        ],
+        "due": "2026-10-23",
+        "time": null,
+        "origin": "relative",
+        "reminders": 1,
+        "remind": [{"at": {"date": "2026-10-23", "time": "09:00"}}]
+      }
+    ]
+  }
+}

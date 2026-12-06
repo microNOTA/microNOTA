@@ -1,0 +1,11 @@
+HTTP/1.1 429
+Content-Type: application/json
+
+{
+  "error": {
+    "message": "Something else.",
+    "type": "unknown_error",
+    "param": null,
+    "code": "mystery"
+  }
+}

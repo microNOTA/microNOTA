@@ -1,0 +1,27 @@
+{
+  "id": "017",
+  "group": "dst",
+  "lang": "de",
+  "note": "The clocks change to winter time in the night to 2026-10-25.",
+  "transcript": "Morgen früh um acht habe ich einen Arzttermin.",
+  "recorded": "2026-10-24 22:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "arzt"
+        ],
+        "start": "2026-10-25",
+        "time": "08:00",
+        "origin": "relative",
+        "end": {"length": 60}
+      }
+    ]
+  }
+}

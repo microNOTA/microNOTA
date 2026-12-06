@@ -1,0 +1,27 @@
+{
+  "id": "010",
+  "group": "event",
+  "lang": "de",
+  "note": "An appointment at a time is an event, also without another person; no length was said, so the end is the default length.",
+  "transcript": "Am Freitag um fünf Uhr habe ich einen Termin beim Friseur.",
+  "recorded": "2026-10-20 10:15",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "friseur"
+        ],
+        "start": "2026-10-23",
+        "time": "17:00",
+        "origin": "relative",
+        "end": {"length": 60}
+      }
+    ]
+  }
+}

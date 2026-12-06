@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-btree-collect-on-threads
+language: rust
+severity: error
+message: Collecting an iterator into a BTreeMap or BTreeSet sorts it stably, with a 4 144 B stack frame above 20 items.
+note: |-
+  Measured, see crates/core/AGENTS.md: `BTreeMap::from_iter` and `BTreeSet::from_iter` call the stable sort, so
+  `collect()` into one has the cost of `sort_by_key` on `app`, `store` and the web workers. Build the map with
+  `BTreeMap::new()` and `insert` in a loop (no sort), or collect into a `Vec` and `sort_unstable`. This rule sees a `let`
+  with a typed `BTreeMap<` or `BTreeSet<` and a `collect()` value, `collect::<BTree…>()` and `BTree…::from_iter(…)`.
+files:
+  - firmware/src/**/*.rs
+  - crates/core/src/**/*.rs
+  - crates/storage/src/**/*.rs
+  - crates/platform/src/**/*.rs
+  - crates/web/src/**/*.rs
+ignores:
+  - firmware/src/bin/**
+  - crates/web/src/fake.rs
+  - crates/web/src/fake/**
+  - '**/tests/**'
+  - '**/tests.rs'
+rule:
+  any:
+    - kind: let_declaration
+      all:
+        - has: { field: type, regex: 'BTree(Map|Set)<' }
+        - has:
+            field: value
+            kind: call_expression
+            has:
+              field: function
+              kind: field_expression
+              has: { field: field, regex: '^collect$' }
+    - kind: call_expression
+      all:
+        - has: { field: function, regex: 'collect::<\s*([a-z_:]+::)?BTree(Map|Set)<' }
+    - kind: call_expression
+      has: { field: function, regex: '^([a-z_:]+::)?BTree(Map|Set)(::<.*>)?::from_iter$' }
+  not:
+    matches: in-test

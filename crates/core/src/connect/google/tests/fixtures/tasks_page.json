@@ -1,0 +1,52 @@
+{
+  "kind": "tasks#tasks",
+  "etag": "\"LTM4MzAzMjUxMA\"",
+  "items": [
+    {
+      "kind": "tasks#task",
+      "id": "MTIzNDU2Nzg5MDEyMzQ1Njc4OTA",
+      "etag": "\"LTE4OTk5MDQ3NTI\"",
+      "title": "Buy milk",
+      "updated": "2026-11-18T09:30:15.123Z",
+      "selfLink": "https://www.googleapis.com/tasks/v1/lists/MDEyMzQ1/tasks/MTIzNDU2Nzg5MDEyMzQ1Njc4OTA",
+      "position": "00000000000000000001",
+      "notes": "Two litres, the oat one.",
+      "status": "needsAction",
+      "due": "2026-11-24T00:00:00.000Z",
+      "links": [],
+      "webViewLink": "https://tasks.google.com/task/MTIzNDU2Nzg5MDEyMzQ1Njc4OTA"
+    },
+    {
+      "kind": "tasks#task",
+      "id": "QUJDREVGR0hJSktMTU5PUA",
+      "etag": "\"LTE4OTk5MDQ3NTM\"",
+      "title": "Send the invoice",
+      "updated": "2026-11-17T16:02:00.000Z",
+      "position": "00000000000000000002",
+      "status": "completed",
+      "completed": "2026-11-17T16:02:00.000Z",
+      "hidden": true,
+      "links": []
+    },
+    {
+      "kind": "tasks#task",
+      "id": "UVJTVFVWV1hZWjAxMjM0NQ",
+      "etag": "\"LTE4OTk5MDQ3NTQ\"",
+      "title": "Book the train",
+      "updated": "2026-11-16T07:45:10.000Z",
+      "parent": "MTIzNDU2Nzg5MDEyMzQ1Njc4OTA",
+      "position": "00000000000000000001",
+      "status": "needsAction",
+      "links": [{"type": "email", "description": "Re: tickets", "link": "https://mail.google.com/mail/u/0/#all/18c"}]
+    },
+    {
+      "kind": "tasks#task",
+      "id": "ZGVsZXRlZFRhc2swMDAwMQ",
+      "etag": "\"LTE4OTk5MDQ3NTU\"",
+      "title": "Old thing",
+      "updated": "2026-11-19T11:00:00.000Z",
+      "status": "needsAction",
+      "deleted": true
+    }
+  ]
+}

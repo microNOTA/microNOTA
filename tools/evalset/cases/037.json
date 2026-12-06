@@ -1,0 +1,28 @@
+{
+  "id": "037",
+  "group": "project",
+  "lang": "de",
+  "note": "An existing project is reused.",
+  "transcript": "Für den Küchenumbau muss ich noch die Fliesen bestellen.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work",
+    "Küche Umbau"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "fliesen"
+        ],
+        "due": null,
+        "time": null,
+        "origin": "none",
+        "project": "Küche Umbau"
+      }
+    ]
+  }
+}

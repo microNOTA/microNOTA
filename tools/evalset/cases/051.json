@@ -1,0 +1,29 @@
+{
+  "id": "051",
+  "group": "time-no-day",
+  "lang": "en",
+  "note": "A reminder with a time and no day is the next such time, no question any more; the reminder gives the task its day, without a time (the device sets it when the answer names none).",
+  "borderline": "A model that dates the task for tomorrow itself gives the same result.",
+  "transcript": "Remind me at eight to take the pills.",
+  "recorded": "2026-10-22 21:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "pills"
+        ],
+        "due": "2026-10-23",
+        "time": null,
+        "origin": "relative",
+        "reminders": 1,
+        "remind": [{"at": {"date": "2026-10-23", "time": "08:00"}}]
+      }
+    ]
+  }
+}

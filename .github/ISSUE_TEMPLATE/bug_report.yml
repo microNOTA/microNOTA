@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Bug report
+description: Something does not work as it should.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. **Do not paste Wi-Fi passwords, API keys, tokens or the contents of your memos.** For a security
+        problem, use the private report on the Security tab instead of this form.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The buttons you pressed or the page you used, in order. Say whether it happens every time.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The firmware version shown on the device (the About card in Settings), or the commit you built.
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How it was installed
+      options:
+        - Browser installer
+        - Over-the-air update
+        - Built from source and flashed
+        - Host tests or simulator only
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where it happens
+      multiple: true
+      options:
+        - Recording or playback
+        - Screen and buttons
+        - Battery and sleep
+        - Card and files
+        - Web page, API or MCP
+        - Transcription or organising
+        - Wi-Fi, setup or clock
+        - Update or installer
+        - Build or tests
+        - Documentation
+        - Not sure
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, screenshots or photos
+      description: A serial log or the page's error text helps. Remove anything private first.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Your network or card, a battery level, what you already tried.
+    validations:
+      required: false

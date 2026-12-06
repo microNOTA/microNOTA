@@ -1,0 +1,68 @@
+{
+  "id": "3f9a1c22-122",
+  "kind": "memo.organised",
+  "format": 1,
+  "at": "2026-11-01T14:02:11Z",
+  "zone": "Europe/Berlin",
+  "local": "2026-11-01T15:02:11+01:00",
+  "device": "nota-1a2b",
+  "source": "voice",
+  "data": {
+    "id": 7,
+    "file": "R0000007",
+    "started": "2026-10-14T17:46:40Z",
+    "length_s": 95,
+    "states": {
+      "transcribe": "done",
+      "organise": "organised"
+    },
+    "title": "Plumber and invoice",
+    "summary": [
+      "Call the plumber",
+      "Invoice is out"
+    ],
+    "tags": [
+      "calls"
+    ],
+    "people": [
+      "Ana"
+    ],
+    "projects": [
+      "Home & Garden"
+    ],
+    "tasks": [
+      3
+    ],
+    "events": [
+      3
+    ],
+    "changes": [
+      {
+        "id": "ch-1",
+        "kind": "done",
+        "items": [
+          {
+            "kind": "task",
+            "id": 2
+          }
+        ],
+        "title": "Water the plants",
+        "phrase": "the plants",
+        "undone": false
+      }
+    ],
+    "notes": [
+      "Cut one task: too many"
+    ],
+    "model": "test-model",
+    "organised_at": "2026-10-14T17:51:40Z",
+    "usage": {
+      "tx_s": 95,
+      "in": 1480,
+      "out": 312
+    },
+    "audio": null,
+    "text": "Call the plumber about the leak on Thursday, and remind me to send the invoice on Friday.",
+    "text_len": 89
+  }
+}

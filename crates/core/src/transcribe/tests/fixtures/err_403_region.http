@@ -1,0 +1,11 @@
+HTTP/1.1 403
+Content-Type: application/json
+
+{
+  "error": {
+    "message": "This country, region or territory is not served.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "unsupported_country_region_territory"
+  }
+}

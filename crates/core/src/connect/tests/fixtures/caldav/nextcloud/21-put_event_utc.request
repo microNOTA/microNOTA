@@ -1,0 +1,17 @@
+PUT /remote.php/dav/calendars/user/nota-t038-cal/utc.ics HTTP/1.1
+# credential: basic
+Content-Type: text/calendar; charset=utf-8
+If-None-Match: *
+
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//microNOTA//t038 recorder//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:t038-utc@nota.test
+DTSTAMP:20261101T120000Z
+DTSTART:20261120T080000Z
+DTEND:20261120T090000Z
+SUMMARY:UTC event
+END:VEVENT
+END:VCALENDAR

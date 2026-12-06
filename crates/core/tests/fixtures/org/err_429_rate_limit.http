@@ -1,0 +1,12 @@
+HTTP/1.1 429
+Content-Type: application/json
+Retry-After: 7
+
+{
+  "error": {
+    "message": "Rate limit reached for gpt-6-luna.",
+    "type": "rate_limit_error",
+    "param": null,
+    "code": "rate_limit_exceeded"
+  }
+}

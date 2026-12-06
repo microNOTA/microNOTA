@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//example//folding//EN
+BEGIN:VEVENT
+UID:fold1@example.com
+DTSTAMP:19970610T172345Z
+DTSTART;VALUE=DATE:19971102
+SUMMARY:Our Blissful Anniversary
+DESCRIPTION:This is a lo
+ ng description
+  that exists on a long line.
+LOCATION:Café Müller
+X-TAB:one
+	two
+END:VEVENT
+END:VCALENDAR

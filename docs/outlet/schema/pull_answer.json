@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "microNOTA outlet: pull_answer",
+  "x-format": 1,
+  "type": "object",
+  "description": "The body of an answer that carries commands.",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "description": "The format version; absent reads as the current one."
+    },
+    "commands": {
+      "$ref": "#/$defs/command_batch",
+      "description": "One batch of commands."
+    }
+  },
+  "required": ["commands"],
+  "additionalProperties": false,
+  "$defs": {
+    "command_batch": {
+      "type": "object",
+      "description": "One batch of commands, applied in order.",
+      "properties": {
+        "batch": {
+          "type": "string",
+          "description": "Your id for the batch; the device reports it back in `pull.after`."
+        },
+        "items": {
+          "type": "array",
+          "description": "The commands, applied in order.",
+          "items": {"$ref": "#/$defs/command"}
+        }
+      },
+      "required": ["batch", "items"],
+      "additionalProperties": false
+    },
+    "command": {
+      "type": "object",
+      "description": "One command.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Your label for the command; the device does not read it."
+        },
+        "op": {
+          "type": "string",
+          "enum": ["create", "change", "done", "reopen", "delete", "set_ref"],
+          "description": "What to do. `set_ref` sets, or with an empty `ref` clears, the external reference."
+        },
+        "item": {
+          "type": "string",
+          "enum": ["task", "event"],
+          "description": "A task or an event."
+        },
+        "target": {
+          "$ref": "#/$defs/target",
+          "description": "The item; absent for `create`."
+        },
+        "seen": {
+          "$ref": "#/$defs/instant",
+          "description": "The item's `changed` as you last saw it; an item changed since is refused as `stale`."
+        },
+        "fields": {
+          "$ref": "#/$defs/command_fields",
+          "description": "What a `create` sets and a `change` lays over the item; absent fields stay as they are."
+        },
+        "ref": {
+          "type": "string",
+          "description": "The external reference of a `create` or a `set_ref`."
+        }
+      },
+      "required": ["op", "item"],
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "description": "The item a command names.",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "The item's number on the device."
+        },
+        "ref": {
+          "type": "string",
+          "description": "The external reference. Exactly one of `id` and `ref`."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "instant": {
+      "type": "string",
+      "format": "date-time",
+      "description": "A moment in UTC, `2026-11-01T14:02:11Z`."
+    },
+    "command_fields": {
+      "type": "object",
+      "description": "The fields a `create` sets and a `change` lays over the item. A key that is absent leaves the field alone.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "What to do, or what the appointment is."
+        },
+        "description": {
+          "type": "string",
+          "description": "Of a task."
+        },
+        "due": {
+          "description": "Of a task: its due date; null clears it.",
+          "anyOf": [
+            {"$ref": "#/$defs/local"},
+            {"type": "null"}
+          ]
+        },
+        "start": {
+          "description": "Of an event: its start; null clears it.",
+          "anyOf": [
+            {"$ref": "#/$defs/local"},
+            {"type": "null"}
+          ]
+        },
+        "end": {
+          "description": "Of an event: how it ends; null clears it.",
+          "anyOf": [
+            {"$ref": "#/$defs/end_in"},
+            {"type": "null"}
+          ]
+        },
+        "place": {
+          "type": "string",
+          "description": "Of an event."
+        },
+        "people": {
+          "type": "array",
+          "description": "Of an event: the whole list.",
+          "items": {"type": "string"}
+        },
+        "notes": {
+          "type": "string",
+          "description": "Of an event."
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Of a task: 0 to 5."
+        },
+        "project": {
+          "type": "string",
+          "description": "Of a task: a project by name."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Of a task: tags by name, the whole list.",
+          "items": {"type": "string"}
+        },
+        "reminders": {
+          "type": "array",
+          "description": "The whole list.",
+          "items": {"$ref": "#/$defs/new_reminder"}
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "local": {
+      "type": "object",
+      "description": "A local date and time without a zone: the device's zone is meant.",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Local date, YYYY-MM-DD, in the device's zone."
+        },
+        "time": {
+          "type": ["string", "null"],
+          "description": "Local time, HH:MM; absent or null for a whole day."
+        }
+      },
+      "required": ["date"],
+      "additionalProperties": false
+    },
+    "end_in": {
+      "description": "How an event ends, as a command sets it.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "until": {
+              "type": "object",
+              "description": "Ends at this local date and time.",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Local end date, YYYY-MM-DD."
+                },
+                "time": {
+                  "type": ["string", "null"],
+                  "description": "Local end time, HH:MM."
+                }
+              },
+              "required": ["date"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["until"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "minutes": {
+              "type": "integer",
+              "description": "Lasts this many minutes from the start."
+            }
+          },
+          "required": ["minutes"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "new_reminder": {
+      "type": "object",
+      "description": "A reminder a command sets.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/local",
+          "description": "Its own moment. Exactly one of `at` and `before` is there."
+        },
+        "before": {
+          "type": "integer",
+          "description": "Minutes before the item's due time or start."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}

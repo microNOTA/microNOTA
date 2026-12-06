@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "microNOTA outlet: audio_meta",
+  "x-format": 1,
+  "type": "object",
+  "description": "The `meta` part of an audio request (`multipart/form-data`; the other part, `audio`, is the WAV).",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "const": 1,
+      "description": "The format version."
+    },
+    "type": {
+      "type": "string",
+      "const": "audio",
+      "description": "The `meta` part of an audio request."
+    },
+    "device": {
+      "type": "string",
+      "description": "The device's name."
+    },
+    "memo": {
+      "type": "string",
+      "description": "The recording's file name without the extension, `R0000123`."
+    },
+    "event": {
+      "type": "string",
+      "description": "The id of the memo's `memo.recorded` event; empty where that kind is switched off (no such event is sent)."
+    },
+    "length_s": {
+      "type": "integer",
+      "description": "The recording's length in seconds."
+    }
+  },
+  "required": ["format", "type", "device", "memo", "event", "length_s"],
+  "additionalProperties": false,
+  "$defs": {}
+}

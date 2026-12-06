@@ -1,0 +1,47 @@
+{
+  "id": "059",
+  "group": "delete",
+  "lang": "de",
+  "note": "An event deleted by voice. Built from the field memo's description, names replaced; the delete looks in open tasks and events together, nearest first.",
+  "transcript": "Den heutigen Klettertermin kannst du löschen.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Müll rausbringen",
+        "project": null,
+        "due": null,
+        "time": null
+      }
+    ],
+    "events": [
+      {
+        "title": "Klettern",
+        "start": "2026-10-22",
+        "time": "18:00"
+      },
+      {
+        "title": "Klettern",
+        "start": "2026-10-29",
+        "time": "18:00"
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "delete",
+        "phrase": "der heutige Klettertermin",
+        "new_date": null,
+        "new_time": null,
+        "match": 1
+      }
+    ]
+  }
+}

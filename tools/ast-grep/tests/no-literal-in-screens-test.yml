@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-literal-in-screens
+valid:
+  - 'fn view(s: &Strings) -> Scene { text(s.home_title) }'
+  - '#[cfg(test)] mod tests { fn f() { assert_eq!(x, "NO CARD"); } }'
+  - '#[doc = "x"] fn f() {}'
+invalid:
+  - 'fn view() -> Scene { text("NO CARD") }'
+  - 'fn view() -> Scene { text(r"raw") }'

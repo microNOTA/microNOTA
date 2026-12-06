@@ -1,0 +1,4 @@
+DELETE /remote.php/dav/calendars/user/nota-t038-cal/utc.ics HTTP/1.1
+# credential: basic
+If-Match: "b16366038fe27719ba001b7c74af565b"
+

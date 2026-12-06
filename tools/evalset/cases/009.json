@@ -1,0 +1,26 @@
+{
+  "id": "009",
+  "group": "deadline",
+  "lang": "en",
+  "note": "A deadline keeps a to-do with a due time; it is not an event.",
+  "transcript": "I have to send the report to the client by Friday at 5 pm.",
+  "recorded": "2026-10-20 10:15",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "report"
+        ],
+        "due": "2026-10-23",
+        "time": "17:00",
+        "origin": "relative"
+      }
+    ]
+  }
+}

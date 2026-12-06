@@ -1,0 +1,25 @@
+{
+  "id": "006",
+  "group": "weekday",
+  "lang": "en",
+  "transcript": "On Thursday I have to return the library books.",
+  "recorded": "2026-10-19 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "library"
+        ],
+        "due": "2026-10-22",
+        "time": null,
+        "origin": "relative"
+      }
+    ]
+  }
+}

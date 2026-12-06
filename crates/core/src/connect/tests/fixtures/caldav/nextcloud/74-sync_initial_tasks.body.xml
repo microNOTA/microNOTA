@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<d:error xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns">
+  <s:exception>OCA\DAV\Exception\UnsupportedLimitOnInitialSyncException</s:exception>
+  <s:message/>
+  <d:number-of-matches-within-limits/>
+</d:error>

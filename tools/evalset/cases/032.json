@@ -1,0 +1,30 @@
+{
+  "id": "032",
+  "group": "repeat",
+  "lang": "en",
+  "note": "The task's own date is the first instance.",
+  "transcript": "Water the plants every Monday until Christmas.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "plants"
+        ],
+        "due": "2026-10-26",
+        "time": null,
+        "origin": "relative",
+        "repeat": {
+          "instances": 9,
+          "last": "2026-12-21"
+        }
+      }
+    ]
+  }
+}

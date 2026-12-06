@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<D:multistatus xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav">
+ <D:response>
+   <D:href>http://cal.example.com/bernard/work/abcd2.ics</D:href>
+   <D:propstat>
+     <D:prop>
+       <D:getetag>"fffff-abcd2"</D:getetag>
+       <C:calendar-data><![CDATA[BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Example Corp.//CalDAV Client//EN
+BEGIN:VEVENT
+DTSTAMP:20060206T001102Z
+DTSTART:20060102T120000Z
+DTEND:20060102T130000Z
+SUMMARY:Rearrange <the> "desks" & [chairs]]
+UID:20010712T182145Z-123401@example.com
+END:VEVENT
+END:VCALENDAR
+]]></C:calendar-data>
+     </D:prop>
+     <D:status>HTTP/1.1 200 OK</D:status>
+   </D:propstat>
+ </D:response>
+ <D:response>
+   <D:href>http://cal.example.com/bernard/work/abcd3.ics</D:href>
+   <D:propstat>
+     <D:prop>
+       <D:getetag>"fffff-abcd3"</D:getetag>
+       <C:calendar-data>BEGIN:VCALENDAR&#13;
+VERSION:2.0&#13;
+BEGIN:VEVENT&#13;
+UID:20010712T182145Z-123402@example.com&#13;
+SUMMARY:Caf&#xE9; &#x1F600; &lt;3&#13;
+END:VEVENT&#13;
+END:VCALENDAR&#13;
+</C:calendar-data>
+     </D:prop>
+     <D:status>HTTP/1.1 200 OK</D:status>
+   </D:propstat>
+ </D:response>
+</D:multistatus>

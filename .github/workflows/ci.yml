@@ -1,0 +1,141 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: ci
+# One file for two repositories. In the public repository, microNOTA/microNOTA, every job runs on pushes to main and on pull
+# requests, and `host` and `firmware` are the checks a change to main needs; in any other repository (a fork, the private
+# development repository) a job runs only when started by hand (gh workflow run ci.yml --ref <branch>), so it costs no
+# minutes unasked. What CI adds to the checks a contributor runs locally is a clean machine, the pinned tools, the guard
+# against process references on the whole tree and the firmware image as an artifact. Clippy, the ESP lints, the release
+# build without placeholders, the image greps and the no-placeholders compile and tests are not repeated here.
+# Firmware job pins: Xtensa Rust 1.98.1.0 (espup 0.16.0 as locally), ldproxy 0.3.5,
+# ESP-IDF tag v6.0.3 (set in .cargo/config.toml).
+# Host job pins: Pillow 12.3.0 (the font tables depend on its FreeType rendering) and ast-grep 0.51.0, the dev machine's.
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+env: { CARGO_TERM_COLOR: always }
+# a newer commit on a pull request makes its older run pointless; a run on main is never cancelled (a later
+# docs-only push skips the firmware job, so the run of the code push before it is the only one that covers that code)
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: "${{ github.event_name == 'pull_request' }}" }
+jobs:
+  # A push that changed only documents needs no firmware job (no step of it reads a .md file) and no host job either,
+  # unless a Rust file names a changed .md (a test reads it: tools/check.sh's doc-tests rule). Anything unclear counts
+  # as code. Not a change of the workflow itself: ci.yml is code, a workflow edit can only be tested by running it.
+  # Every job starts with the same repository condition (tools/release/tests/test_workflows.py checks that it does).
+  changes:
+    if: github.repository == 'microNOTA/microNOTA' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    outputs:
+      code: "${{ steps.diff.outputs.code }}"
+      host: "${{ steps.diff.outputs.host }}"
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          code=true
+          host=true
+          if [ -n "$BASE" ] && ! [[ "$BASE" =~ ^0+$ ]] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            files=$(git diff --name-only "$BASE" "$GITHUB_SHA")
+            if ! grep -q -v -E '\.md$|^\.githooks/|^LICENSE$|^\.github/dependabot\.yml$' <<<"$files"; then
+              code=false
+              host=false
+              while read -r f; do
+                case "$f" in
+                  *.md) if grep -rlqF --include='*.rs' "\"$f\"" crates firmware tools; then host=true; fi ;;
+                esac
+              done <<<"$files"
+            fi
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "host=$host" >> "$GITHUB_OUTPUT"
+  host:
+    needs: changes
+    if: (github.repository == 'microNOTA/microNOTA' || github.event_name == 'workflow_dispatch') && needs.changes.outputs.host == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1, reads rust-toolchain.toml
+        with: { components: rustfmt }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: pip install pillow==12.3.0 ast-grep-cli==0.51.0
+      # The quick steps and the host tests, the commands of tools/check.sh's `host` part. Clippy and the no-placeholders
+      # compile and tests are left to the pre-push hook: on the runner they cost about 4 of 10 minutes (measured 2026-11-01).
+      - run: cargo fmt --all -- --check
+      - run: python3 tools/fontgen.py --check
+      - run: if [ -d tools/icons ]; then python3 tools/icons/reduce.py --check && python3 tools/icons/test_reduce.py; fi
+      - run: tools/check.sh --py
+      # every path fails here: the public repository's files are all public. A tree that still has the allow-list (the
+      # private repository, by hand) keeps the check set's own rule
+      - run: python3 -I tools/guard/guard.py --all-enforce --if-public
+      - run: ast-grep test --skip-snapshot-tests && ast-grep scan --error
+      - run: tools/check.sh --run-tests
+  # One release build of the firmware, its gates, and the image as an artifact, on pushes to main and on pull requests (the
+  # build is the check a pull request needs); `gh workflow run ci.yml --ref <branch>` builds any branch.
+  firmware:
+    needs: changes
+    if: (github.repository == 'microNOTA/microNOTA' || github.event_name == 'workflow_dispatch') && needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      # espup itself, as on the dev machine: the xtensa-toolchain action's install script (esp-rs/rust-build) is gone (404)
+      - name: Install the Xtensa toolchain (espup 0.16.0)
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          curl -fsSL -o /tmp/espup https://github.com/esp-rs/espup/releases/download/v0.16.0/espup-x86_64-unknown-linux-gnu
+          chmod +x /tmp/espup
+          /tmp/espup install --toolchain-version 1.98.1.0 --targets esp32s3 --export-file "$HOME/export-esp.sh"
+      - run: cargo install ldproxy --version =0.3.5 --locked
+      # the first run could not save its cache ("No space left on device"): the runner's 14 GB are not enough for
+      # target and .embuild, and these folders hold nothing we use
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL"
+      # saved by pushes to main only; rust-cache drops the workspace crates' own artifacts, so a changed source file
+      # does not make the cache grow
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-directories: .embuild
+          key: ${{ hashFiles('sdkconfig.defaults', 'partitions.csv', '.cargo/config.toml', 'components_esp32s3.lock') }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # a single build, so nothing races to clone ESP-IDF into the same folder (check.sh's parallel lanes did)
+      - name: Build the firmware (release, with placeholders)
+        run: |
+          . "$HOME/export-esp.sh"
+          cargo +esp fw --locked
+      - name: TLS verification stays on
+        run: tools/check.sh --sdkconfig-tls
+      - name: Image size gate (the 6 MiB app slot minus a 256 KiB margin)
+        run: |
+          # the default image is the larger one; the no-placeholders image is built by the local check set
+          # the python env of the IDF line in .cargo/config.toml: a restored older cache may hold the env of another line
+          LINE=$(sed -n 's/^ESP_IDF_VERSION = "tag:v\([0-9]*\.[0-9]*\)\..*/\1/p' .cargo/config.toml)
+          PY=$(ls .embuild/espressif/python_env/idf"$LINE"_*/bin/python | head -n 1)
+          mkdir -p dist
+          "$PY" -m esptool --chip esp32s3 elf2image --flash-mode dio --flash-freq 80m --flash-size 8MB \
+            -o dist/firmware-app.bin target/xtensa-esp32s3-espidf/release/firmware
+          size=$(stat -c %s dist/firmware-app.bin)
+          limit=$((6 * 1024 * 1024 - 256 * 1024))
+          echo "image size: $size bytes (limit $limit)"
+          test "$size" -lt "$limit"
+      - name: Collect the image
+        run: |
+          cp target/xtensa-esp32s3-espidf/release/firmware target/xtensa-esp32s3-espidf/release/bootloader.bin partitions.csv dist/
+          {
+            echo "### Firmware image \`${GITHUB_SHA::9}\`"
+            echo "Flash it from the downloaded folder (the flags of the \`runner\` in \`.cargo/config.toml\`):"
+            echo '```'
+            echo "espflash flash --monitor --flash-mode dio --flash-freq 80mhz --flash-size 8mb --bootloader bootloader.bin --partition-table partitions.csv --partition-table-offset 0x10000 --target-app-partition app0 firmware"
+            echo '```'
+            echo "\`firmware-app.bin\` is the bare app image (the size gate's), \`firmware\` the ELF espflash takes."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware-${{ github.sha }}
+          path: dist/
+          retention-days: 14
+          if-no-files-found: error

@@ -1,0 +1,35 @@
+{
+  "id": "083",
+  "group": "reminder-day",
+  "lang": "en",
+  "note": "A reminder with a day and a task with none gives the task the reminder's day, without a time; the model puts the day only on the reminder. Unscored until the answer is recorded.",
+  "transcript": "Remind me tomorrow to buy batteries.",
+  "recorded": "2026-11-03 10:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "batteries"
+        ],
+        "due": "2026-11-04",
+        "time": null,
+        "origin": "relative",
+        "reminders": 1,
+        "remind": [
+          {
+            "at": {
+              "date": "2026-11-04",
+              "time": "09:00"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

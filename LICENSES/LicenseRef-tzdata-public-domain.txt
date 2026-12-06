@@ -1,0 +1,8 @@
+The time zone database (tzdata) of the Internet Assigned Numbers Authority (IANA),
+https://www.iana.org/time-zones, is in the public domain. Its README says so:
+"All the code and data in this distribution are in the public domain, except for ..."
+(a few files that are not used here).
+
+crates/core/src/tzdb.rs holds names, POSIX rules and aliases of release 2026e,
+generated from a local copy of that data by tools/tzdb.py. The table and the generator are
+released under GPL-3.0-or-later; the data in the table stays in the public domain.

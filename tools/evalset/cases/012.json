@@ -1,0 +1,25 @@
+{
+  "id": "012",
+  "group": "deadline",
+  "lang": "en",
+  "transcript": "I have to pay the car insurance by the third of December.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "insurance"
+        ],
+        "due": "2026-12-03",
+        "time": null,
+        "origin": "relative"
+      }
+    ]
+  }
+}

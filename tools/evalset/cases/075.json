@@ -1,0 +1,38 @@
+{
+  "id": "075",
+  "group": "small-hours",
+  "lang": "de",
+  "note": "02:30, only a reminder says 'morgen' and the task has no day of its own; the reminder moves back and gives the task its day (the first half of the day-move rule). Unscored until the answer is recorded.",
+  "transcript": "Erinnere mich morgen um halb neun daran, die Heizung zu entlüften.",
+  "recorded": "2026-11-04 02:30",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "heizung"
+        ],
+        "due": "2026-11-04",
+        "time": null,
+        "origin": "tomorrow",
+        "reminders": 1,
+        "remind": [
+          {
+            "at": {
+              "date": "2026-11-04",
+              "time": "08:30"
+            }
+          }
+        ]
+      }
+    ],
+    "questions": [
+      "day"
+    ]
+  }
+}

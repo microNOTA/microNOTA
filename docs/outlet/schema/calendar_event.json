@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "microNOTA outlet: calendar_event",
+  "x-format": 1,
+  "type": "object",
+  "description": "An event of the calendar in full: the data of an `event.changed` event and the API's event.",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "The event's number on the device."
+    },
+    "title": {
+      "type": "string",
+      "description": "What the appointment is."
+    },
+    "start": {
+      "description": "The start; null for an undated event.",
+      "anyOf": [
+        {"$ref": "#/$defs/when"},
+        {"type": "null"}
+      ]
+    },
+    "end": {
+      "description": "How it ends; null for a point in time.",
+      "anyOf": [
+        {"$ref": "#/$defs/end"},
+        {"type": "null"}
+      ]
+    },
+    "all_day": {
+      "type": "boolean",
+      "description": "A dated event with no start time."
+    },
+    "place": {
+      "type": "string",
+      "description": "Where it takes place; empty for none."
+    },
+    "people": {
+      "type": "array",
+      "description": "The people who take part.",
+      "items": {"type": "string"}
+    },
+    "notes": {
+      "type": "string",
+      "description": "Details beyond the title; empty for none."
+    },
+    "reminders": {
+      "type": "array",
+      "description": "The item's reminders, in order.",
+      "items": {"$ref": "#/$defs/reminder"}
+    },
+    "date_phrase": {
+      "type": "string",
+      "description": "The speaker's words for the date or time; empty for none."
+    },
+    "date_origin": {
+      "type": "string",
+      "enum": ["explicit", "relative", "unknown"],
+      "description": "How sure the date is: `explicit` (day, month and year said), `relative` (worked out from the recording time) or `unknown`."
+    },
+    "source": {
+      "$ref": "#/$defs/item_source",
+      "description": "Where the item came from: made on the page or by a command, by a memo, or by a memo that was deleted while the item was kept. Not who made this change: that is the event's `source`."
+    },
+    "created": {
+      "$ref": "#/$defs/instant",
+      "description": "When the item was made (UTC)."
+    },
+    "changed": {
+      "$ref": "#/$defs/instant",
+      "description": "When the item last changed (UTC): the stamp a command echoes as `seen`."
+    },
+    "ref": {
+      "type": ["string", "null"],
+      "description": "The external reference n8n set with a command; null for none."
+    },
+    "links": {
+      "type": "array",
+      "description": "Where the item is kept on the other side of a connection (a calendar or task account); `[]` for none.",
+      "items": {"$ref": "#/$defs/link"}
+    }
+  },
+  "required": ["id", "title", "start", "end", "all_day", "place", "people", "notes", "reminders", "date_phrase", "date_origin", "source", "created", "changed", "ref", "links"],
+  "additionalProperties": false,
+  "$defs": {
+    "when": {
+      "type": "object",
+      "description": "A local date with its time of day and the zone they were meant in.",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Local date, YYYY-MM-DD."
+        },
+        "time": {
+          "type": ["string", "null"],
+          "description": "Local time, HH:MM (24 hours); null for a whole day."
+        },
+        "zone": {
+          "type": "string",
+          "description": "The IANA zone name the date and time were meant in, for example Europe/Berlin."
+        }
+      },
+      "required": ["date", "time", "zone"],
+      "additionalProperties": false
+    },
+    "end": {
+      "description": "How an event ends.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "until": {
+              "type": "object",
+              "description": "Ends at this local date and time.",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Local end date, YYYY-MM-DD."
+                },
+                "time": {
+                  "type": ["string", "null"],
+                  "description": "Local end time, HH:MM; null for none."
+                }
+              },
+              "required": ["date", "time"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["until"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "minutes": {
+              "type": "integer",
+              "description": "Lasts this many minutes from the start."
+            }
+          },
+          "required": ["minutes"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "reminder": {
+      "type": "object",
+      "description": "A reminder.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/when",
+          "description": "Its own moment. Exactly one of `at` and `before` is there."
+        },
+        "before": {
+          "type": "integer",
+          "description": "Minutes before the item's due time or start."
+        },
+        "state": {
+          "type": "string",
+          "enum": ["pending", "snoozed", "dismissed", "alerted", "missed"],
+          "description": "Where the reminder is."
+        },
+        "until": {
+          "$ref": "#/$defs/instant",
+          "description": "Where `state` is `snoozed`: when it alerts again."
+        }
+      },
+      "required": ["state"],
+      "additionalProperties": false
+    },
+    "instant": {
+      "type": "string",
+      "format": "date-time",
+      "description": "A moment in UTC, `2026-11-01T14:02:11Z`."
+    },
+    "item_source": {
+      "description": "Where an item came from.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "page",
+              "description": "Made on the page or by a command."
+            }
+          },
+          "required": ["kind"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "memo",
+              "description": "Made from a memo."
+            },
+            "memo": {
+              "type": "integer",
+              "description": "The memo's recording number."
+            }
+          },
+          "required": ["kind", "memo"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "deleted",
+              "description": "Made from a memo that was deleted while the item was kept."
+            }
+          },
+          "required": ["kind"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "link": {
+      "type": "object",
+      "description": "Where an item is kept on the other side of a connection.",
+      "properties": {
+        "connection": {
+          "type": "string",
+          "enum": ["calendar", "tasks"],
+          "description": "The connection that holds the item: the calendar connection or the task connection."
+        },
+        "id": {
+          "type": "string",
+          "description": "The item's id on the other side."
+        },
+        "href": {
+          "type": ["string", "null"],
+          "description": "Its address within the server where the provider has one (CalDAV); null for none."
+        },
+        "occurrence": {
+          "type": ["string", "null"],
+          "description": "Which occurrence of a series it is, where the provider tells them apart; null for none."
+        }
+      },
+      "required": ["connection", "id", "href", "occurrence"],
+      "additionalProperties": false
+    }
+  }
+}

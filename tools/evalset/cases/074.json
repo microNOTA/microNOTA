@@ -1,0 +1,38 @@
+{
+  "id": "074",
+  "group": "small-hours",
+  "lang": "en",
+  "note": "02:30, a task with 'tomorrow' and a reminder at 8:30; the day, the reminder and the origin all follow the day that has just begun. Unscored until the answer is recorded.",
+  "transcript": "Remind me tomorrow at 8:30 to call the plumber.",
+  "recorded": "2026-11-04 02:30",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "plumber"
+        ],
+        "due": "2026-11-04",
+        "time": null,
+        "origin": "tomorrow",
+        "reminders": 1,
+        "remind": [
+          {
+            "at": {
+              "date": "2026-11-04",
+              "time": "08:30"
+            }
+          }
+        ]
+      }
+    ],
+    "questions": [
+      "day"
+    ]
+  }
+}

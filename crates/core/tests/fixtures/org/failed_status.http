@@ -1,0 +1,13 @@
+HTTP/1.1 200
+Content-Type: application/json
+
+{
+  "id": "resp_0",
+  "object": "response",
+  "status": "failed",
+  "error": {
+    "code": "server_error",
+    "message": "The model failed."
+  },
+  "output": []
+}

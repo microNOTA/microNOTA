@@ -1,0 +1,4 @@
+HTTP/1.1 429
+Content-Type: application/json
+
+{"error": {"message": "Billing problem.", "type": "insufficient_quota"}}

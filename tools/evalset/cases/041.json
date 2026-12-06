@@ -1,0 +1,26 @@
+{
+  "id": "041",
+  "group": "priority",
+  "lang": "en",
+  "transcript": "Urgent: submit the visa application.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "visa"
+        ],
+        "due": null,
+        "time": null,
+        "origin": "none",
+        "priority": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "078",
+  "group": "small-hours",
+  "lang": "en",
+  "note": "06:10 is outside the window (it ends at 06:00), so 'tomorrow' is Thu 5 Nov as before; the origin is still the word. Unscored until the answer is recorded.",
+  "transcript": "Tomorrow I have to book the car service.",
+  "recorded": "2026-11-04 06:10",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "service"
+        ],
+        "due": "2026-11-05",
+        "time": null,
+        "origin": "tomorrow"
+      }
+    ]
+  }
+}

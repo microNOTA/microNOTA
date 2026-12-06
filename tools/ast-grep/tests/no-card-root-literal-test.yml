@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-card-root-literal
+valid:
+  - 'fn f() { card.put(nota_core::card_path!("R0000001.WAV"), b"x"); }'
+  - 'fn f() { let d = concat!("/sdcard/", nota_core::card_root!(), "/CARD"); }'
+  - 'const DIR: &str = K_CARD_ROOT;'
+  - 'fn f() { log::info!("the NOTA folder"); }'
+  - 'fn f() { let ssid = "NOTA-3F2A"; }'
+invalid:
+  - 'fn f() { card.put("NOTA/R0000001.WAV", b"x"); }'
+  - 'fn f() { v.create_dir("NOTA"); }'
+  - 'fn f() { let p = format!("NOTA/R{n:07}.WAV"); }'
+  - 'const DIR: &str = "/sdcard/NOTA/CARD";'
+  - 'fn f() { assert_eq!(a, "NOTA/TX"); }'

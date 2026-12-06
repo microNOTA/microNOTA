@@ -1,0 +1,4 @@
+DELETE /remote.php/dav/calendars/user/nota-t038-cal/allday.ics HTTP/1.1
+# credential: basic
+If-Match: "0000"
+

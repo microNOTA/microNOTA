@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<D:multistatus xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav">
+ <D:response>
+   <D:href>/home/bernard/calendars/work/</D:href>
+   <D:propstat>
+     <D:prop>
+       <D:displayname>Work &amp; Travel</D:displayname>
+       <D:resourcetype><D:collection/><C:calendar/></D:resourcetype>
+       <C:supported-calendar-component-set>
+         <C:comp name="VEVENT"/>
+         <C:comp name="vtodo"/>
+         <C:comp name="VJOURNAL"/>
+         <C:comp name="VFREEBUSY"/>
+       </C:supported-calendar-component-set>
+       <D:current-user-privilege-set>
+         <D:privilege><D:read/></D:privilege>
+         <D:privilege><D:write-content/></D:privilege>
+         <D:privilege><D:bind/></D:privilege>
+         <D:privilege><D:unbind/></D:privilege>
+         <D:privilege><C:read-free-busy/></D:privilege>
+       </D:current-user-privilege-set>
+       <D:sync-token>http://example.com/ns/sync/1232</D:sync-token>
+     </D:prop>
+     <D:status>HTTP/1.1 200 OK</D:status>
+   </D:propstat>
+   <D:propstat>
+     <D:prop><D:owner/></D:prop>
+     <D:status>HTTP/1.1 404 Not Found</D:status>
+   </D:propstat>
+ </D:response>
+ <D:response>
+   <D:href>/home/bernard/calendars/holidays/</D:href>
+   <D:propstat>
+     <D:prop>
+       <D:displayname>Holidays (read only)</D:displayname>
+       <D:resourcetype><D:collection/><C:calendar/></D:resourcetype>
+       <C:supported-calendar-component-set><C:comp name="VEVENT"/></C:supported-calendar-component-set>
+       <D:current-user-privilege-set>
+         <D:privilege><D:read/></D:privilege>
+       </D:current-user-privilege-set>
+     </D:prop>
+     <D:status>HTTP/1.1 200 OK</D:status>
+   </D:propstat>
+ </D:response>
+ <D:response>
+   <D:href>/home/bernard/calendars/inbox/</D:href>
+   <D:propstat>
+     <D:prop>
+       <D:resourcetype><D:collection/><C:schedule-inbox/></D:resourcetype>
+     </D:prop>
+     <D:status>HTTP/1.1 200 OK</D:status>
+   </D:propstat>
+ </D:response>
+</D:multistatus>

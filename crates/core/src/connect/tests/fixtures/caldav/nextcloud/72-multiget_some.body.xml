@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:cal="urn:ietf:params:xml:ns:caldav" xmlns:cs="http://calendarserver.org/ns/" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns"><d:response><d:href>/remote.php/dav/calendars/user/nota-t038-cal/caf%c3%a9%20x.ics</d:href><d:propstat><d:prop><d:getetag>&quot;2b854ab43a03c63d5636db4d5b9adf95&quot;</d:getetag><cal:calendar-data>BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//microNOTA//t038 recorder//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:t038-a&amp;b&lt;c&gt;@nota.test
+DTSTAMP:20261101T120000Z
+DTSTART:20261119T080000Z
+DTEND:20261119T090000Z
+SUMMARY:Café ☕ &amp; &lt;b&gt;bold&lt;/b&gt;
+END:VEVENT
+END:VCALENDAR
+</cal:calendar-data></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/remote.php/dav/calendars/user/nota-t038-cal/timed.ics</d:href><d:propstat><d:prop><d:getetag>&quot;981628f4d6518d51d6166249373e7b6f&quot;</d:getetag><cal:calendar-data>BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//microNOTA//t038 recorder//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:Europe/Berlin
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:t038-timed@nota.test
+DTSTAMP:20261101T120000Z
+DTSTART;TZID=Europe/Berlin:20261110T090000
+DTEND;TZID=Europe/Berlin:20261110T100000
+SUMMARY:Dentist (second change)\, back molar
+LOCATION:Main Street 4
+DESCRIPTION:Bring the form\nand the card
+END:VEVENT
+END:VCALENDAR
+</cal:calendar-data></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>

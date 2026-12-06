@@ -1,0 +1,31 @@
+{
+  "id": "004",
+  "group": "midnight",
+  "lang": "en",
+  "note": "Recorded Friday 00:10, so 'tomorrow' is the day that has just begun, Friday, until the person says which day they mean: the device moves the date back and asks `day`.",
+  "transcript": "Tomorrow at three I need to send the invoice to the accountant.",
+  "recorded": "2026-10-23 00:10",
+  "zone": "Europe/Berlin",
+  "organised": "2026-10-24 10:00",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "invoice"
+        ],
+        "due": "2026-10-23",
+        "time": "15:00",
+        "origin": "tomorrow",
+        "project": "Inbox"
+      }
+    ],
+    "questions": [
+      "day"
+    ]
+  }
+}

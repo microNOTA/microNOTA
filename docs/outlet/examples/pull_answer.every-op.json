@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "commands": {
+    "batch": "b-19",
+    "items": [
+      {
+        "id": "a",
+        "op": "create",
+        "item": "task",
+        "fields": {
+          "title": "Call Anna",
+          "due": {
+            "date": "2026-11-05",
+            "time": "15:00"
+          },
+          "priority": 3,
+          "project": "Work",
+          "tags": [
+            "calls"
+          ],
+          "reminders": [
+            {
+              "before": 30
+            },
+            {
+              "at": {
+                "date": "2026-11-05",
+                "time": "08:00"
+              }
+            }
+          ]
+        },
+        "ref": "vk:42"
+      },
+      {
+        "id": "b",
+        "op": "change",
+        "item": "event",
+        "target": {
+          "id": 12
+        },
+        "seen": "2026-11-01T14:02:11Z",
+        "fields": {
+          "start": {
+            "date": "2026-11-06",
+            "time": null
+          },
+          "end": {
+            "minutes": 45
+          },
+          "place": "Main Street 4",
+          "people": [
+            "Ana"
+          ]
+        }
+      },
+      {
+        "id": "c",
+        "op": "done",
+        "item": "task",
+        "target": {
+          "ref": "vk:42"
+        }
+      },
+      {
+        "id": "d",
+        "op": "reopen",
+        "item": "task",
+        "target": {
+          "id": 3
+        }
+      },
+      {
+        "id": "e",
+        "op": "delete",
+        "item": "event",
+        "target": {
+          "id": 4
+        }
+      },
+      {
+        "id": "f",
+        "op": "set_ref",
+        "item": "task",
+        "target": {
+          "id": 5
+        },
+        "ref": ""
+      }
+    ]
+  }
+}

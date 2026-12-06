@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Blank issues stay on while GitHub Discussions is off, so a question has somewhere to go. With Discussions on, set this to
+# false and uncomment the second link.
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/microNOTA/microNOTA/security/advisories/new
+    about: Report a vulnerability privately. Please do not open a public issue for it.
+  # - name: Ask a question or share an idea
+  #   url: https://github.com/microNOTA/microNOTA/discussions
+  #   about: Questions about using or building microNOTA, and ideas that are not yet a plan.

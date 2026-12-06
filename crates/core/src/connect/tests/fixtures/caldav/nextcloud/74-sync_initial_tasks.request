@@ -1,0 +1,6 @@
+REPORT /remote.php/dav/calendars/user/nota-t038-tasks/ HTTP/1.1
+# credential: basic
+Depth: 0
+Content-Type: application/xml; charset=utf-8
+
+<?xml version="1.0" encoding="utf-8"?><d:sync-collection xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:sync-token/><d:sync-level>1</d:sync-level><d:limit><d:nresults>100</d:nresults></d:limit><d:prop><d:getetag/></d:prop></d:sync-collection>

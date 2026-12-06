@@ -1,0 +1,6 @@
+PROPFIND /remote.php/dav/calendars/user/trashbin/ HTTP/1.1
+# credential: basic
+Depth: 1
+Content-Type: application/xml; charset=utf-8
+
+<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav" xmlns:nc="http://nextcloud.com/ns"><d:prop><d:resourcetype/><d:displayname/><nc:deleted-at/></d:prop></d:propfind>

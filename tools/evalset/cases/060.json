@@ -1,0 +1,48 @@
+{
+  "id": "060",
+  "group": "delete",
+  "lang": "en",
+  "note": "A task deleted by voice; the list holds the open tasks and the events from the recording day on, nearest date first, undated last.",
+  "transcript": "Scrap the task about the tax return.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": null,
+        "time": null
+      },
+      {
+        "title": "Do the tax return",
+        "project": null,
+        "due": "2026-11-10",
+        "time": null
+      }
+    ],
+    "events": [
+      {
+        "title": "Team lunch",
+        "start": "2026-10-23",
+        "time": "12:00"
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "delete",
+        "phrase": "the tax return task",
+        "new_date": null,
+        "new_time": null,
+        "match": 2
+      }
+    ]
+  }
+}

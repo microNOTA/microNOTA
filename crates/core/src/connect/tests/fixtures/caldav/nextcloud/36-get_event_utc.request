@@ -1,0 +1,4 @@
+GET /remote.php/dav/calendars/user/nota-t038-cal/utc.ics HTTP/1.1
+# credential: basic
+Accept: text/calendar
+

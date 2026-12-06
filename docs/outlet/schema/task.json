@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "microNOTA outlet: task",
+  "x-format": 1,
+  "type": "object",
+  "description": "A task in full: the data of a `task.changed` event and the API's task.",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "The task's number on the device."
+    },
+    "title": {
+      "type": "string",
+      "description": "What to do."
+    },
+    "description": {
+      "type": "string",
+      "description": "Details beyond the title; empty for none."
+    },
+    "done": {
+      "type": "boolean",
+      "description": "True when finished."
+    },
+    "done_at": {
+      "description": "When it was finished (UTC); null while open.",
+      "anyOf": [
+        {"$ref": "#/$defs/instant"},
+        {"type": "null"}
+      ]
+    },
+    "due": {
+      "description": "The due date and time; null for none.",
+      "anyOf": [
+        {"$ref": "#/$defs/when"},
+        {"type": "null"}
+      ]
+    },
+    "date_phrase": {
+      "type": "string",
+      "description": "The speaker's words for the date or time; empty for none."
+    },
+    "date_origin": {
+      "type": "string",
+      "enum": ["explicit", "relative", "unknown"],
+      "description": "How sure the date is: `explicit` (day, month and year said), `relative` (worked out from the recording time) or `unknown`."
+    },
+    "priority": {
+      "type": "integer",
+      "description": "0 unset, then 1 low, 2 medium, 3 high, 4 urgent, 5 do now."
+    },
+    "project": {
+      "type": "string",
+      "description": "The project's name; `Inbox` for none."
+    },
+    "project_parent": {
+      "type": "string",
+      "description": "The name of the project's parent project; the key is absent for a project of the top level and for `Inbox`."
+    },
+    "tags": {
+      "type": "array",
+      "description": "The tags' names.",
+      "items": {"type": "string"}
+    },
+    "reminders": {
+      "type": "array",
+      "description": "The item's reminders, in order.",
+      "items": {"$ref": "#/$defs/reminder"}
+    },
+    "series": {
+      "description": "The series the task is an instance of; null for none.",
+      "anyOf": [
+        {"$ref": "#/$defs/series"},
+        {"type": "null"}
+      ]
+    },
+    "source": {
+      "$ref": "#/$defs/item_source",
+      "description": "Where the item came from: made on the page or by a command, by a memo, or by a memo that was deleted while the item was kept. Not who made this change: that is the event's `source`."
+    },
+    "created": {
+      "$ref": "#/$defs/instant",
+      "description": "When the item was made (UTC)."
+    },
+    "changed": {
+      "$ref": "#/$defs/instant",
+      "description": "When the item last changed (UTC): the stamp a command echoes as `seen`."
+    },
+    "ref": {
+      "type": ["string", "null"],
+      "description": "The external reference n8n set with a command; null for none."
+    },
+    "links": {
+      "type": "array",
+      "description": "Where the item is kept on the other side of a connection (a calendar or task account); `[]` for none.",
+      "items": {"$ref": "#/$defs/link"}
+    }
+  },
+  "required": ["id", "title", "description", "done", "done_at", "due", "date_phrase", "date_origin", "priority", "project", "tags", "reminders", "series", "source", "created", "changed", "ref", "links"],
+  "additionalProperties": false,
+  "$defs": {
+    "instant": {
+      "type": "string",
+      "format": "date-time",
+      "description": "A moment in UTC, `2026-11-01T14:02:11Z`."
+    },
+    "when": {
+      "type": "object",
+      "description": "A local date with its time of day and the zone they were meant in.",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Local date, YYYY-MM-DD."
+        },
+        "time": {
+          "type": ["string", "null"],
+          "description": "Local time, HH:MM (24 hours); null for a whole day."
+        },
+        "zone": {
+          "type": "string",
+          "description": "The IANA zone name the date and time were meant in, for example Europe/Berlin."
+        }
+      },
+      "required": ["date", "time", "zone"],
+      "additionalProperties": false
+    },
+    "reminder": {
+      "type": "object",
+      "description": "A reminder.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/when",
+          "description": "Its own moment. Exactly one of `at` and `before` is there."
+        },
+        "before": {
+          "type": "integer",
+          "description": "Minutes before the item's due time or start."
+        },
+        "state": {
+          "type": "string",
+          "enum": ["pending", "snoozed", "dismissed", "alerted", "missed"],
+          "description": "Where the reminder is."
+        },
+        "until": {
+          "$ref": "#/$defs/instant",
+          "description": "Where `state` is `snoozed`: when it alerts again."
+        }
+      },
+      "required": ["state"],
+      "additionalProperties": false
+    },
+    "series": {
+      "type": "object",
+      "description": "The series a task belongs to.",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "The series' number on the device."
+        },
+        "rule": {
+          "$ref": "#/$defs/rule",
+          "description": "How it repeats."
+        }
+      },
+      "required": ["id", "rule"],
+      "additionalProperties": false
+    },
+    "rule": {
+      "description": "How a series repeats.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "days",
+              "description": "Every n days."
+            },
+            "n": {
+              "type": "integer",
+              "description": "Every how many days."
+            }
+          },
+          "required": ["kind", "n"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "weeks",
+              "description": "Every n weeks, on the given weekdays."
+            },
+            "n": {
+              "type": "integer",
+              "description": "Every how many weeks."
+            },
+            "weekdays": {
+              "type": "array",
+              "description": "The weekdays it falls on.",
+              "items": {
+                "type": "string",
+                "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+              }
+            }
+          },
+          "required": ["kind", "n", "weekdays"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "month_day",
+              "description": "On one day of every month."
+            },
+            "day": {
+              "type": "integer",
+              "description": "The day of the month, 1 to 31."
+            }
+          },
+          "required": ["kind", "day"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "item_source": {
+      "description": "Where an item came from.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "page",
+              "description": "Made on the page or by a command."
+            }
+          },
+          "required": ["kind"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "memo",
+              "description": "Made from a memo."
+            },
+            "memo": {
+              "type": "integer",
+              "description": "The memo's recording number."
+            }
+          },
+          "required": ["kind", "memo"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "deleted",
+              "description": "Made from a memo that was deleted while the item was kept."
+            }
+          },
+          "required": ["kind"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "link": {
+      "type": "object",
+      "description": "Where an item is kept on the other side of a connection.",
+      "properties": {
+        "connection": {
+          "type": "string",
+          "enum": ["calendar", "tasks"],
+          "description": "The connection that holds the item: the calendar connection or the task connection."
+        },
+        "id": {
+          "type": "string",
+          "description": "The item's id on the other side."
+        },
+        "href": {
+          "type": ["string", "null"],
+          "description": "Its address within the server where the provider has one (CalDAV); null for none."
+        },
+        "occurrence": {
+          "type": ["string", "null"],
+          "description": "Which occurrence of a series it is, where the provider tells them apart; null for none."
+        }
+      },
+      "required": ["connection", "id", "href", "occurrence"],
+      "additionalProperties": false
+    }
+  }
+}

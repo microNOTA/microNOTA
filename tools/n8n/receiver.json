@@ -1,0 +1,963 @@
+{
+  "name": "microNOTA receiver",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "microNOTA-REPLACE-WITH-A-LONG-RANDOM-STRING",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "82134ee3-b6c5-5ece-92b9-1dcfa36b9881",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE-WITH-YOUR-CREDENTIAL-ID",
+          "name": "microNOTA outlet token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// The request as the device wrote it (docs/outlet/README.md, \"The request\"): a JSON body, or\n// multipart/form-data for a recording (header X-Nota-Kind: audio), which is only acknowledged here.\nconst req = $input.first().json;\nconst headers = req.headers || {};\nlet body = req.body || {};\nif (typeof body === 'string') {\n  try { body = JSON.parse(body); } catch (e) { body = {}; }\n}\nconst events = Array.isArray(body.events) ? body.events : [];\nconst asksPull = !!body.pull && typeof body.pull === 'object';\nconst after = asksPull && typeof body.pull.after === 'string' ? body.pull.after : null;\nreturn [{ json: {\n  type: String(headers['x-nota-kind'] || body.type || ''),\n  device: String(body.device || ''),\n  sent: String(body.sent || ''),\n  asks_pull: asksPull,\n  after,\n  // The command results have no event id; a gap record neither.\n  results: events.filter((e) => e && e.kind === 'command.result'),\n  events: events.filter((e) => e && typeof e.id === 'string' && e.kind !== 'gap' && e.kind !== 'command.result'),\n} }];\n"
+      },
+      "id": "9629226a-7bc2-5bdd-96d7-a789655f38d2",
+      "name": "Read request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// One row per command of every results record. A repeated record has the same cmd, so the upsert\n// after this node keeps one row each.\nconst read = $input.first().json;\nconst rows = [];\nfor (const record of read.results) {\n  for (const r of Array.isArray(record.results) ? record.results : []) {\n    rows.push({ json: {\n      cmd: String(r.cmd),\n      batch: String(record.batch),\n      outcome: String(r.outcome),\n      reason: r.class ? String(r.class) : '',\n      sent: read.sent,\n    } });\n  }\n}\nreturn rows;\n"
+      },
+      "id": "c54decf3-f718-5782-b0ba-d89420f928fd",
+      "name": "Command results to rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_results"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "cmd",
+              "condition": "eq",
+              "keyValue": "={{ $json.cmd }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "cmd": "={{ $json.cmd }}",
+            "batch": "={{ $json.batch }}",
+            "outcome": "={{ $json.outcome }}",
+            "reason": "={{ $json.reason }}",
+            "sent": "={{ $json.sent }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "cmd",
+              "displayName": "cmd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "batch",
+              "displayName": "batch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "outcome",
+              "displayName": "outcome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sent",
+              "displayName": "sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "31cc585e-2db7-5773-bf11-0f6827778980",
+      "name": "Record result",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        760,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "asks",
+              "leftValue": "={{ $json.asks_pull }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a66bfc15-b081-5c6e-b3e8-71c55289c328",
+      "name": "Asks for commands?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        500,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_commands"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "batch",
+              "condition": "eq",
+              "keyValue": "={{ $('Read request').first().json.after ?? '-' }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "state": "done"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "400ccfbb-d166-5c59-9d12-707fd6dd421a",
+      "name": "Mark finished batch",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        760,
+        340
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_commands"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "state",
+              "condition": "eq",
+              "keyValue": "queued"
+            }
+          ]
+        },
+        "returnAll": false,
+        "limit": 1,
+        "orderBy": true,
+        "orderByColumn": "createdAt",
+        "orderByDirection": "ASC"
+      },
+      "id": "9dee9af0-effd-5f9e-a973-cdde0e372a79",
+      "name": "Next queued batch",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1020,
+        340
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// The answer of this request. A request that did not ask for commands (pull is null) gets a plain\n// acknowledgement. One that did gets the oldest queued batch; the device's pull.after has already\n// marked its finished batch done, so a batch it has is never sent again.\nconst MAX = 50; // the device's batch limit: a longer batch is never marked finished by the device\nconst read = $('Read request').first().json;\nlet answer = { format: 1 };\nlet keep = null;\nlet rest = null;\nlet batch = null;\nif (read.asks_pull) {\n  const row = $input.all().map((i) => i.json).find((j) => typeof j.batch === 'string' && j.state === 'queued');\n  if (row) {\n    let items = [];\n    try { items = JSON.parse(row.items); } catch (e) { items = []; }\n    if (!Array.isArray(items)) { items = []; }\n    batch = row.batch;\n    answer = { format: 1, commands: { batch, items: items.slice(0, MAX) } };\n    if (items.length > MAX) {\n      keep = items.slice(0, MAX);\n      rest = items.slice(MAX);\n    }\n  }\n}\nreturn [{ json: { answer, batch, keep, rest, overflow: rest !== null } }];\n"
+      },
+      "id": "ea1794f2-c725-5595-aa68-6bc8818286f9",
+      "name": "Build the answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "over",
+              "leftValue": "={{ $json.overflow }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "74122d22-13d2-5fb3-9448-6557cd0c99cc",
+      "name": "Too many commands?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_commands"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "batch",
+              "condition": "eq",
+              "keyValue": "={{ $json.batch }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "items": "={{ JSON.stringify($json.keep) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "items",
+              "displayName": "items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "0845c0bf-9b57-5b4e-b3d4-321c9427356b",
+      "name": "Keep the first 50",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        320
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_commands"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "batch": "={{ $('Build the answer').first().json.batch + '+' }}",
+            "items": "={{ JSON.stringify($('Build the answer').first().json.rest) }}",
+            "state": "queued"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "batch",
+              "displayName": "batch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "items",
+              "displayName": "items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "bb741d2c-fadc-5ee4-8819-28f88f5e5981",
+      "name": "Queue the rest",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        2060,
+        320
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($('Build the answer').first().json.answer) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "c4a42957-307f-587c-8e75-2a80c275aed4",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        2320,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// One item per event, as the device wrote it, in the order it sent them.\nconst read = $('Read request').first().json;\nreturn read.events.map((e) => ({ json: e }));\n"
+      },
+      "id": "fdabe411-8a79-541b-a496-21c436d6eeeb",
+      "name": "Events to hand over",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2580,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "echo",
+              "leftValue": "={{ $json.source }}",
+              "rightValue": "outlet",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "325c35f7-a87f-5cba-96c9-070aac5e3c10",
+      "name": "Not an echo",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        2840,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "logic": "removeItemsWithAlreadySeenKeyValues",
+        "dedupeValue": "={{ $json.id }}",
+        "options": {
+          "scope": "node",
+          "historySize": 20000
+        }
+      },
+      "id": "38aa4b28-7c79-5b59-b459-8d325a7b6812",
+      "name": "Drop repeated ids",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        3100,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "k0",
+              "leftValue": "={{ $json.kind }}",
+              "rightValue": "memo.organised",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "k1",
+              "leftValue": "={{ $json.kind }}",
+              "rightValue": "memo.deleted",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "5842d708-6e9b-5bb4-9622-ec7caf3593ab",
+      "name": "Kinds for notes",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        3380,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE-WITH-THE-ID-OF-microNOTA-NOTES"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "46b55ab5-1f61-5a75-8695-0512b4061c2e",
+      "name": "Run notes",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        3640,
+        140
+      ],
+      "disabled": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "k0",
+              "leftValue": "={{ $json.kind }}",
+              "rightValue": "memo.organised",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "k1",
+              "leftValue": "={{ $json.kind }}",
+              "rightValue": "task.changed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "k2",
+              "leftValue": "={{ $json.kind }}",
+              "rightValue": "event.changed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "9071ffc8-28da-5a7b-b406-9dc2d485b099",
+      "name": "Kinds for messages",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        3380,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE-WITH-THE-ID-OF-microNOTA-MESSAGES"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "44fb0f6a-30f2-5a6b-a7d3-d27ce81f0fab",
+      "name": "Run messages",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        3640,
+        400
+      ],
+      "disabled": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "k0",
+              "leftValue": "={{ $json.kind }}",
+              "rightValue": "task.changed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "62e57b04-eff2-5adb-a784-3d98db82864d",
+      "name": "Kinds for vikunja",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        3380,
+        660
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE-WITH-THE-ID-OF-microNOTA-VIKUNJA"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "30af6ab8-eb21-57bf-8da8-c8b8d7099c25",
+      "name": "Run vikunja",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        3640,
+        660
+      ],
+      "disabled": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## microNOTA receiver\n\nSee `tools/n8n/receiver.md` in the microNOTA repository.\n\n**Change before you activate:**\n1. Webhook **Path**: a long random string (it is a secret).\n2. Webhook **Credential**: Header Auth, name `Authorization`, value `Bearer ` + the token you type on the device's page.\n3. Create the Data Tables `nota_commands` and `nota_results` (columns in the guide).\n4. Pick and enable the **Run ...** nodes of the workflows you import.",
+        "height": 330,
+        "width": 520,
+        "color": 4
+      },
+      "id": "90a86987-834c-51e3-b6fb-5ce3c683555b",
+      "name": "Set up first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "Everything left of **Respond** decides the answer (20 s limit on the device). Everything right of it runs after the device has its answer: a failure there does not make the device send again.",
+        "height": 190,
+        "width": 1900,
+        "color": 5
+      },
+      "id": "ad464bef-9619-5b74-b115-7cf30d84a325",
+      "name": "The answer",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        480,
+        540
+      ]
+    }
+  ],
+  "connections": {
+    "Drop repeated ids": {
+      "main": [
+        [
+          {
+            "node": "Kinds for notes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Kinds for messages",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Kinds for vikunja",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kinds for notes": {
+      "main": [
+        [
+          {
+            "node": "Run notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kinds for messages": {
+      "main": [
+        [
+          {
+            "node": "Run messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kinds for vikunja": {
+      "main": [
+        [
+          {
+            "node": "Run vikunja",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Read request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read request": {
+      "main": [
+        [
+          {
+            "node": "Command results to rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Asks for commands?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Command results to rows": {
+      "main": [
+        [
+          {
+            "node": "Record result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asks for commands?": {
+      "main": [
+        [
+          {
+            "node": "Mark finished batch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build the answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark finished batch": {
+      "main": [
+        [
+          {
+            "node": "Next queued batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Next queued batch": {
+      "main": [
+        [
+          {
+            "node": "Build the answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build the answer": {
+      "main": [
+        [
+          {
+            "node": "Too many commands?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Too many commands?": {
+      "main": [
+        [
+          {
+            "node": "Keep the first 50",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep the first 50": {
+      "main": [
+        [
+          {
+            "node": "Queue the rest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue the rest": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond": {
+      "main": [
+        [
+          {
+            "node": "Events to hand over",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Events to hand over": {
+      "main": [
+        [
+          {
+            "node": "Not an echo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Not an echo": {
+      "main": [
+        [
+          {
+            "node": "Drop repeated ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

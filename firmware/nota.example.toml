@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Copy to nota.local.toml (git-ignored) and edit. Never commit the .local file.
+# Read at build time by firmware/build.rs ONLY in a build with the feature dev-prefill
+# (cargo +esp fw --features dev-prefill); set NOTA_CONFIG to use another path.
+# wifi_ssid, wifi_password and tz are copied into an EMPTY settings store at boot, never over saved values.
+wifi_ssid     = ""                          # empty = nothing pre-filled
+wifi_password = ""                          # empty = open network; otherwise 8 to 64 characters
+tz            = ""                          # IANA zone name, e.g. "Europe/Berlin"; empty = none (UTC)
+ntp_servers   = ["pool.ntp.org", "time.cloudflare.com", "time.google.com"]
+log_level     = "info"                      # error | warn | info | debug
+# Copied into an EMPTY transcription key at boot, never over a key saved on the page.
+tx_api_key      = ""                        # empty = nothing pre-filled; printable ASCII, no spaces, at most 256
+tx_service_url  = ""                        # empty = the service's own; the LAN fake: "https://192.168.x.y:8443"
+# The update's release source of a developer build; empty = GitHub's API. The stand-in (tools/fakeservice/releasefake.py): "https://192.168.x.y:8444"
+release_url     = ""                        # an https:// address; the card's test CA must be in the build (fake-service)
+# A shorter time after which a button wake reads the connections, for a board run (fake-service builds only; the default is 4 hours).
+conn_stale_minutes = ""                     # whole minutes, 1 to 239; empty = the default
+conn_browser_port = ""                      # fake-service builds: the plain-http port of connfake.py (--conn-http-port); empty = Microsoft's own sign-in

@@ -1,0 +1,29 @@
+{
+  "id": "088",
+  "group": "project",
+  "lang": "en",
+  "note": "A project that is new under an existing top-level project, named by the speaker, is written as `Parent › Name` (the scorer reads the project `Gamma` and its parent `Work`) (the form the context's Projects: line shows for a sub-project). Written for this set. Unscored until the paid run records its answer.",
+  "transcript": "New project Gamma under Work. I need to draft the kickoff agenda for it.",
+  "recorded": "2026-11-03 10:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "kickoff",
+          "agenda"
+        ],
+        "due": null,
+        "time": null,
+        "origin": "none",
+        "project": "Gamma",
+        "parent": "Work"
+      }
+    ]
+  }
+}

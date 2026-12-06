@@ -1,0 +1,740 @@
+{
+  "name": "microNOTA Vikunja",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "a239ffe3-cf4a-5347-817b-764ce119bed6",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      },
+      "id": "c18ea5c5-3ab1-5f1b-afe1-f83e6e68803d",
+      "name": "Every 10 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// What you may change. Every other node reads it from here (as `cfg` on each item).\nconst SETTINGS = {\n  base: 'https://REPLACE-WITH-YOUR-VIKUNJA/api/v1', // your Vikunja, with /api/v1 and no slash at the end\n  default_project: 1, // the id of the project for a task whose project Vikunja does not have (Inbox)\n  window: '1d', // how far back each poll looks for tasks changed in Vikunja: 12h, 1d, 3d ...\n  series: 'skip', // 'skip' = the instances of a repeating series stay on the device; 'all' = every one goes to Vikunja\n  on_delete: 'keep', // a task deleted on the device: 'keep' it in Vikunja or 'delete' it there too\n};\nreturn $input.all().map((i) => ({ json: { ...i.json, entry: i.json.kind ? 'event' : 'poll', cfg: SETTINGS } }));"
+      },
+      "id": "51702f0a-cd40-5d78-b449-0ee4f7be3b98",
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.entry }}",
+              "rightValue": "event",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2153d0b2-9d7e-5f95-97bf-c228e0eb8e19",
+      "name": "From the receiver?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        520,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_vikunja"
+        },
+        "matchType": "allConditions",
+        "returnAll": true,
+        "orderBy": false
+      },
+      "id": "698adde6-a7c1-55bd-99e2-a6a9d78eebce",
+      "name": "Rows known",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        780,
+        300
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Settings').first().json.cfg.base + '/projects' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "specifyQuery": "keypair",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "per_page",
+              "value": "50"
+            }
+          ]
+        },
+        "options": {
+          "pagination": {
+            "pagination": {
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "type": "qs",
+                    "name": "page",
+                    "value": "={{ $pageCount + 1 }}"
+                  }
+                ]
+              },
+              "paginationCompleteWhen": "other",
+              "completeExpression": "={{ $response.body.length === 0 }}",
+              "limitPagesFetched": true,
+              "maxRequests": 20
+            }
+          }
+        }
+      },
+      "id": "76550073-3b69-5e6b-a8ce-bc9b4e23890e",
+      "name": "Projects",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE-WITH-YOUR-CREDENTIAL-ID",
+          "name": "Vikunja API token for microNOTA"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Device task events -> Vikunja. One call holds every task.changed of one request, in order.\nconst REF = 'vk:'; // the external reference is this and Vikunja's task id (the device allows 128 bytes)\nconst NONE = '0001-01-01T00:00:00Z'; // Vikunja's \"no date\"\n\n// ---- shared with the other planning node (keep the two copies identical) ----\nconst esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst wall = (ms, zone) => {\n  // the zone's wall clock at an instant\n  const f = new Intl.DateTimeFormat('en-GB', {\n    timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',\n    hour: '2-digit', minute: '2-digit', second: '2-digit',\n  });\n  const p = Object.fromEntries(f.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));\n  const as_utc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);\n  return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}`, as_utc };\n};\nconst instant = (due, zone) => {\n  // a device due {date, time} in its zone as UTC milliseconds; a whole day is noon\n  const [y, m, d] = due.date.split('-').map(Number);\n  const [hh, mm] = (due.time ?? '12:00').split(':').map(Number);\n  const guess = Date.UTC(y, m - 1, d, hh, mm);\n  const first = guess - (wall(guess, zone).as_utc - guess);\n  return guess - (wall(first, zone).as_utc - first);\n};\nconst vkDue = (v) => (!v || String(v).startsWith('0001-') ? null : new Date(v).toISOString());\n// what is compared between the two sides: title, done, due, priority (the description is HTML in Vikunja)\nconst sigOf = (t) => [String(t.title ?? '').trim(), Boolean(t.done), vkDue(t.due_date), Number(t.priority) || 0];\n// ---- end shared ----\n\nconst cfg = $('Settings').first().json.cfg;\nconst events = $('Settings').all().map((i) => i.json);\nconst rows = new Map();\nfor (const { json: r } of $('Rows known').all()) if (r.item) rows.set(r.item, r);\nconst projects = new Map();\nfor (const { json: p } of $input.all()) {\n  if (p.id && p.title && !p.is_archived) projects.set(String(p.title).trim().toLowerCase(), p.id);\n}\n\n// Every event carries the task in full, so the last one of a task says it all. The echo of a command\n// (source outlet) never gets here; it is refused again in case this is called some other way.\nconst latest = new Map();\nfor (const e of events) {\n  if (e.kind !== 'task.changed' || e.source === 'outlet' || !e.data || e.data.id === undefined) continue;\n  latest.set(`${e.data.id}:${e.data.created}`, e);\n}\n\nconst refOf = (d) => {\n  const m = /^vk:(\\d+)$/.exec(d.ref ?? '');\n  return m ? m[1] : null;\n};\nconst request = (method, path, body, ctx) => ({ json: { method, url: cfg.base + path, body, ctx } });\nconst fieldsOf = (d, e) => {\n  const zone = d.due?.zone || e.zone || 'UTC';\n  return {\n    title: String(d.title ?? '').trim() || 'Task',\n    description: d.description ? String(d.description).split('\\n').map((l) => `<p>${esc(l)}</p>`).join('') : '',\n    done: Boolean(d.done),\n    priority: Number(d.priority) || 0,\n    due_date: d.due ? new Date(instant(d.due, zone)).toISOString() : NONE,\n  };\n};\n\nconst writes = [];\nconst kept = [];\nfor (const [key, e] of latest) {\n  const d = e.data;\n  const row = rows.get(key);\n  if ((d.series && cfg.series !== 'all') || row?.state === 'gone') continue;\n  if (d.ref && !refOf(d)) continue; // somebody else's reference\n  const vk = refOf(d) ?? row?.vk ?? null;\n  const f = fieldsOf(d, e);\n  const project = projects.get(String(d.project ?? '').trim().toLowerCase());\n  const ctx = { key, task: d.id, changed: d.changed, zone: e.zone ?? '', sig: JSON.stringify(sigOf(f)) };\n  if (!vk) {\n    // not in Vikunja yet: a task that is done or deleted before it ever was is not worth a copy\n    if (e.op === 'deleted' || d.done) continue;\n    const body = { title: f.title, description: f.description, priority: f.priority };\n    if (f.due_date !== NONE) body.due_date = f.due_date;\n    writes.push(request('PUT', `/projects/${project ?? cfg.default_project}/tasks`, body, { ...ctx, action: 'create' }));\n  } else if (e.op === 'deleted') {\n    if (cfg.on_delete === 'delete') {\n      writes.push(request('DELETE', `/tasks/${vk}`, {}, { ...ctx, action: 'delete', vk, state: 'gone' }));\n    } else {\n      kept.push({ json: { item: key, task: String(d.id), vk, state: 'gone', changed: d.changed, sig: ctx.sig, zone: ctx.zone } });\n    }\n  } else {\n    // the bulk update changes only the fields it names; a plain update would clear the others\n    const fields = ['title', 'description', 'done', 'priority', 'due_date'];\n    const values = { ...f };\n    if (project) {\n      fields.push('project_id');\n      values.project_id = project;\n    }\n    const linked = Boolean(refOf(d));\n    const state = linked ? 'linked' : (row?.state ?? 'pending');\n    writes.push(request('POST', '/tasks/bulk', { task_ids: [Number(vk)], fields, values }, {\n      ...ctx, action: 'update', vk, state, relink: !linked && state === 'linked',\n    }));\n  }\n}\nreturn [writes, kept];"
+      },
+      "id": "f7c0087e-98ed-5164-88d5-07c6a7253346",
+      "name": "Plan the sync",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "={{ $json.method }}",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {}
+      },
+      "id": "57163bba-c069-56e6-9736-dbfb80722861",
+      "name": "Vikunja write",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1560,
+        220
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE-WITH-YOUR-CREDENTIAL-ID",
+          "name": "Vikunja API token for microNOTA"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// What Vikunja answered: the task rows to keep and, for a new task, the set_ref that tells the device its Vikunja id.\nconst REF = 'vk:';\nconst plans = $('Plan the sync').all(0); // the requests, in the order the HTTP node got them and answered them\nconst rows = [];\nconst commands = [];\nconst text = (v) => String(v ?? '');\n$input.all().forEach(({ json: r }, i) => {\n  const ctx = plans[i]?.json.ctx;\n  if (!ctx) return;\n  const failed = Boolean(r.error);\n  const missing = failed && /404/.test(text(r.error.httpCode ?? r.error.message ?? r.error.description));\n  const row = (extra) => ({\n    item: ctx.key, task: text(ctx.task), vk: text(ctx.vk), state: text(ctx.state), changed: text(ctx.changed),\n    sig: ctx.sig, zone: ctx.zone, ...extra,\n  });\n  const setRef = (id) => ({ op: 'set_ref', item: 'task', target: { id: ctx.task }, ref: REF + id });\n  if (ctx.action === 'create') {\n    if (failed || !r.id) return; // no row: the next event of the task tries again\n    rows.push(row({ vk: text(r.id), state: 'pending' }));\n    commands.push(setRef(r.id));\n  } else if (failed) {\n    if (missing) rows.push(row({ state: 'gone' })); // deleted in Vikunja: leave it alone from now on\n  } else {\n    rows.push(row({}));\n    if (ctx.relink) commands.push(setRef(ctx.vk));\n  }\n});\nreturn [rows.map((json) => ({ json })), commands.length ? [{ json: { commands } }] : []];"
+      },
+      "id": "7fb9a0a6-93fd-50aa-8ed1-3e913ab11d31",
+      "name": "After the write",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_vikunja"
+        },
+        "matchType": "allConditions",
+        "returnAll": true,
+        "orderBy": false
+      },
+      "id": "15f5c5dd-f306-535c-9ff5-d612606a996e",
+      "name": "Rows (poll)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        780,
+        800
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_commands"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "state",
+              "condition": "eq",
+              "keyValue": "queued"
+            }
+          ]
+        },
+        "returnAll": true,
+        "orderBy": false
+      },
+      "id": "c5aec536-d8f5-56dc-8642-0624ef93137b",
+      "name": "Waiting commands",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        800
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Settings').first().json.cfg.base + '/tasks' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "specifyQuery": "keypair",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "filter",
+              "value": "={{ 'updated > now-' + $('Settings').first().json.cfg.window }}"
+            },
+            {
+              "name": "sort_by",
+              "value": "id"
+            },
+            {
+              "name": "order_by",
+              "value": "asc"
+            },
+            {
+              "name": "per_page",
+              "value": "50"
+            }
+          ]
+        },
+        "options": {
+          "pagination": {
+            "pagination": {
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "type": "qs",
+                    "name": "page",
+                    "value": "={{ $pageCount + 1 }}"
+                  }
+                ]
+              },
+              "paginationCompleteWhen": "other",
+              "completeExpression": "={{ $response.body.length === 0 }}",
+              "limitPagesFetched": true,
+              "maxRequests": 20
+            }
+          }
+        }
+      },
+      "id": "3c7c8267-917b-5e7b-a26d-9ecb8ae5e853",
+      "name": "Changed in Vikunja",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1300,
+        800
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE-WITH-YOUR-CREDENTIAL-ID",
+          "name": "Vikunja API token for microNOTA"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Tasks changed in Vikunja -> commands for the device, for the tasks the device has given a reference.\nconst REF = 'vk:';\n\n// ---- shared with the other planning node (keep the two copies identical) ----\nconst esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst wall = (ms, zone) => {\n  // the zone's wall clock at an instant\n  const f = new Intl.DateTimeFormat('en-GB', {\n    timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',\n    hour: '2-digit', minute: '2-digit', second: '2-digit',\n  });\n  const p = Object.fromEntries(f.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));\n  const as_utc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);\n  return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}`, as_utc };\n};\nconst instant = (due, zone) => {\n  // a device due {date, time} in its zone as UTC milliseconds; a whole day is noon\n  const [y, m, d] = due.date.split('-').map(Number);\n  const [hh, mm] = (due.time ?? '12:00').split(':').map(Number);\n  const guess = Date.UTC(y, m - 1, d, hh, mm);\n  const first = guess - (wall(guess, zone).as_utc - guess);\n  return guess - (wall(first, zone).as_utc - first);\n};\nconst vkDue = (v) => (!v || String(v).startsWith('0001-') ? null : new Date(v).toISOString());\n// what is compared between the two sides: title, done, due, priority (the description is HTML in Vikunja)\nconst sigOf = (t) => [String(t.title ?? '').trim(), Boolean(t.done), vkDue(t.due_date), Number(t.priority) || 0];\n// ---- end shared ----\n\nconst byVk = new Map(); // the tasks this workflow made or found, by their Vikunja id\nfor (const { json: r } of $('Rows (poll)').all()) {\n  if (r.item && r.vk && r.state === 'linked') byVk.set(String(r.vk), r);\n}\n// A task with a command still waiting for the device is left alone until the device has taken it: a second\n// command would carry a `seen` that the first one has already made old, or none at all.\nconst waiting = new Set();\nfor (const { json: q } of $('Waiting commands').all()) {\n  let items = [];\n  try {\n    items = JSON.parse(q.items ?? '[]');\n  } catch (e) {\n    items = [];\n  }\n  for (const c of Array.isArray(items) ? items : []) if (c?.target?.ref) waiting.add(c.target.ref);\n}\n\nconst commands = [];\nconst rows = [];\nfor (const { json: t } of $input.all()) {\n  const row = t.id === undefined ? undefined : byVk.get(String(t.id));\n  if (!row || waiting.has(REF + t.id)) continue;\n  const now = sigOf(t);\n  let was;\n  try {\n    was = JSON.parse(row.sig || '[]');\n  } catch (e) {\n    was = [];\n  }\n  if (JSON.stringify(now) === JSON.stringify(was)) continue; // what we wrote ourselves comes back here and ends here\n  const target = { ref: REF + t.id };\n  const fields = {};\n  if (now[0] && now[0] !== was[0]) fields.title = now[0];\n  if (now[2] !== was[2]) {\n    if (now[2] === null) {\n      fields.due = null;\n    } else {\n      const w = wall(Date.parse(now[2]), row.zone || 'UTC');\n      fields.due = w.time === '12:00' ? { date: w.date } : { date: w.date, time: w.time }; // noon = a whole day\n    }\n  }\n  if (now[3] !== was[3]) fields.priority = Math.min(5, Math.max(0, now[3]));\n  // `seen`: the device's `changed` as the last event showed it. Only the first command of a task carries it:\n  // once that is applied the device's stamp has moved and a second `seen` would be refused as stale.\n  const before = commands.length;\n  let seen = row.changed || undefined;\n  const add = (c) => {\n    commands.push({ ...c, item: 'task', target, ...(seen ? { seen } : {}) });\n    seen = undefined;\n  };\n  if (Object.keys(fields).length) add({ op: 'change', fields });\n  if (now[1] !== was[1]) add({ op: now[1] ? 'done' : 'reopen' });\n  if (commands.length === before) continue;\n  rows.push({ json: { item: row.item, task: row.task, vk: row.vk, state: row.state, changed: '', sig: JSON.stringify(now), zone: row.zone } });\n}\nreturn [commands.length ? [{ json: { commands } }] : [], rows];"
+      },
+      "id": "5acab4d3-b8cc-5103-b99a-0d50f62c33e0",
+      "name": "Plan the poll",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Commands -> queue rows for the receiver's pull responder (nota_commands: batch, items as JSON text, state queued).\nconst MAX = 50; // the device applies at most this many commands of a batch\nconst commands = $input.all().flatMap((i) => i.json.commands ?? []);\nif (!commands.length) return [];\nconst stamp = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);\nconst out = [];\nfor (let at = 0, n = 0; at < commands.length; at += MAX, n += 1) {\n  const items = commands.slice(at, at + MAX).map((c, k) => ({ id: String(k + 1), ...c }));\n  out.push({ json: { batch: `vk-${stamp}-${$runIndex}-${n}`, items: JSON.stringify(items), state: 'queued' } });\n}\nreturn out;"
+      },
+      "id": "9e33d942-ce7f-5715-8fe2-e2618d2d08aa",
+      "name": "Queue commands",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_commands"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "batch": "={{ $json.batch }}",
+            "items": "={{ $json.items }}",
+            "state": "queued"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "batch",
+              "displayName": "batch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "items",
+              "displayName": "items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "06c7b17e-ac09-5f56-970c-26912427dd60",
+      "name": "Queue batch",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        2340,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nota_vikunja"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "item",
+              "condition": "eq",
+              "keyValue": "={{ $json.item }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "item": "={{ $json.item }}",
+            "task": "={{ $json.task }}",
+            "vk": "={{ $json.vk }}",
+            "state": "={{ $json.state }}",
+            "changed": "={{ $json.changed }}",
+            "sig": "={{ $json.sig }}",
+            "zone": "={{ $json.zone }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "item",
+              "displayName": "item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "task",
+              "displayName": "task",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "vk",
+              "displayName": "vk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "changed",
+              "displayName": "changed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sig",
+              "displayName": "sig",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "zone",
+              "displayName": "zone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "bf98ec27-de2c-57bf-b245-fcaeafba636a",
+      "name": "Save row",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        960
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## microNOTA Vikunja\n\nSee `tools/n8n/vikunja.md` in the microNOTA repository. **Not run against a real Vikunja or n8n yet.**\n\n**Change before you use it:**\n1. **Settings**: the Vikunja address, the default project, the window.\n2. The credential *Vikunja API token for microNOTA* (Header Auth, `Authorization: Bearer <your token>`) on **Projects**, **Vikunja write** and **Changed in Vikunja**.\n3. Two Data Tables: `nota_vikunja` (item, task, vk, state, changed, sig, zone) and the receiver's `nota_commands`.\n4. Pick this workflow in the receiver's **Run vikunja** node and enable that node; **activate** this workflow so the poll runs.",
+        "height": 380,
+        "width": 640,
+        "color": 4
+      },
+      "id": "1a15b92a-5c20-52ac-b4aa-71c88e6c1e4b",
+      "name": "Set up first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -240
+      ]
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every 10 minutes": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "From the receiver?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "From the receiver?": {
+      "main": [
+        [
+          {
+            "node": "Rows known",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rows (poll)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rows known": {
+      "main": [
+        [
+          {
+            "node": "Projects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Projects": {
+      "main": [
+        [
+          {
+            "node": "Plan the sync",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan the sync": {
+      "main": [
+        [
+          {
+            "node": "Vikunja write",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vikunja write": {
+      "main": [
+        [
+          {
+            "node": "After the write",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "After the write": {
+      "main": [
+        [
+          {
+            "node": "Save row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Queue commands",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rows (poll)": {
+      "main": [
+        [
+          {
+            "node": "Waiting commands",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Waiting commands": {
+      "main": [
+        [
+          {
+            "node": "Changed in Vikunja",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Changed in Vikunja": {
+      "main": [
+        [
+          {
+            "node": "Plan the poll",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan the poll": {
+      "main": [
+        [
+          {
+            "node": "Queue commands",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue commands": {
+      "main": [
+        [
+          {
+            "node": "Queue batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

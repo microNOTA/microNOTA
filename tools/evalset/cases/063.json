@@ -1,0 +1,45 @@
+{
+  "id": "063",
+  "group": "delete",
+  "lang": "de",
+  "note": "The same event listed twice and 'both' said in the memo, so both go without a question.",
+  "transcript": "Lösch bitte beide Klettertermine heute.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "events": [
+      {
+        "title": "Klettern",
+        "start": "2026-10-22",
+        "time": "18:00"
+      },
+      {
+        "title": "Klettern",
+        "start": "2026-10-22",
+        "time": "18:00"
+      },
+      {
+        "title": "Zahnarzt",
+        "start": "2026-10-23",
+        "time": "09:00"
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "delete",
+        "phrase": "die Klettertermine heute",
+        "all": true,
+        "new_date": null,
+        "new_time": null,
+        "matches": [1, 2]
+      }
+    ]
+  }
+}

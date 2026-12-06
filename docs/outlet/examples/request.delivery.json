@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "type": "delivery",
+  "device": "nota-1a2b",
+  "sent": "2026-11-01T14:02:11Z",
+  "pull": {
+    "after": "b-18"
+  },
+  "events": [
+    {
+      "kind": "gap",
+      "format": 1,
+      "dropped": 40,
+      "from": "2026-11-01T02:26:40Z",
+      "to": "2026-11-01T14:02:11Z"
+    },
+    {
+      "kind": "command.result",
+      "format": 1,
+      "batch": "b-18",
+      "results": [
+        {
+          "cmd": "b-18/0",
+          "outcome": "applied"
+        },
+        {
+          "cmd": "b-18/1",
+          "outcome": "unchanged"
+        },
+        {
+          "cmd": "b-18/2",
+          "outcome": "stale"
+        },
+        {
+          "cmd": "b-18/3",
+          "outcome": "refused",
+          "class": "unknown"
+        },
+        {
+          "cmd": "b-18/4",
+          "outcome": "refused",
+          "class": "malformed"
+        }
+      ]
+    },
+    {
+      "id": "3f9a1c22-120",
+      "kind": "memo.recorded",
+      "format": 1,
+      "at": "2026-11-01T14:02:11Z",
+      "zone": "Europe/Berlin",
+      "local": "2026-11-01T15:02:11+01:00",
+      "device": "nota-1a2b",
+      "source": "voice",
+      "data": {
+        "id": 7,
+        "file": "R0000007",
+        "started": "2026-11-01T14:02:11Z",
+        "length_s": 12,
+        "states": {
+          "transcribe": "not_queued",
+          "organise": "not_organised"
+        },
+        "title": null,
+        "summary": [],
+        "tags": [],
+        "people": [],
+        "projects": [],
+        "tasks": [],
+        "events": [],
+        "changes": [],
+        "notes": [],
+        "model": null,
+        "organised_at": null,
+        "usage": null,
+        "audio": null
+      }
+    },
+    {
+      "id": "3f9a1c22-124",
+      "kind": "task.changed",
+      "format": 1,
+      "at": "2026-11-01T14:02:11Z",
+      "zone": "Europe/Berlin",
+      "local": "2026-11-01T15:02:11+01:00",
+      "device": "nota-1a2b",
+      "source": "outlet",
+      "command": "b-18/0",
+      "op": "done",
+      "data": {
+        "id": 1,
+        "title": "Send the invoice",
+        "description": "with the PDF attached",
+        "done": true,
+        "done_at": "2026-11-01T14:02:11Z",
+        "due": {
+          "date": "2026-10-23",
+          "time": "15:00",
+          "zone": "Europe/Berlin"
+        },
+        "date_phrase": "next Friday at three",
+        "date_origin": "relative",
+        "priority": 4,
+        "project": "Work",
+        "tags": [
+          "urgent",
+          "Home"
+        ],
+        "reminders": [
+          {
+            "before": 30,
+            "state": "snoozed",
+            "until": "2026-10-14T18:01:40Z"
+          },
+          {
+            "at": {
+              "date": "2026-10-23",
+              "time": "08:00",
+              "zone": "Europe/Berlin"
+            },
+            "state": "pending"
+          }
+        ],
+        "series": {
+          "id": 3,
+          "rule": {
+            "kind": "weeks",
+            "n": 1,
+            "weekdays": [
+              "mon",
+              "fri"
+            ]
+          }
+        },
+        "source": {
+          "kind": "page"
+        },
+        "created": "2026-10-14T17:48:20Z",
+        "changed": "2026-11-01T14:02:11Z",
+        "ref": "vk:42",
+        "links": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "027",
+  "group": "change",
+  "lang": "en",
+  "note": "The length is kept by the device.",
+  "transcript": "Move lunch with Anna to Monday.",
+  "recorded": "2026-10-21 12:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "events": [
+      {
+        "title": "Lunch with Anna",
+        "start": "2026-10-23",
+        "time": "12:00"
+      },
+      {
+        "title": "Team meeting",
+        "start": "2026-10-29",
+        "time": "10:00"
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "reschedule_event",
+        "phrase": "lunch with Anna",
+        "new_date": "2026-10-26",
+        "new_time": null,
+        "match": 1
+      }
+    ]
+  }
+}

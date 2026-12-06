@@ -1,0 +1,29 @@
+{
+  "id": "022",
+  "group": "idea",
+  "lang": "en",
+  "note": "A voice edit.",
+  "transcript": "I should do the taxes sometime soon.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "tax"
+        ],
+        "due": null,
+        "time": null,
+        "origin": "none"
+      }
+    ],
+    "must_not": {
+      "any_date": true
+    }
+  }
+}

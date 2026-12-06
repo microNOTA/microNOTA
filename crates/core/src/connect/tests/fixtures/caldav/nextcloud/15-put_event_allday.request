@@ -1,0 +1,17 @@
+PUT /remote.php/dav/calendars/user/nota-t038-cal/allday.ics HTTP/1.1
+# credential: basic
+Content-Type: text/calendar; charset=utf-8
+If-None-Match: *
+
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//microNOTA//t038 recorder//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:t038-allday@nota.test
+DTSTAMP:20261101T120000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:Anna's birthday
+END:VEVENT
+END:VCALENDAR

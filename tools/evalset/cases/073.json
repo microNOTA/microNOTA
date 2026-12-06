@@ -1,0 +1,29 @@
+{
+  "id": "073",
+  "group": "small-hours",
+  "lang": "de",
+  "note": "00:10, German 'morgen' (the same rule in any language). Written for this set. Unscored until the answer is recorded.",
+  "transcript": "Morgen muss ich den Rasenmäher zur Reparatur bringen.",
+  "recorded": "2026-11-04 00:10",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "rasenmäher"
+        ],
+        "due": "2026-11-04",
+        "time": null,
+        "origin": "tomorrow"
+      }
+    ],
+    "questions": [
+      "day"
+    ]
+  }
+}

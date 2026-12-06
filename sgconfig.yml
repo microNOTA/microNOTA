@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# ast-grep project rules: the AGENTS.md §5 boundaries clippy cannot check. `ast-grep scan` runs them (tools/check.sh
+# step "ast-grep"), `ast-grep test --skip-snapshot-tests` runs their test cases.
+ruleDirs:
+  - tools/ast-grep/rules
+utilDirs:
+  - tools/ast-grep/utils
+testConfigs:
+  - testDir: tools/ast-grep/tests

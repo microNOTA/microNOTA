@@ -1,0 +1,12 @@
+HTTP/1.1 429
+Content-Type: application/json
+Retry-After: 3600
+
+{
+  "error": {
+    "message": "Rate limit reached.",
+    "type": "rate_limit_error",
+    "param": null,
+    "code": "rate_limit_exceeded"
+  }
+}

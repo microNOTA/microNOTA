@@ -1,0 +1,28 @@
+{
+  "id": "018",
+  "group": "organised-later",
+  "lang": "en",
+  "note": "Organised four days later: tomorrow is the day after the recording, in the past by now. A past date is kept.",
+  "transcript": "Tomorrow at eleven I am going to the doctor.",
+  "recorded": "2026-10-19 08:00",
+  "zone": "Europe/Berlin",
+  "organised": "2026-10-23 09:00",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "doctor"
+        ],
+        "start": "2026-10-20",
+        "time": "11:00",
+        "origin": "relative",
+        "end": {"length": 60}
+      }
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The licence of every file that cannot carry a header (REUSE 3.3). A source file starts with the two SPDX lines instead;
+# `tools/guard/` checks them and exempts a file this file names (so only the page's script and style files, which would
+# grow the page, are named here, and the `aggregate` entries add a font's or the time-zone data's licence to a header
+# and exempt nothing). Later annotations win over earlier ones; the third-party ones come last. The licence texts are in
+# `LICENSES/`, the third parties' notices in `docs/dependencies.md`.
+version = 1
+
+# Our own files without a comment form: test data and goldens, schemas and examples, documents, keys, configuration
+# and the lists the tools read; the page's script and style files (served as they are, a header would be sent to every browser).
+[[annotations]]
+path = [
+  "**/*.png",
+  "**/*.json",
+  "**/*.jsonl",
+  "**/*.request",
+  "**/*.head",
+  "**/*.http",
+  "**/*.ics",
+  "**/*.xml",
+  "**/*.md",
+  "**/*.txt",
+  "**/*.pem",
+  "**/*.bin",
+  "**/*.TXT",
+  "**/*.LOG",
+  "**/*.JSL",
+  "**/*.SNAP",
+  "**/*.digest",
+  "**/*.img",
+  "**/*.tsv",
+  "**/*.sha",
+  "**/*.svg",
+  "**/*.lock",
+  "**/.gitignore",
+  "**/.gitkeep",
+  "crates/web/assets/*.js",
+  "crates/web/assets/*.css",
+  "partitions.csv",
+  "sdkconfig.defaults",
+  "sdkconfig.locked",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Gregor Thume and the microNOTA contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Fonts: the licence text of each family travels with its files; the page's two subsets are derived from the first and fifth.
+[[annotations]]
+path = ["crates/ui/fonts/fusionbold/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 TakWolf (https://takwolf.com)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["crates/ui/fonts/gohufont/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Hugo Chargois (https://font.gohu.org)"
+SPDX-License-Identifier = "WTFPL"
+
+[[annotations]]
+path = ["crates/ui/fonts/jetbrainsmono/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["crates/ui/fonts/silkscreen/**", "crates/web/assets/fonts/label.woff2", "crates/web/assets/fonts/OFL-label.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["crates/ui/fonts/spacegrotesk/**", "crates/web/assets/fonts/content.woff2", "crates/web/assets/fonts/OFL-content.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)"
+SPDX-License-Identifier = "OFL-1.1"
+
+# The glyph tables are generated: our table (the header the generator writes) of the bitmaps of a font, so the font's licence
+# comes on top of the header (`aggregate`).
+[[annotations]]
+path = ["crates/ui/src/font/tables/row.rs"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Hugo Chargois (https://font.gohu.org)"
+SPDX-License-Identifier = "WTFPL"
+
+[[annotations]]
+path = ["crates/ui/src/font/tables/body.rs"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 TakWolf (https://takwolf.com)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = [
+  "crates/ui/src/font/tables/display.rs",
+  "crates/ui/src/font/tables/display_xl.rs",
+  "crates/ui/src/font/tables/number.rs",
+  "crates/ui/src/font/tables/title.rs",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["crates/ui/src/font/tables/label.rs"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["crates/ui/src/font/tables/timer.rs"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)"
+SPDX-License-Identifier = "OFL-1.1"
+
+# The time-zone table: our generator's output of the IANA database's public-domain data.
+[[annotations]]
+path = ["crates/core/src/tzdb.rs"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "The tz database contributors (public domain data, https://www.iana.org/time-zones)"
+SPDX-License-Identifier = "LicenseRef-tzdata-public-domain"
+
+# The locked bootloader is ESP-IDF's, built with our configuration.
+[[annotations]]
+path = ["tools/release/locked/bootloader.bin"]
+precedence = "override"
+SPDX-FileCopyrightText = "Espressif Systems (Shanghai) CO LTD"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Protocol test data adapted from the examples of RFC 4791, 5545 and 6578 (the IETF Trust's licence for code components).
+[[annotations]]
+path = [
+  "crates/core/src/text/tests/fixtures/rfc/*",
+  "crates/core/src/text/tests/fixtures/ical/rfc/*",
+  "crates/core/src/text/tests/fixtures/ical/zones/rfc_new_york.ics",
+  "crates/core/src/text/tests/fixtures/rrule/rfc.txt",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "IETF Trust and the persons identified as the authors of the RFCs adapted here"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# Response examples as the vendors' documentation prints them (their recorded replacements come with the recordings).
+[[annotations]]
+path = [
+  "crates/core/src/connect/graph/tests/fixtures/*.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Microsoft Corporation (learn.microsoft.com)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = [
+  "crates/core/src/connect/google/tests/fixtures/*.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Google LLC (developers.google.com)"
+SPDX-License-Identifier = "CC-BY-4.0"

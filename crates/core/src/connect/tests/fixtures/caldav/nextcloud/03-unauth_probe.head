@@ -1,0 +1,4 @@
+HTTP/1.1 401 Unauthorized
+Content-Type: application/xml; charset=utf-8
+www-authenticate: Basic realm="Nextcloud", charset="UTF-8"
+# other headers dropped: alt-svc, cf-cache-status, cf-ray, connection, content-length, content-security-policy, date, nel, referrer-policy, report-to, server, set-cookie, strict-transport-security, x-content-type-options, x-frame-options, x-permitted-cross-domain-policies, x-powered-by, x-robots-tag

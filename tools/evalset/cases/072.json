@@ -1,0 +1,29 @@
+{
+  "id": "072",
+  "group": "small-hours",
+  "lang": "en",
+  "note": "Recorded 00:10 on Wed 4 Nov, 'tomorrow' is the day that has just begun (the model resolves Thu 5 Nov and says `tomorrow`, the device moves it back). Written for this set. Unscored until the answer is recorded.",
+  "transcript": "Tomorrow I need to renew my library card.",
+  "recorded": "2026-11-04 00:10",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "library"
+        ],
+        "due": "2026-11-04",
+        "time": null,
+        "origin": "tomorrow"
+      }
+    ],
+    "questions": [
+      "day"
+    ]
+  }
+}

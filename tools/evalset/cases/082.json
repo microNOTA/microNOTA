@@ -1,0 +1,32 @@
+{
+  "id": "082",
+  "group": "small-hours",
+  "lang": "en",
+  "note": "00:10, an event's start moves back with the day (the event path of the check). Unscored until the answer is recorded.",
+  "transcript": "Tomorrow at ten I have a meeting with the landlord.",
+  "recorded": "2026-11-04 00:10",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "landlord"
+        ],
+        "start": "2026-11-04",
+        "time": "10:00",
+        "origin": "tomorrow",
+        "end": {
+          "length": 60
+        }
+      }
+    ],
+    "questions": [
+      "day"
+    ]
+  }
+}

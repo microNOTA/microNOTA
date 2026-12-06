@@ -1,0 +1,8 @@
+{"kind":"nota-agenda","schema":1,"seq":5,"next":{"task":3,"event":1,"project":3,"tag":3,"question":1,"change":1,"series":4}}
+{"t":"project","id":1,"title":"Inbox","order":0,"changed":0}
+{"t":"project","id":2,"title":"Work","order":1,"changed":100}
+{"t":"tag","id":1,"title":"urgent","changed":100}
+{"t":"tag","id":2,"title":"Home","changed":100}
+{"t":"task","id":1,"title":"Send the invoice","description":"with the PDF attached","project_id":2,"labels":[1,2],"priority":4,"due_date":"2026-10-23","due_time":"15:00","zone":"Europe/Berlin","date_phrase":"next Friday at three","date_origin":"relative","reminders":[{"before":30,"state":"pending"},{"at":{"date":"2026-10-23","time":"08:00","zone":"Europe/Berlin"},"state":"pending"}],"series":{"id":3,"rule":{"weeks":{"n":1,"weekdays":[0,4]}}},"source":"page","created":100,"changed":100,"remote_id":"remote-1"}
+{"t":"task","id":2,"title":"Water the plants","project_id":1,"source":"page","created":100,"changed":100}
+{"end":7,"crc":"4e6ef56d"}

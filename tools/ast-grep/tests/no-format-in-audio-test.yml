@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-format-in-audio
+valid:
+  - 'impl fmt::Display for E { fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { write!(f, "{}", self.0) } }'
+  - '#[cfg(test)] mod tests { fn f() { let s = format!("{}", 1); } }'
+invalid:
+  - 'fn f() { log::warn!("underrun"); }'
+  - 'fn f() { let s = format!("{}", n); }'
+  - 'fn f() { println!("x"); }'

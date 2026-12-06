@@ -1,0 +1,11 @@
+HTTP/1.1 400
+Content-Type: application/json
+
+{
+  "error": {
+    "message": "Invalid language code 'xx'.",
+    "type": "invalid_request_error",
+    "param": "languages",
+    "code": "invalid_value"
+  }
+}

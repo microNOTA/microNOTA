@@ -1,0 +1,22 @@
+HTTP/1.1 200
+Content-Type: application/json
+
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "gpt-transcribe",
+      "object": "model",
+      "created": 1785168027,
+      "owned_by": "system",
+      "shutdown_date": null
+    },
+    {
+      "id": "whisper-1",
+      "object": "model",
+      "created": 1686935002,
+      "owned_by": "openai-internal",
+      "shutdown_date": "2027-02-26"
+    }
+  ]
+}

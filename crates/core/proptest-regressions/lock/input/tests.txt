@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 10386c354c9a1f283f9553d2a34a954916c0ff6f99896bb2e220181203026965 # shrinks to symbols = [Symbol], gap = 0, chord_gap = 80

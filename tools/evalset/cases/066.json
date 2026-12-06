@@ -1,0 +1,52 @@
+{
+  "id": "066",
+  "group": "several",
+  "lang": "de",
+  "note": "'Both' is said but the two tasks are different (another day): a question as before.",
+  "borderline": "The model may call the two Zahnarzt tasks one match each; the key says the device asks.",
+  "transcript": "Beide Zahnarzt-Aufgaben sind erledigt.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Zahnarzt anrufen",
+        "project": null,
+        "due": "2026-10-23",
+        "time": null
+      },
+      {
+        "title": "Zahnarzt Termin verschieben",
+        "project": null,
+        "due": "2026-10-30",
+        "time": null
+      },
+      {
+        "title": "Milch kaufen",
+        "project": null,
+        "due": null,
+        "time": null
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "done",
+        "phrase": "beide Zahnarzt-Aufgaben",
+        "all": true,
+        "new_date": null,
+        "new_time": null,
+        "question": true
+      }
+    ],
+    "questions": [
+      "change"
+    ]
+  }
+}

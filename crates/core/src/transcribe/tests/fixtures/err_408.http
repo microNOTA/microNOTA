@@ -1,0 +1,11 @@
+HTTP/1.1 408
+Content-Type: application/json
+
+{
+  "error": {
+    "message": "Transient request_timeout.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": null
+  }
+}

@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "nota-platform"
+version = "0.1.0"
+description = "ESP-IDF adapters implementing the ports of the portable crates."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+nota-core = { path = "../core", default-features = false }
+nota-storage = { path = "../storage" }
+nota-audio = { path = "../audio" }
+esp-idf-svc = "=0.53.0"
+log = { version = "=0.4.35", features = ["release_max_level_info"] }
+
+# The ES8311 codec driver from the ESP Component Registry (approved by the user).
+# Its C headers are added to the `esp-idf-sys` bindings through `codec_bindings.h`.
+[[package.metadata.esp-idf-sys.extra_components]]
+remote_component = { name = "espressif/esp_codec_dev", version = "1.6.2" }
+bindings_header = "codec_bindings.h"
+
+# mDNS for `nota.local` (approved by the user); esp-idf-svc binds it (`esp_idf_svc::mdns`).
+[[package.metadata.esp-idf-sys.extra_components]]
+remote_component = { name = "espressif/mdns", version = "1.14.0" }
+
+# The USB drive's TinyUSB with its MSC class (approved by the user). 3.x carries TinyUSB itself (MIT); the component is
+# Apache-2.0. Our own SCSI callbacks answer the class (no `tinyusb_msc_*` storage).
+[[package.metadata.esp-idf-sys.extra_components]]
+remote_component = { name = "espressif/esp_tinyusb", version = "3.0.1" }
+bindings_header = "usb_bindings.h"
+
+[build-dependencies]
+embuild = "=0.33.7"
+
+[features]
+# Debug and device-test builds only: `https::Trust::BundlePlusTestCa`, the image's
+# certificate bundle plus the LAN fake's test CA (tools/fakeservice/ca.local.pem).
+fake-service = []
+# The firmware's `trace`: the service lines (`Answer`, `Org`) are logged at `info`, which a release
+# build keeps; without it they are `trace` lines.
+trace = []
+# Debug builds only: report the PSRAM as missing so that the unsupported-hardware path can be seen.
+fake-unsupported = []
+# Debug builds only: the boot counter in RTC slow memory.
+telemetry = []
+# The field log: the threads' numbers, the breadcrumb ring in RTC memory, the log tee.
+fieldlog = ["telemetry", "nota-core/fieldlog"]
+# The memo titles and the services' error texts in the field log's attempt and wire lines (own boards only).
+fieldlog-content = ["fieldlog", "nota-core/fieldlog-content"]
+# Debug builds only: the deep sleep also arms a timer wake, for the standby test.
+telemetry-timer-wake = ["telemetry"]
+
+# The start-up self-test of the image check's mbedTLS verifier (`imagecheck::selftest`), with its signed fixtures in the image; the firmware's `dev-console` turns it on.
+dev-console = []
+# `image_desc` is B's descriptor (kind B) instead of A's; only the firmware's `updater`, B's build, turns it on.
+updater = []
+
+[lints]
+workspace = true

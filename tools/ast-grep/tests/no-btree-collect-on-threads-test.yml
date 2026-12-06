@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-btree-collect-on-threads
+valid:
+  - 'fn f() { let mut m = BTreeMap::new(); for i in 0..3 { m.insert(i, i); } }'
+  - 'fn f(it: impl Iterator<Item = u32>) { let v: Vec<u32> = it.collect(); }'
+  - 'fn f(it: impl Iterator<Item = u32>) { let v = it.collect::<Vec<u32>>(); }'
+  - 'fn f(it: impl Iterator<Item = u32>) { let mut s = BTreeSet::new(); s.extend(it); }'
+  - '#[cfg(test)] mod tests { fn f(it: impl Iterator<Item = u32>) { let s: BTreeSet<u32> = it.collect(); } }'
+invalid:
+  - 'fn f(it: impl Iterator<Item = u32>) { let s: BTreeSet<u32> = it.collect(); }'
+  - 'fn f(it: impl Iterator<Item = (u32, u8)>) { let m: std::collections::BTreeMap<u32, u8> = it.map(|x| x).collect(); }'
+  - 'fn f(it: impl Iterator<Item = u32>) { let s = it.collect::<BTreeSet<u32>>(); }'
+  - 'fn f(it: impl Iterator<Item = (u32, u8)>) { let m = BTreeMap::from_iter(it); }'

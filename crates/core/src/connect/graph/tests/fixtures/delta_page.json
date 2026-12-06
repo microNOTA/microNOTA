@@ -1,0 +1,24 @@
+{
+  "@odata.nextLink": "https://graph.microsoft.com/v1.0/me/calendarView/delta?$skiptoken={_skipToken_}",
+  "value": [
+    {
+      "originalStartTimeZone": "originalStartTimeZone-value",
+      "originalEndTimeZone": "originalEndTimeZone-value",
+      "responseStatus": {
+        "response": "response-value",
+        "time": "datetime-value"
+      },
+      "transactionId": null,
+      "iCalUId": "iCalUId-value",
+      "reminderMinutesBeforeStart": 99,
+      "isDraft": false,
+      "isReminderOn": true
+    },
+    {
+      "id": "AAMkAGI1AAAt9AHjAAA=",
+      "@removed": {
+        "reason": "deleted"
+      }
+    }
+  ]
+}

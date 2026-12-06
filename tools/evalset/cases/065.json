@@ -1,0 +1,48 @@
+{
+  "id": "065",
+  "group": "several",
+  "lang": "en",
+  "note": "The memo says 'both' and the candidates are the same task twice: both are done, as one change, without a question.",
+  "transcript": "Both milk tasks are done.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Call the dentist",
+        "project": null,
+        "due": "2026-10-23",
+        "time": null
+      },
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": null,
+        "time": null
+      },
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": null,
+        "time": null
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "done",
+        "phrase": "the milk tasks",
+        "all": true,
+        "new_date": null,
+        "new_time": null,
+        "matches": [2, 3]
+      }
+    ]
+  }
+}

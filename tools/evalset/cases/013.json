@@ -1,0 +1,25 @@
+{
+  "id": "013",
+  "group": "explicit-date",
+  "lang": "de",
+  "transcript": "Am vierundzwanzigsten Dezember zweitausendsechsundzwanzig muss ich die Tickets an der Theaterkasse abholen.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "tickets"
+        ],
+        "due": "2026-12-24",
+        "time": null,
+        "origin": "explicit"
+      }
+    ]
+  }
+}

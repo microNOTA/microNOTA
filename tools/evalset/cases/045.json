@@ -1,0 +1,26 @@
+{
+  "id": "045",
+  "group": "weekday",
+  "lang": "en",
+  "transcript": "Next Wednesday at ten I am meeting Ben for coffee.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "coffee"
+        ],
+        "start": "2026-10-28",
+        "time": "10:00",
+        "origin": "relative",
+        "end": {"length": 60}
+      }
+    ]
+  }
+}

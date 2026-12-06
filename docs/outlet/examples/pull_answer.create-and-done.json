@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "commands": {
+    "batch": "b-21",
+    "items": [
+      {
+        "id": "1",
+        "op": "create",
+        "item": "task",
+        "fields": {
+          "title": "Call the plumber",
+          "due": {
+            "date": "2026-11-05",
+            "time": "15:00"
+          },
+          "project": "Home"
+        },
+        "ref": "vk:77"
+      },
+      {
+        "id": "2",
+        "op": "done",
+        "item": "task",
+        "target": {
+          "ref": "vk:42"
+        }
+      }
+    ]
+  }
+}

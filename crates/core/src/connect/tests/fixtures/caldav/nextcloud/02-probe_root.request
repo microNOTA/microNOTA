@@ -1,0 +1,6 @@
+PROPFIND /remote.php/dav/ HTTP/1.1
+# credential: basic
+Depth: 0
+Content-Type: application/xml; charset=utf-8
+
+<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><d:resourcetype/><d:displayname/><c:supported-calendar-component-set/><d:current-user-privilege-set/><d:sync-token/><d:current-user-principal/><c:calendar-home-set/></d:prop></d:propfind>

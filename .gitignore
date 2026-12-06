@@ -1,0 +1,60 @@
+# What must never be committed, grouped by reason. Everything that has to stay out of a commit is listed here, because this
+# file travels with the repository; `.git/info/exclude` is per clone, holds only one developer's own local files and is
+# never needed for safety. tools/guard/tests/test_ignore.py checks one sample path per rule below, and that no tracked file
+# is ignored.
+
+# --- build output and generated config ---
+# Rust / cargo
+/target/
+# esp-idf-sys tool and component downloads, generated config
+/.embuild/
+/sdkconfig
+/managed_components/
+# generated test output
+/build/
+
+# --- secrets and per-machine config, by pattern, so a new key file is never committed by accident ---
+# key and certificate files; the public halves (*.pub.pem) are committed on purpose
+*.pem
+*.key
+*.p12
+*_key*.bin
+*.der
+!*.pub.pem
+# local secrets and per-machine config (Wi-Fi credentials, the test CA's private keys, the development and release
+# signing keys' local copies, a folder's generated config); listed after the exceptions above so it always wins
+*.local.*
+.env
+
+# --- editors and OS ---
+.vscode/
+.idea/
+.direnv/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# --- tool caches and virtual environments ---
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv*/
+node_modules/
+
+# --- test servers: the virtualenv and the generated config, secret and storage (folders named x.local, not matched by *.local.*) ---
+/tools/caldav/venv.local/
+/tools/caldav/config.local/
+
+# --- card copies and board run folders (a run writes to /tmp/opencode/devrun, never into the repository) ---
+/card/
+NOTA/
+!**/fixtures/**/NOTA/
+/devrun/
+/tools/devrun/runs/*-[0-9][0-9][0-9][0-9]/
+
+# --- logs and scratch ---
+*.log
+/tmp/

@@ -1,0 +1,27 @@
+{
+  "id": "046",
+  "group": "dst",
+  "lang": "en",
+  "note": "A second zone: the clocks in London also change in the night to 2026-10-25.",
+  "transcript": "Tomorrow at nine I have a call with Sam.",
+  "recorded": "2026-10-24 23:30",
+  "zone": "Europe/London",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "sam"
+        ],
+        "start": "2026-10-25",
+        "time": "09:00",
+        "origin": "relative",
+        "end": {"length": 60}
+      }
+    ]
+  }
+}

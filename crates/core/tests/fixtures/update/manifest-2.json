@@ -1,0 +1,111 @@
+{
+  "format": 2,
+  "version": "0.1.0",
+  "tag": "v0.1.0",
+  "channel": "stable",
+  "prerelease": false,
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "chip": "esp32s3",
+  "board": "waveshare-esp32-s3-epaper-1.54-v2",
+  "flash_size": "8MB",
+  "flash_mode": "dio",
+  "flash_freq": "80m",
+  "signer": "project",
+  "parts": [
+    {
+      "name": "bootloader",
+      "file": "bootloader.bin",
+      "offset": 0,
+      "size": 14448,
+      "sha256": "927b3cf58c0a9d9f48f5bf923be9d92f7696d36c27b12dfa38931047f4be65f0"
+    },
+    {
+      "name": "partition-table",
+      "file": "partition-table.bin",
+      "offset": 65536,
+      "size": 3072,
+      "sha256": "becd9225e808294d74117123d640b02d386056ccb144fe8e2976b55a2ba03e9a"
+    },
+    {
+      "name": "ota_data_initial",
+      "file": "ota_data_initial.bin",
+      "offset": 135168,
+      "size": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+    },
+    {
+      "name": "app",
+      "file": "FIRMWARE.BIN",
+      "offset": 196608,
+      "size": 8192,
+      "sha256": "e972e2e966a2c0a9bb2e41bced6552e3a75e44cbd9fef5d90c19a1e7d34dfb9c"
+    },
+    {
+      "name": "updater",
+      "file": "UPDATER.BIN",
+      "offset": 6488064,
+      "size": 8192,
+      "sha256": "22cfb8e710d861653c78bba51b17a86993925599bd99db35790924e421866780"
+    }
+  ],
+  "locked_parts": [
+    {
+      "name": "bootloader",
+      "file": "bootloader-locked.bin",
+      "offset": 0,
+      "size": 8192,
+      "sha256": "d951ac6a4c6123c06bd27caf9b54a23283d346efab43020275707faa44ac119b"
+    },
+    {
+      "name": "partition-table",
+      "file": "partition-table-locked.bin",
+      "offset": 65536,
+      "size": 3072,
+      "sha256": "452f252c68a44a944f4ffae12533df63bc76209bc4153ee19023af02ca2f2077"
+    },
+    {
+      "name": "ota_data_initial",
+      "file": "ota_data_initial.bin",
+      "offset": 135168,
+      "size": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+    },
+    {
+      "name": "app",
+      "file": "FIRMWARE.BIN",
+      "offset": 196608,
+      "size": 8192,
+      "sha256": "e972e2e966a2c0a9bb2e41bced6552e3a75e44cbd9fef5d90c19a1e7d34dfb9c"
+    },
+    {
+      "name": "updater",
+      "file": "UPDATER.BIN",
+      "offset": 6488064,
+      "size": 8192,
+      "sha256": "22cfb8e710d861653c78bba51b17a86993925599bd99db35790924e421866780"
+    }
+  ],
+  "ota": {
+    "file": "FIRMWARE.BIN",
+    "size": 8192,
+    "sha256": "e972e2e966a2c0a9bb2e41bced6552e3a75e44cbd9fef5d90c19a1e7d34dfb9c",
+    "data_generation": 1,
+    "min_updater": 1
+  },
+  "updater": {
+    "file": "UPDATER.BIN",
+    "version": 1
+  },
+  "debug": [
+    {
+      "file": "firmware.elf",
+      "size": 17,
+      "sha256": "2b8bb10e1f628d2cc2a6e82dd0a5cefb7128546f155ed4f8e261bd98f9cb9cd5"
+    },
+    {
+      "file": "updater.elf",
+      "size": 11,
+      "sha256": "4e37e4d21d041d17728f91e1efefcc8999665cc0317aab7bb84a5931b23d3f03"
+    }
+  ]
+}

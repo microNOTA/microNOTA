@@ -1,0 +1,3 @@
+HTTP/1.1 308 Permanent Redirect
+location: https://cloud.example.test/remote.php/dav/
+# other headers dropped: alt-svc, cf-cache-status, cf-ray, connection, content-length, date, nel, report-to, server

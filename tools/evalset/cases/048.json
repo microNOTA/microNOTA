@@ -1,0 +1,26 @@
+{
+  "id": "048",
+  "group": "time-no-day",
+  "lang": "de",
+  "note": "First memo: recorded at 15:00, the 17:00 is today.",
+  "transcript": "Um 17 Uhr den Müll rausbringen.",
+  "recorded": "2026-10-22 15:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "müll"
+        ],
+        "due": "2026-10-22",
+        "time": "17:00",
+        "origin": "relative"
+      }
+    ]
+  }
+}

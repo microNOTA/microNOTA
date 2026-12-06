@@ -1,0 +1,40 @@
+{
+  "id": "028",
+  "group": "change",
+  "lang": "de",
+  "transcript": "Verschiebe den Anruf bei der Bank auf Donnerstag um vierzehn Uhr.",
+  "recorded": "2026-10-19 08:30",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Bank anrufen",
+        "project": null,
+        "due": "2026-10-20",
+        "time": null
+      },
+      {
+        "title": "Kaufvertrag prüfen",
+        "project": null,
+        "due": "2026-11-02",
+        "time": null
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "reschedule_task",
+        "phrase": "der Anruf bei der Bank",
+        "new_date": "2026-10-22",
+        "new_time": "14:00",
+        "match": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "069",
+  "group": "duplicate",
+  "lang": "de",
+  "note": "An event equal in title and start to one on the list is not made again.",
+  "transcript": "Am Freitag um neun Uhr habe ich einen Zahnarzttermin.",
+  "recorded": "2026-10-20 10:15",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "events": [
+      {
+        "title": "Zahnarzttermin",
+        "start": "2026-10-23",
+        "time": "09:00"
+      }
+    ]
+  },
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "zahnarzt"
+        ],
+        "start": "2026-10-23",
+        "time": "09:00",
+        "origin": "relative",
+        "end": {"length": 60}
+      }
+    ],
+    "already_listed": [
+      "Zahnarzttermin"
+    ]
+  }
+}

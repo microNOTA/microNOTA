@@ -1,0 +1,26 @@
+{
+  "id": "011",
+  "group": "event",
+  "lang": "en",
+  "transcript": "Dinner with Anna on Saturday at seven in the evening.",
+  "recorded": "2026-10-21 12:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "dinner"
+        ],
+        "start": "2026-10-24",
+        "time": "19:00",
+        "origin": "relative",
+        "end": {"length": 60}
+      }
+    ]
+  }
+}

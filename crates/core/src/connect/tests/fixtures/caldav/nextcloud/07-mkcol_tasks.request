@@ -1,0 +1,5 @@
+MKCOL /remote.php/dav/calendars/user/nota-t038-tasks/ HTTP/1.1
+# credential: basic
+Content-Type: application/xml; charset=utf-8
+
+<?xml version="1.0" encoding="utf-8"?><d:mkcol xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:set><d:prop><d:resourcetype><d:collection/><c:calendar/></d:resourcetype><d:displayname>NOTA test tasks</d:displayname><c:supported-calendar-component-set><c:comp name="VTODO"/></c:supported-calendar-component-set></d:prop></d:set></d:mkcol>

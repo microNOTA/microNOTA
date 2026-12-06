@@ -1,0 +1,28 @@
+# The hosts a public Markdown file may link to (https only; the link check never fetches them). One entry a line:
+# `host`, `host/path/prefix` (the link's path must start with the prefix) or `*.host` (its subdomains). `#` starts a comment.
+
+# The project
+github.com/microNOTA
+micronota.io
+
+# The board and the toolchain
+docs.waveshare.com
+github.com/waveshareteam
+docs.espressif.com
+github.com/espressif
+github.com/esp-rs
+
+# The services the connectors and the outlet talk to
+developers.google.com
+learn.microsoft.com
+vikunja.io
+
+# The community files
+developercertificate.org
+keepachangelog.com
+semver.org
+www.contributor-covenant.org
+github.com/mozilla/diversity
+
+# The protocol the device's MCP server speaks
+modelcontextprotocol.io

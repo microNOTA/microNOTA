@@ -1,0 +1,17 @@
+# Look-alikes: text that matches a guard pattern but is no process reference (a register, a font name, a test vector).
+# One `path:regex` a line; the path takes `*` (one name) and `**` (any depth), `dir/` a whole folder. A hit passes when a
+# match of the regex on the same line (or name) covers it. Keep this short: every line has a comment saying why, and a new
+# line needs its reason in the commit message.
+
+# The check set's record skips a commit that changes only files no check reads, and the private repository's own folder is one of them; the folder is absent from the public tree.
+tools/check.sh:\.opencode/?
+
+# `devrun runbook` is a subcommand of the board-run harness: the word is the command's name.
+tools/devrun/**:\b[Rr]unbook
+
+# The release stand-in's board set is a file with this name (the code runs it by path); the tests make a stub of that name in a temporary repository.
+tools/devrun/fakes.py:boardsets/f10_releases\.py
+tools/devrun/tests/test_update_harness.py:boardsets/f10_releases\.py
+
+# A package checksum in the lock file is a hash: a run of hex digits can spell a feature number.
+Cargo.lock:checksum = "[0-9a-f]{64}"

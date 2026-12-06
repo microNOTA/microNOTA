@@ -1,0 +1,4 @@
+HTTP/1.1 200
+Content-Type: application/json
+
+{"text":"Reminder for Thursday, call the dentist before ten thirty and move the appointment to the fourteenth of November. Then order two hundred and fifty grams of coffee, pick up the parcel at the post office on Cedar Street, and send Lena the invoice for four hundred twelve euros.","languages":[{"code":"en"}],"usage":{"type":"duration","seconds":24}}

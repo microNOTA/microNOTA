@@ -1,0 +1,48 @@
+{
+  "id": "071",
+  "group": "reminder",
+  "lang": "de",
+  "note": "Four items in one memo, one of them an explicit 'erinnere mich' among tasks; none may be left out. Written for this set (no words of the user's memo). Unscored until the answer is recorded.",
+  "transcript": "Morgen muss ich die Steuerunterlagen sortieren. Erinnere mich morgen früh ans Duschen mit dem neuen Shampoo. Außerdem soll ich Frau Weber wegen der Unterlagen antworten und die Werkzeugkiste in den Keller bringen.",
+  "recorded": "2026-11-03 21:40",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "steuerunterlagen"
+        ],
+        "due": "2026-11-04",
+        "time": null,
+        "origin": "relative"
+      },
+      {
+        "words": [
+          "duschen"
+        ],
+        "due": "2026-11-04",
+        "time": null,
+        "origin": "relative",
+        "reminders": 1,
+        "remind": [{"at": {"date": "2026-11-04", "time": "09:00"}}]
+      },
+      {
+        "words": [
+          "weber"
+        ],
+        "origin": "none"
+      },
+      {
+        "words": [
+          "werkzeugkiste"
+        ],
+        "origin": "none"
+      }
+    ]
+  }
+}

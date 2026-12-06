@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[alias]
+fw       = "build -p firmware --release --target xtensa-esp32s3-espidf -Zbuild-std=std,panic_abort"
+fw-dev   = "build -p firmware --target xtensa-esp32s3-espidf -Zbuild-std=std,panic_abort"
+fw-check = "check -p firmware --target xtensa-esp32s3-espidf -Zbuild-std=std,panic_abort"
+# B, the updater: its own binary, always without placeholders; `target/…/release/updater` beside A's ELF, where
+# `tools/size/report.py` measures it against B's size limit.
+fw-updater = "build -p firmware --release --bin updater --no-default-features --features updater --target xtensa-esp32s3-espidf -Zbuild-std=std,panic_abort"
+fw-run   = "run -p firmware --release --target xtensa-esp32s3-espidf -Zbuild-std=std,panic_abort"
+fw-field = "build -p firmware --profile release-fld --target xtensa-esp32s3-espidf -Zbuild-std=std,panic_abort --no-default-features --features fieldlog"
+# The locked kind's bootloader: sdkconfig.locked on top of the defaults, a profile of its own; only bootloader.bin is used.
+fw-locked = ["build", "-p", "firmware", "--profile", "release-lk", "--target", "xtensa-esp32s3-espidf", "-Zbuild-std=std,panic_abort", "--config", "env.ESP_IDF_SDKCONFIG_DEFAULTS=\"sdkconfig.defaults;sdkconfig.locked\""]
+# The runner of this profile names its own bootloader.bin (release-fld/, not release/).
+fw-field-run = ["run", "-p", "firmware", "--profile", "release-fld", "--target", "xtensa-esp32s3-espidf", "-Zbuild-std=std,panic_abort", "--no-default-features", "--features", "fieldlog", "--config", "target.xtensa-esp32s3-espidf.runner=\"espflash flash --monitor --skip-update-check --flash-mode dio --flash-freq 80mhz --flash-size 8mb --bootloader target/xtensa-esp32s3-espidf/release-fld/bootloader.bin --partition-table partitions.csv --partition-table-offset 0x10000 --target-app-partition app0\""]
+
+[target.xtensa-esp32s3-espidf]
+linker = "ldproxy"
+runner = "espflash flash --monitor --skip-update-check --flash-mode dio --flash-freq 80mhz --flash-size 8mb --bootloader target/xtensa-esp32s3-espidf/release/bootloader.bin --partition-table partitions.csv --partition-table-offset 0x10000 --target-app-partition app0"
+rustflags = ["--cfg", "espidf_time64", "--cfg", "espidf_picolibc"]
+
+[env]
+ESP_IDF_VERSION = "tag:v6.0.3"
+ESP_IDF_SDKCONFIG_DEFAULTS = "sdkconfig.defaults"
+ESP_IDF_SYS_ROOT_CRATE = "firmware"
+MCU = "esp32s3"
+# esp-idf-sys 0.38.1's bindings.h knows only esp_tinyusb 1.x's headers (`tinyusb_types.h`, `tusb_tasks.h`: gone in 2.x and 3.x), so
+# its block is left out; crates/platform/usb_bindings.h binds 3.x's `tinyusb.h`.
+BINDGEN_EXTRA_CLANG_ARGS = "-UESP_IDF_COMP_ESPRESSIF__ESP_TINYUSB_ENABLED"
+
+# std without its `backtrace` feature (addr2line, gimli, object, miniz_oxide, symbolization): nothing here prints a backtrace;
+# the panic hook keeps the file and line. `panic-unwind` stays as cargo's default list has it.
+[unstable]
+build-std-features = ["panic-unwind"]

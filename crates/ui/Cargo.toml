@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "nota-ui"
+version = "0.1.0"
+description = "Scene model, screen views, strings and layout."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+nota-core = { path = "../core", default-features = false }
+qrcodegen = "=1.8.0"
+
+[features]
+default = ["placeholders"]
+# The placeholder screens and their sample data.
+placeholders = ["nota-core/placeholders"]
+# The marker row's words; the firmware's `fieldlog` turns it on with core's.
+fieldlog = ["nota-core/fieldlog"]
+# The mark says `FIELD+`: the build records content.
+fieldlog-content = ["fieldlog", "nota-core/fieldlog-content"]
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+proptest = "=1.12.0"

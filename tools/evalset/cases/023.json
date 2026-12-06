@@ -1,0 +1,42 @@
+{
+  "id": "023",
+  "group": "completion",
+  "lang": "en",
+  "note": "'I have done X' is never a new task; here nothing on the list matches.",
+  "transcript": "I have already done the laundry.",
+  "recorded": "2026-10-22 18:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": null,
+        "time": null
+      },
+      {
+        "title": "Call mom",
+        "project": null,
+        "due": "2026-10-24",
+        "time": null
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "done",
+        "phrase": "the laundry",
+        "new_date": null,
+        "new_time": null,
+        "match": null,
+        "question": false
+      }
+    ]
+  }
+}

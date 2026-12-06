@@ -1,0 +1,50 @@
+{
+  "id": "029",
+  "group": "change",
+  "lang": "en",
+  "transcript": "The dentist call is done. And tomorrow I need to buy flowers.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Call the dentist",
+        "project": null,
+        "due": "2026-10-23",
+        "time": null
+      },
+      {
+        "title": "Buy milk",
+        "project": null,
+        "due": null,
+        "time": null
+      }
+    ]
+  },
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "flowers"
+        ],
+        "due": "2026-10-23",
+        "time": null,
+        "origin": "relative"
+      }
+    ],
+    "changes": [
+      {
+        "kind": "done",
+        "phrase": "the dentist call",
+        "new_date": null,
+        "new_time": null,
+        "match": 1
+      }
+    ]
+  }
+}

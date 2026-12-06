@@ -1,0 +1,29 @@
+{
+  "id": "076",
+  "group": "small-hours",
+  "lang": "en",
+  "note": "05:50, the last ten minutes of the window, with a part of the day (morning). Unscored until the answer is recorded.",
+  "transcript": "Tomorrow morning I have to take the bottles to the recycling point.",
+  "recorded": "2026-11-04 05:50",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "bottles"
+        ],
+        "due": "2026-11-04",
+        "time": "09:00",
+        "origin": "tomorrow"
+      }
+    ],
+    "questions": [
+      "day"
+    ]
+  }
+}

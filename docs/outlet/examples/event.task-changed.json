@@ -1,0 +1,65 @@
+{
+  "id": "3f9a1c22-124",
+  "kind": "task.changed",
+  "format": 1,
+  "at": "2026-11-01T14:02:11Z",
+  "zone": "Europe/Berlin",
+  "local": "2026-11-01T15:02:11+01:00",
+  "device": "nota-1a2b",
+  "source": "outlet",
+  "command": "b-18/0",
+  "op": "done",
+  "data": {
+    "id": 1,
+    "title": "Send the invoice",
+    "description": "with the PDF attached",
+    "done": true,
+    "done_at": "2026-11-01T14:02:11Z",
+    "due": {
+      "date": "2026-10-23",
+      "time": "15:00",
+      "zone": "Europe/Berlin"
+    },
+    "date_phrase": "next Friday at three",
+    "date_origin": "relative",
+    "priority": 4,
+    "project": "Work",
+    "tags": [
+      "urgent",
+      "Home"
+    ],
+    "reminders": [
+      {
+        "before": 30,
+        "state": "snoozed",
+        "until": "2026-10-14T18:01:40Z"
+      },
+      {
+        "at": {
+          "date": "2026-10-23",
+          "time": "08:00",
+          "zone": "Europe/Berlin"
+        },
+        "state": "pending"
+      }
+    ],
+    "series": {
+      "id": 3,
+      "rule": {
+        "kind": "weeks",
+        "n": 1,
+        "weekdays": [
+          "mon",
+          "fri"
+        ]
+      }
+    },
+    "source": {
+      "kind": "page"
+    },
+    "created": "2026-10-14T17:48:20Z",
+    "changed": "2026-11-01T14:02:11Z",
+    "ref": "vk:42",
+    "links": []
+  }
+}

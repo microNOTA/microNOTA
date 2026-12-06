@@ -1,0 +1,46 @@
+{
+  "id": "024",
+  "group": "change",
+  "lang": "de",
+  "transcript": "Den Anruf beim Zahnarzt habe ich erledigt.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "existing": {
+    "tasks": [
+      {
+        "title": "Müll rausbringen",
+        "project": null,
+        "due": null,
+        "time": null
+      },
+      {
+        "title": "Zahnarzt anrufen",
+        "project": null,
+        "due": "2026-10-23",
+        "time": null
+      },
+      {
+        "title": "Steuerunterlagen sortieren",
+        "project": null,
+        "due": "2026-11-10",
+        "time": null
+      }
+    ]
+  },
+  "expect": {
+    "changes": [
+      {
+        "kind": "done",
+        "phrase": "der Anruf beim Zahnarzt",
+        "new_date": null,
+        "new_time": null,
+        "match": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "038",
+  "group": "project",
+  "lang": "en",
+  "note": "A project the speaker names and that does not exist is created.",
+  "transcript": "New project, garden shed. First I need to measure the lot.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "measure"
+        ],
+        "due": null,
+        "time": null,
+        "origin": "none",
+        "project": "Garden shed"
+      }
+    ]
+  }
+}

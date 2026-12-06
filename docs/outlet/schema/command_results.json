@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "microNOTA outlet: command_results",
+  "x-format": 1,
+  "type": "object",
+  "description": "The outcomes of one command batch, sent at the head of the next delivery.",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "command.result",
+      "description": "The results of one command batch."
+    },
+    "format": {
+      "type": "integer",
+      "const": 1,
+      "description": "The format version."
+    },
+    "batch": {
+      "type": "string",
+      "description": "The batch's id as n8n gave it."
+    },
+    "results": {
+      "type": "array",
+      "description": "One result per item of the batch, in order.",
+      "items": {"$ref": "#/$defs/command_result"}
+    }
+  },
+  "required": ["kind", "format", "batch", "results"],
+  "additionalProperties": false,
+  "$defs": {
+    "command_result": {
+      "type": "object",
+      "description": "The outcome of one command.",
+      "properties": {
+        "cmd": {
+          "type": "string",
+          "description": "The command, `b-18/2`: the batch and the position in it."
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["applied", "unchanged", "stale", "refused"],
+          "description": "`stale`: the item changed on the device after `seen`, its snapshot follows."
+        },
+        "class": {
+          "type": "string",
+          "enum": ["unknown", "ambiguous", "invalid", "limit", "malformed"],
+          "description": "Only of a `refused` command: why."
+        }
+      },
+      "required": ["cmd", "outcome"],
+      "additionalProperties": false
+    }
+  }
+}

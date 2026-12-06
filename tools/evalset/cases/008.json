@@ -1,0 +1,26 @@
+{
+  "id": "008",
+  "group": "next-week",
+  "lang": "en",
+  "transcript": "Next week I need to renew my passport.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "passport"
+        ],
+        "due": "2026-10-26",
+        "time": null,
+        "origin": "relative"
+      }
+    ]
+  },
+  "note": "Next week without a weekday is the Monday of next week."
+}

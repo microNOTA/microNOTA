@@ -1,0 +1,27 @@
+{
+  "id": "019",
+  "group": "organised-later",
+  "lang": "de",
+  "transcript": "Nächsten Dienstag um neun Uhr ist das Teammeeting.",
+  "recorded": "2026-10-16 17:00",
+  "zone": "Europe/Berlin",
+  "organised": "2026-10-22 10:00",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "events": [
+      {
+        "words": [
+          "teammeeting"
+        ],
+        "start": "2026-10-20",
+        "time": "09:00",
+        "origin": "relative",
+        "end": {"length": 60}
+      }
+    ]
+  }
+}

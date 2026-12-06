@@ -1,0 +1,34 @@
+HTTP/1.1 200
+Content-Type: application/json
+
+{
+  "id": "resp_0",
+  "object": "response",
+  "status": "completed",
+  "model": "gpt-6-luna",
+  "output": [
+    {
+      "id": "rs_0",
+      "type": "reasoning",
+      "summary": []
+    },
+    {
+      "id": "msg_0",
+      "type": "message",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "text": "{\"language\": \"de\", \"title\": \"Zahnarzt anrufen\", \"summary\": [\"Termin morgen verschieben\"], \"tags\": [\"Gesundheit\"], \"people\": [], \"projects\": [], \"events\": [], \"tasks\": [{\"title\": \"Zahnarzt anrufen\", \"description\": null, \"project\": null, \"tags\": [], \"priority\": 0, \"due_date\": \"2026-10-23\", \"due_time\": \"09:00\", \"date_phrase\": \"morgen um neun\", \"date_origin\": \"relative\", \"reminders\": [], \"repeat\": null}], \"changes\": []}"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 2400,
+    "output_tokens": 180,
+    "total_tokens": 2580
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "080",
+  "group": "small-hours",
+  "lang": "de",
+  "note": "02:30, 'heute Morgen' and 'morgen' in one memo; only the second one is the word and moves. Unscored until the answer is recorded.",
+  "transcript": "Heute Morgen muss ich noch das Paket abholen. Und morgen soll ich die Müllsäcke besorgen.",
+  "recorded": "2026-11-04 02:30",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "paket"
+        ],
+        "due": "2026-11-04",
+        "time": "09:00",
+        "origin": "relative"
+      },
+      {
+        "words": [
+          "müllsäcke"
+        ],
+        "due": "2026-11-04",
+        "time": null,
+        "origin": "tomorrow"
+      }
+    ],
+    "questions": [
+      "day"
+    ]
+  }
+}

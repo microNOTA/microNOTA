@@ -1,0 +1,80 @@
+{
+  "id": "087",
+  "group": "several",
+  "lang": "en",
+  "note": "Ten tasks in one memo, an answer of well over the old 500 output tokens; the field days' memos 2, 28 and 42 had 10 to 25. Written for this set (no words of the user's memos). Unscored until the answer is recorded.",
+  "transcript": "The list for the week, all of it. Call the plumber about the dripping tap. Order a new printer cartridge. Book the car for its inspection. Send the invoice to the garden designer by Friday. Water the plants on the balcony. Buy a birthday present for my sister. Renew the library card. Clean out the garage shelf. Write the thank-you note to the neighbours. And back up the photos from the phone.",
+  "recorded": "2026-11-03 21:40",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "plumber"
+        ],
+        "origin": "none"
+      },
+      {
+        "words": [
+          "cartridge"
+        ],
+        "origin": "none"
+      },
+      {
+        "words": [
+          "inspection"
+        ],
+        "origin": "none"
+      },
+      {
+        "words": [
+          "invoice"
+        ],
+        "due": "2026-11-06",
+        "time": null,
+        "origin": "relative"
+      },
+      {
+        "words": [
+          "balcony"
+        ],
+        "origin": "none"
+      },
+      {
+        "words": [
+          "present"
+        ],
+        "origin": "none"
+      },
+      {
+        "words": [
+          "library"
+        ],
+        "origin": "none"
+      },
+      {
+        "words": [
+          "garage"
+        ],
+        "origin": "none"
+      },
+      {
+        "words": [
+          "thank"
+        ],
+        "origin": "none"
+      },
+      {
+        "words": [
+          "photos"
+        ],
+        "origin": "none"
+      }
+    ]
+  }
+}

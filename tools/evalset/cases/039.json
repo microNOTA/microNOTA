@@ -1,0 +1,29 @@
+{
+  "id": "039",
+  "group": "no-clock",
+  "lang": "en",
+  "note": "A memo recorded while the clock was not set has no recording time; its relative dates are dropped.",
+  "transcript": "Tomorrow I need to call the plumber.",
+  "recorded": null,
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "plumber"
+        ],
+        "due": null,
+        "time": null,
+        "origin": "none"
+      }
+    ],
+    "must_not": {
+      "any_date": true
+    }
+  }
+}

@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Feature request
+description: An idea for something microNOTA could do.
+title: "feature: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        microNOTA is first of all a simple, very energy-efficient voice recorder that is offline in normal use. An idea that keeps
+        that is easier to take in than one that adds wake-ups, radio time or a second job for the device. Not every idea fits, and
+        a "no" is not a judgement of the idea.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: The problem or the situation, before the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like to happen
+      description: How it could work on two buttons and a 200 × 200 black-and-white screen, or on the web page.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Other ways you thought of
+      description: What you do today, and what else you considered.
+    validations:
+      required: false
+  - type: textarea
+    id: energy
+    attributes:
+      label: Cost to the battery or privacy
+      description: Whether it needs the radio, a wake-up, a new service or data leaving the device, as far as you can tell.
+    validations:
+      required: false
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I would like to work on this myself.

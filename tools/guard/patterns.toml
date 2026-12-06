@@ -1,0 +1,137 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The guard's patterns (README.md). Python regular expressions; `ignore_case = true` where the case does not matter.
+# [[content]] runs on every line of a text file and on every file and folder name; [[name]] on names only.
+# This file holds the words it looks for, so the guard checks only its name.
+
+# Requirement, scenario, decision, open-item, feature and task IDs, written as in the documents
+[[content]]
+name = "requirement"
+regex = '\bN?FR-[A-Z]{2,8}-\d{3,4}\b'
+
+[[content]]
+name = "scenario"
+regex = '\bAC-\d{3,4}\b'
+
+[[content]]
+name = "decision"
+regex = '\bD-\d{3,4}\b'
+
+[[content]]
+name = "open-item"
+regex = '\bB-\d{2,3}\b'
+
+[[content]]
+name = "feature"
+regex = '\bF0\d{2}(-[TM]\d{1,3})?\b'
+
+[[content]]
+name = "task"
+regex = '\bT\d{3}\b'
+
+# A milestone only where the words say it is one: after milestone, in or from, or with 's
+[[content]]
+name = "milestone"
+regex = '''\b(?:[Mm]ilestone|[Ii]n|[Ff]rom)\s+[Mm]\d{1,2}\b|\b[Mm]\d{1,2}'s\b'''
+
+# Spike names; the look-behind lets ESP32-S3 pass
+[[content]]
+name = "spike"
+regex = '(?<![-\w])S\d{1,2}[a-eA-E]?(?![A-Za-z0-9])'
+
+[[content]]
+name = "spike"
+regex = '\bspike[_ -]?s?\d'
+ignore_case = true
+
+# Parameter names in their spelled form; the code form (an upper-case constant with underscores) may stay
+[[content]]
+name = "parameter"
+regex = '\b[PK]-[A-Z][A-Z0-9]+(-[A-Z0-9]+)*\b'
+
+# The same IDs in code form: test names, identifiers, fixture and golden names
+[[content]]
+name = "requirement"
+regex = '(?<![a-z0-9])n?fr_[a-z]{2,8}_\d{3,4}(?![0-9])'
+ignore_case = true
+
+[[content]]
+name = "scenario"
+regex = '(?<![a-z0-9])ac_?\d{3,4}(?![0-9])'
+ignore_case = true
+
+[[content]]
+name = "feature"
+regex = '(?<![a-z0-9])(f0\d{2}|f1\d_)(?![0-9])'
+ignore_case = true
+
+[[content]]
+name = "task"
+regex = '(?<![A-Za-z0-9])[Tt]\d{3}(?=_)|(?<=_)[Tt]\d{3}(?![A-Za-z0-9])'
+
+[[content]]
+name = "milestone"
+regex = '(?<![A-Za-z0-9])m\d_'
+
+# Pointers to private documents
+[[content]]
+name = "process-word"
+regex = '(?<![\w-])(features|spec)/'
+
+[[content]]
+name = "process-word"
+regex = '\b(plan\.md|plan §|decisions\.md|tasks\.md|inputs\.md)'
+ignore_case = true
+
+[[content]]
+name = "process-word"
+regex = '\b(handoff|runbook|backlog)'
+ignore_case = true
+
+[[content]]
+name = "process-word"
+regex = '\bROADMAP\b'
+
+[[content]]
+name = "process-word"
+regex = '\.opencode\b'
+
+[[content]]
+name = "process-word"
+regex = "\\bthe user(’|')s call\\b|\\bthe user decided\\b"
+ignore_case = true
+
+# The project's old name (the class keeps this file free of the word)
+[[content]]
+name = "old-name"
+regex = 'pla[t]o'
+ignore_case = true
+
+# File and folder names only
+[[name]]
+name = "task"
+regex = '^t\d{3}$|_t\d{3}\b'
+ignore_case = true
+
+[[name]]
+name = "milestone"
+regex = '^m\d_'
+ignore_case = true
+
+[[name]]
+name = "feature"
+regex = '^f\d{2}_'
+ignore_case = true
+
+# The licence header every source file starts with (after a shebang), in its language's comment form. A file REUSE.toml
+# annotates (not one it only adds to, `precedence = "aggregate"`) is exempt.
+# REUSE-IgnoreStart
+[spdx]
+enabled = true
+suffixes = [".rs", ".py", ".sh", ".js", ".mjs", ".css", ".html", ".yml", ".toml"]
+lines = [
+    "SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors",
+    "SPDX-License-Identifier: GPL-3.0-or-later",
+]
+# REUSE-IgnoreEnd

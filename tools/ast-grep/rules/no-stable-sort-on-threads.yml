@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+id: no-stable-sort-on-threads
+language: rust
+severity: error
+message: A stable sort of more than 20 items puts a 4 144 B frame on the stack of the thread that calls it.
+note: |-
+  Measured, see crates/core/AGENTS.md: `sort`, `sort_by` and `sort_by_key` enter std's `driftsort_main` above 20
+  items, and `app` (14 KiB), `store` (12 KiB) and the web workers (6 KiB) have no room for it at the list's capacity. Use
+  `sort_by_cached_key` (stable, no big frame) or `sort_unstable*` (only where equal items may change places). A list that
+  can never exceed 20 items says so in the comment above the call and the line before it reads
+  `// ast-grep-ignore: no-stable-sort-on-threads`.
+files:
+  - firmware/src/**/*.rs
+  - crates/core/src/**/*.rs
+  - crates/storage/src/**/*.rs
+  - crates/platform/src/**/*.rs
+  - crates/web/src/**/*.rs
+ignores:
+  - firmware/src/bin/**
+  - crates/web/src/fake.rs
+  - crates/web/src/fake/**
+  - '**/tests/**'
+  - '**/tests.rs'
+rule:
+  kind: call_expression
+  any:
+    - pattern: $V.sort()
+    - pattern: $V.sort_by($$$A)
+    - pattern: $V.sort_by_key($$$A)
+  not:
+    matches: in-test

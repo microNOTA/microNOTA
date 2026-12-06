@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<multistatus xmlns="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav"><response><href>/user/calendar/t002-new.ics</href><propstat><prop><getetag>"00000000000000000000000000000000000000000005af4e91c4f822557e3fd8"</getetag><C:calendar-data>BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//t002//EN
+BEGIN:VEVENT
+UID:t002-new &amp; &lt;odd&gt;
+DTSTART:20261120T090000Z
+DTEND:20261120T100000Z
+DTSTAMP:20261113T100000Z
+SUMMARY:New one\, with comma
+END:VEVENT
+END:VCALENDAR
+</C:calendar-data></prop><status>HTTP/1.1 200 OK</status></propstat></response><response><href>/user/calendar/caf%C3%A9%20x.ics</href><propstat><prop><getetag>"00000000000000000000000000000000000000000006f2b55cd44bb82f9a4e08"</getetag><C:calendar-data>BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//t002//EN
+BEGIN:VEVENT
+UID:t002-cafe
+DTSTART:20261120T090000Z
+DTEND:20261120T100000Z
+DTSTAMP:20261113T100000Z
+SUMMARY:Café &amp; Bar &lt;1&gt;
+END:VEVENT
+END:VCALENDAR
+</C:calendar-data></prop><status>HTTP/1.1 200 OK</status></propstat></response></multistatus>

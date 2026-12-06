@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Gregor Thume and the microNOTA contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[workspace]
+resolver = "2"
+# platform and firmware build with the esp toolchain only, so they are not default members.
+members = ["crates/core", "crates/storage", "crates/audio", "crates/ui", "crates/ui-snapshots", "crates/sim", "crates/web", "crates/platform", "firmware"]
+default-members = ["crates/core", "crates/storage", "crates/audio", "crates/ui", "crates/ui-snapshots", "crates/sim", "crates/web"]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.82"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+undocumented_unsafe_blocks = "deny"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+debug = false
+
+# The release image without placeholders that tools/check.sh builds: the release profile in its own output
+# directory, so it and the default image stay cached side by side instead of replacing each other at every check run.
+[profile.release-np]
+inherits = "release"
+
+# The field-test image (`cargo +esp fw-field`): the release profile in its own output directory, so it and
+# the product's two images stay cached side by side.
+[profile.release-fld]
+inherits = "release"
+
+# The locked kind's bootloader (`cargo +esp fw-locked`, sdkconfig.locked): the release profile in its own output
+# directory, so it and the open images stay cached side by side.
+[profile.release-lk]
+inherits = "release"
+
+# No incremental cache: cargo keeps one directory per feature/lane combination and never prunes them, so
+# target/debug/incremental grew to 44 GiB per worktree (and every worktree reflinks the check tree's copy).
+[profile.dev]
+opt-level = "z"
+# Line tables are enough for backtraces; full debug info made target/debug/deps 2.4 times larger (9.7 GiB against 4.1 GiB for
+# the four host crates), and every worktree and the check tree carry their own copy.
+debug = "line-tables-only"
+incremental = false

@@ -1,0 +1,35 @@
+{
+  "id": "084",
+  "group": "reminder-day",
+  "lang": "de",
+  "note": "The same with a weekday and a time of day on the reminder (a reminder gives the day, not the time). Unscored until the answer is recorded.",
+  "transcript": "Erinnere mich am Freitag um 15 Uhr daran, die Bank anzurufen.",
+  "recorded": "2026-11-03 10:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "tasks": [
+      {
+        "words": [
+          "bank"
+        ],
+        "due": "2026-11-06",
+        "time": null,
+        "origin": "relative",
+        "reminders": 1,
+        "remind": [
+          {
+            "at": {
+              "date": "2026-11-06",
+              "time": "15:00"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

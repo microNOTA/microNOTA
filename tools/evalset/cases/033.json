@@ -1,0 +1,19 @@
+{
+  "id": "033",
+  "group": "repeat",
+  "lang": "en",
+  "note": "No end, so no task, only a question.",
+  "transcript": "Water the plants every Monday.",
+  "recorded": "2026-10-22 09:00",
+  "zone": "Europe/Berlin",
+  "projects": [
+    "Haus",
+    "Work"
+  ],
+  "tags": [],
+  "expect": {
+    "questions": [
+      "series_end"
+    ]
+  }
+}

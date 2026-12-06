@@ -1,0 +1,11 @@
+HTTP/1.1 401
+Content-Type: application/json
+
+{
+  "error": {
+    "message": "This account belongs to no organization and cannot use the API.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": null
+  }
+}
