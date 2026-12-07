@@ -83,8 +83,17 @@ def set_version(tree, old, new):
             f'CONFIG_APP_PROJECT_VER="{new}"',
             1,
         ),
-        ("Cargo.lock", f'version = "{old}"', f'version = "{new}"', 2),
     )
+    lock = os.path.join(tree, "Cargo.lock")
+    with open(lock, encoding="utf-8") as fh:
+        text = fh.read()
+    pattern = re.compile(r'(name = "(?:firmware|nota-core)"\nversion = ")' + re.escape(old) + '"')
+    if len(pattern.findall(text)) != 2:
+        raise RelImagesError(
+            f"Cargo.lock does not hold {old!r} for firmware and nota-core: the release procedure changed, so did this tool"
+        )
+    with open(lock, "w", encoding="utf-8") as fh:
+        fh.write(pattern.sub(lambda m: m.group(1) + new + '"', text))
     for name, was, now, count in edits:
         path = os.path.join(tree, name)
         with open(path, encoding="utf-8") as fh:
