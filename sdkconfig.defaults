@@ -14,7 +14,7 @@ CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
 # esp_app_desc_t.version is the crate's version, not `git describe` (update::image::read_version parses it);
 # crates/core/tests/project_version.rs keeps it equal to firmware/Cargo.toml's
 CONFIG_APP_PROJECT_VER_FROM_CONFIG=y
-CONFIG_APP_PROJECT_VER="0.1.0-rc.1"
+CONFIG_APP_PROJECT_VER="0.1.0"
 CONFIG_SPIRAM=y
 CONFIG_SPIRAM_MODE_OCT=y
 CONFIG_SPIRAM_SPEED_80M=y

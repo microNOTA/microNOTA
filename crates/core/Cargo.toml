@@ -3,7 +3,7 @@
 
 [package]
 name = "nota-core"
-version = "0.1.0-rc.1"
+version = "0.1.0"
 description = "Domain types and every rule of microNOTA; no I/O."
 edition.workspace = true
 rust-version.workspace = true
