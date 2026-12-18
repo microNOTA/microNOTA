@@ -12,7 +12,7 @@ facts (§6).
 **Rust on ESP-IDF, with our own 1-bit renderer for the display**.
 
 - Hardware: Waveshare ESP32-S3-ePaper-1.54 (8 MB flash and OPI PSRAM, 200×200 1-bit e-paper, ES8311 codec with mic + speaker, PCF85063 RTC, microSD, 2 buttons, 500 mAh LiPo); facts in `docs/hardware.md`. Energy efficiency is a first-class requirement (§3).
-- Git: Conventional Commits (`feat(ui): …`, `fix(audio): …`) whose messages say in plain words what changed, without requirement, decision or task numbers; every commit is signed off (`git commit -s`, the Developer Certificate of Origin).
+- Git: Conventional Commits (`feat(ui): …`, `fix(audio): …`) whose messages say in plain words what changed, without requirement, decision or task numbers; every commit is signed off (`git commit -s`, the Developer Certificate of Origin). Changes come as pull requests against `main` (`CONTRIBUTING.md`, with `CLA.md`); releases are tags `vX.Y.Z` (`docs/release.md`), listed in `CHANGELOG.md`.
 
 ## 2. Repository map
 
@@ -20,8 +20,10 @@ Folders and crates, one line each; **a module is found from its source**: every 
 
 ```
 AGENTS.md  LICENSE  README.md  this file (nested ones: per-crate rules and facts), GPL-3.0, readme
+CHANGELOG.md  CONTRIBUTING.md  CLA.md  CODE_OF_CONDUCT.md  SECURITY.md
+                               the releases' changes, how to contribute and the contributor licence agreement, conduct, reporting a vulnerability
 LICENSES/  REUSE.toml          the licence texts used, and the licence of the files that cannot carry a header (data, goldens, fonts)
-docs/                          `hardware.md` (pins, buses, chips, memory, codec timings), `power-budget.md`, `skill/SKILL.md` (the agent skill: the one source of the device's copy and the website's),
+docs/                          `hardware.md` (pins, buses, chips, memory, codec timings), `power-budget.md`, `release.md` (cutting a release, its files and manifest), `skill/SKILL.md` (the agent skill: the one source of the device's copy and the website's),
                                `outlet/` (the outlet's published format: `README.md`, `schema/*.json` generated from `crates/core/src/outlet/tests/schema.rs`: never edit by hand, `UPDATE_SCHEMAS=1 cargo test -p nota-core outlet::`; `examples/`), `images/` (screenshots: snapshot goldens at 2x, written by `tools/docs/shots.py`, never edit by hand)
 crates/                        the Rust workspace members; each has its own AGENTS.md (rules, measured facts, pitfalls)
   core/ storage/ audio/ ui/    nota-core (domain types and every rule), nota-storage (Vfs, Library, capture files, run log, the agenda's, outbox's, stats' and field log's files),
@@ -36,7 +38,7 @@ tools/                         `check.sh` (the full check set, §4), `disk-guard
 sgconfig.yml                   ast-grep project config (the §5 rules clippy cannot check)
 .cargo/config.toml  Cargo.toml  Cargo.lock  rust-toolchain.toml  components_esp32s3.lock  rustfmt.toml  clippy.toml  sdkconfig.{defaults,locked}  partitions.csv
                                aliases (`fw`, `fw-check`, `fw-run`, `fw-updater`) and IDF build env; workspace; the host toolchain pin (stable 1.99.1; firmware uses `cargo +esp`); IDF component lock (`esp_codec_dev`, `mdns`, `esp_tinyusb`); lint, style, IDF settings
-.github/                       `workflows/ci.yml` (a clean-machine build and test, the firmware image)
+.github/                       `workflows/ci.yml` (a clean-machine build and test, the firmware image), `workflows/release.yml` (a tag `v*`: the signed release files, `docs/release.md`), the issue and pull request templates
 ```
 
 Generated, never edit by hand: `crates/core/src/tzdb.rs` (`python3 tools/tzdb.py`), `crates/ui/src/font/tables/*.rs` (`python3 tools/fontgen.py`), `firmware/src/build_config.rs` (`build.rs`).

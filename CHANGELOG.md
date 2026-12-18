@@ -7,9 +7,9 @@ the versions follow [Semantic Versioning](https://semver.org/).
 
 Nothing yet.
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-08
 
-The first public release, prepared as `0.1.0-rc.1`. The date is written when the release is published.
+The first public release (a candidate, `0.1.0-rc.1`, came first).
 
 ### Added
 

@@ -10,18 +10,24 @@ reads this contract; nothing else in this repository depends on it).
 > `manifest.py` but **not released**: `make` adds it only with `--with-locked-install`, which `release.yml` does not pass, until the
 > locked kind's spare-board run has passed. `manifest.py` makes and checks these files. What signs A, B and the locked bootloader, and the
 > job that does it, is `release.yml`: it builds A and B, signs them and makes the format-2 files; the locked bootloader is
-> signed by the user with `tools/release/locked.sh` and only copied by the job; the secret `NOTA_RELEASE_KEY` of the
+> signed by the maintainer with `tools/release/locked.sh` and only copied by the job; the secret `NOTA_RELEASE_KEY` of the
 > environment `release` is the project key.
 
-## Cutting a release (the user)
+## Cutting a release (the maintainer)
 
-1. Set `version` to `X.Y.Z` or `X.Y.Z-rc.N` in `firmware/Cargo.toml`, `crates/core/Cargo.toml` (the device shows core's `FIRMWARE_VERSION`; a test compares the two) and `CONFIG_APP_PROJECT_VER` of `sdkconfig.defaults`, with the lock file following; the 98 UI goldens that show the version change with it (`UPDATE_SNAPSHOTS=1 cargo test -p nota-ui-snapshots`, and the same with the `-p nota-core -p nota-ui -p nota-sim -p nota-ui-snapshots --features fieldlog` set of `check.sh`'s `test-fieldlog` step; then look at them). Merge, push `main`.
-2. `git tag vX.Y.Z-rc.N && git push origin vX.Y.Z-rc.N`. The workflow `.github/workflows/release.yml` runs for a pushed tag `v*` and by hand, nothing else (no minutes on a push to `main`).
+1. Set `version` to `X.Y.Z` or `X.Y.Z-rc.N` in `firmware/Cargo.toml`, `crates/core/Cargo.toml` (the device shows core's `FIRMWARE_VERSION`; a test compares the two) and `CONFIG_APP_PROJECT_VER` of `sdkconfig.defaults`, with the lock file following; the 98 UI goldens that show the version change with it (`UPDATE_SNAPSHOTS=1 cargo test -p nota-ui-snapshots`, and the same with the `-p nota-core -p nota-ui -p nota-sim -p nota-ui-snapshots --features fieldlog` set of `check.sh`'s `test-fieldlog` step; then look at them). The change reaches this repository's `main` like any other, as a pull request, squash-merged once CI is green; a version change travels alone.
+2. On that `main` commit, in a clone of this repository (fish):
+
+       git switch main; and git pull --ff-only
+       python3 -I tools/release/manifest.py check-tag --tag vX.Y.Z --cargo-toml firmware/Cargo.toml
+       git tag -a vX.Y.Z -m vX.Y.Z; and git push origin vX.Y.Z
+
+   `check-tag` prints the channel and whether the tag matches `firmware/Cargo.toml`. The workflow `.github/workflows/release.yml` runs for a pushed tag `v*` and by hand, nothing else (no minutes on a push to `main`); a tag run waits for the owner's approval of the environment `release` (the run's **Review deployments**).
 3. The tag must be `v` + the version of `firmware/Cargo.toml`, else the first step fails, before the build.
 4. The job builds the **product** firmware A (`cargo +esp fw --no-default-features --locked`: no placeholders; the `firmware` job of `ci.yml` builds the default image with them) and the updater B (`cargo +esp fw-updater --locked`), runs the gates (TLS lines, the release grep `absent` for both ELFs, both padded images under their size limits by `tools/size/report.py`), **signs A and B** (below), makes the files, checks them again (`manifest.py verify`, which also checks the committed locked bootloader's two signature blocks) and uploads them as the artifact `release-<sha>`.
-5. For a tag it also creates a **draft** GitHub Release of this repository holding the files. You write the notes and publish it. A tag `vX.Y.Z-rc.N` is marked a **pre-release** (the website's *preview* channel), any other tag a release (*stable*). A second run for the same tag fails (`gh release create` refuses an existing release): delete the draft first.
+5. For a tag it also creates a **draft** GitHub Release of this repository holding the files. Check them (`gh release download vX.Y.Z -D <empty folder>`, then `python3 -I tools/release/manifest.py verify <folder>`: `signer` `project`), write the notes (what the release does, the hardware, install and update, limits and previews, the checksums' file) and publish it (`gh release edit vX.Y.Z --notes-file <notes> --draft=false`); the `CHANGELOG.md` section gets the date in the next change. A tag `vX.Y.Z-rc.N` is marked a **pre-release** (the website's *preview* channel), any other tag a release (*stable*). A second run for the same tag fails (`gh release create` refuses an existing release): delete the draft first.
 6. By hand (`gh workflow run release.yml --ref <branch>`) the job makes the same files from that branch as the artifact only, no release: a dry run (`gh run download <id> -D /tmp/rel`), signed with a throwaway key (`signer` `test`: no device trusts these images; the website never publishes them). Without a tag the channel follows the version in `firmware/Cargo.toml`.
-7. **Once, before the first tag (the user):** the project key's private half becomes a secret of the environment `release` (fish; nothing is echoed). The environment has the owner as its only reviewer and accepts only `v*` tags; create it first, then:
+7. **Once, before the first tag (the maintainer; done for `v0.1.0`):** the project key's private half becomes a secret of the environment `release` (fish; nothing is echoed). The environment has the owner as its only reviewer and accepts only `v*` tags; create it first, then:
 
        gh secret set NOTA_RELEASE_KEY --env release < ~/.local/share/micronota/keys/project.pem
 
@@ -31,7 +37,7 @@ reads this contract; nothing else in this repository depends on it).
 
 Ten files (twelve with the locked kind, which a release does not have). A, B and the bootloaders are **signed**: A and B (`FIRMWARE.BIN`, `UPDATER.BIN`) by the project key (or, in a run by
 hand, by a throwaway key: `signer` `test`), each padded to the 4 KiB (`--secure-pad-v2`) and followed by the signature sector; the locked
-bootloader by the project key and the backup key (two blocks, signed once by the user with `tools/release/locked.sh`; below). The same `FIRMWARE.BIN` and
+bootloader by the project key and the backup key (two blocks, signed once by the maintainer with `tools/release/locked.sh`; below). The same `FIRMWARE.BIN` and
 `UPDATER.BIN` serve both kinds and the over-the-air update; on the card the owner puts it at `NOTA/FIRMWARE.BIN`, and the device moves it to `NOTA/UPD/NEW.BIN` when the install starts.
 
 | File | What | Flashed at |
@@ -97,7 +103,7 @@ The flash line of the job's summary (shown there for every run; `flash-line DIR 
 
 ## The locked bootloader: when it is signed again
 
-`tools/release/locked/bootloader.bin` is built and signed **by the user, on their machine, not by the release job**: it carries the
+`tools/release/locked/bootloader.bin` is built and signed **by the maintainer, on their machine, not by the release job**: it carries the
 project key's block and the backup key's, and the backup key never reaches the machine or the secret that holds the project key
 (keys/README: the vault, `/dev/shm` for the run). `SOURCE.txt` beside it names the commit, the ESP-IDF version, the hashes of
 `sdkconfig.locked` and `sdkconfig.defaults`, both sizes and the two key digests. The job copies the pair into the release and
@@ -106,7 +112,7 @@ project key's block and the backup key's, and the backup key never reaches the m
 **Sign it again after** an ESP-IDF bump (`ESP_IDF_VERSION` in `.cargo/config.toml`) or any change of `sdkconfig.locked` (or of a line of
 `sdkconfig.defaults` that reaches the bootloader). `tools/release/locked.sh --check` builds the locked kind, checks the size (an error over
 61 440 B, a warning from 48 KiB) and says whether the committed `SOURCE.txt` still matches the IDF and `sdkconfig.locked`. `sign` is
-the user's command (fish):
+the maintainer's command (fish):
 
     tools/release/locked.sh sign --project-key ~/.local/share/micronota/keys/project.pem --backup-key /dev/shm/nota-keys/backup.pem
 
